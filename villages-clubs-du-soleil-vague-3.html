@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilan Villages Clubs du Soleil · Vague 3</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#021859;--ice:#7bbdff;--terra:#f25430;--terra-d:#d63f1d;--white:#fff;--alt:#f4f8ff;--ice-l:#e6f2ff;--terra-l:#fde6df;--ink:#1b2440;--mute:#5d6886;--line:#dfe6f3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6;font-size:16px}
+h1,h2,h3,h4{font-family:Poppins,sans-serif;color:var(--navy);line-height:1.2}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.hero{background:var(--navy);color:#fff;padding:44px 0 52px;position:relative;overflow:hidden}
+header.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(123,189,255,.22),transparent 70%)}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:34px}
+.hero-top .client{text-align:right;font-size:13px;color:#c9dcf7;letter-spacing:.04em}
+.hero-top .client b{display:block;font-family:Poppins;font-size:15px;color:#fff;letter-spacing:0}
+.eyebrow{font-family:Poppins;font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#ffb79e;margin-bottom:12px}
+header.hero h1{color:var(--white);font-size:clamp(30px,5vw,50px);font-weight:800;margin-bottom:14px;max-width:820px}
+.sub{color:#d5e4fa;font-size:18px;max-width:760px;margin-bottom:26px}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pill{border:1.5px solid var(--ice);background:rgba(123,189,255,.08);color:#fff;border-radius:999px;padding:7px 16px;font-size:14px}
+.pill b{font-weight:700}
+nav.anchors{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(2,24,89,.05)}
+nav.anchors .wrap{display:flex;gap:24px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav.anchors a{color:var(--navy);text-decoration:none;font-weight:700;font-size:14px;padding:16px 0;border-bottom:3px solid transparent}
+nav.anchors a:hover{border-color:var(--terra)}
+section{padding:64px 0}
+section.alt{background:var(--alt)}
+h2{font-size:clamp(24px,3.4vw,32px);font-weight:700;margin-bottom:10px}
+h2:before{content:"↘ ";color:var(--terra)}
+.lead{color:var(--mute);max-width:780px;margin-bottom:32px;font-size:17px}
+h3{font-size:19px;margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 20px;position:relative}
+.stat .v{font-family:Poppins;font-weight:800;font-size:clamp(24px,3vw,32px);color:var(--navy);line-height:1.1}
+.stat .l{font-size:14px;color:var(--mute);margin-top:6px}
+.stat .b{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;background:var(--terra-l);color:var(--terra-d);padding:3px 10px;border-radius:999px}
+.stat.hl{background:var(--navy);border-color:var(--navy)}
+.stat.hl .v{color:#fff} .stat.hl .l{color:#c9dcf7}
+.stat.hl .b{background:rgba(242,84,48,.2);color:#ffb79e}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.card.ice{background:var(--ice-l);border-color:#cfe5ff}
+.card.terra{background:var(--terra-l);border-color:#f9cfc2}
+.card.navy{background:var(--navy);color:#e3ecfb;border-color:var(--navy)}
+.card.navy h3{color:#fff}
+.num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--terra);color:#fff;font-family:Poppins;font-weight:700;align-items:center;justify-content:center;font-size:14px;margin-bottom:12px}
+.kv{list-style:none}
+.kv li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.kv li:last-child{border:0}
+.kv li span{color:var(--mute)} .kv li b{text-align:right}
+.tbl-wrap{overflow-x:auto;border-radius:16px;border:1px solid var(--line);background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px}
+th{background:var(--navy);color:#fff;font-family:Poppins;font-weight:600;text-align:right;padding:13px 14px;font-size:13px}
+th:first-child,td:first-child{text-align:left}
+td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--line)}
+tr:nth-child(even) td{background:#fafcff}
+tr.tot td{background:var(--ice-l)!important;font-weight:700;color:var(--navy)}
+.chart{width:100%;height:auto;display:block}
+.chart .grid{stroke:#e3e9f5;stroke-width:1}
+.chart .ax{font-size:11px;fill:var(--mute);font-family:Inter}
+.chart .mute{fill:#9aa6c2}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin-top:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.hb{display:grid;grid-template-columns:minmax(120px,1.3fr) 2fr auto;gap:12px;align-items:center;margin-bottom:12px;font-size:14.5px}
+.hb-t{background:#edf1f9;border-radius:999px;height:12px;overflow:hidden}
+.hb-f{height:100%;border-radius:999px}
+.hb-v{font-weight:700;color:var(--navy);text-align:right;min-width:70px}
+.hb-v span{font-weight:500;color:var(--mute);font-size:13px;margin-left:4px}
+.donut-box{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.donut{width:150px;height:150px;flex:none}
+.bench{display:flex;align-items:flex-end;gap:14px;margin:12px 0 4px}
+.bench .col{flex:1}
+.bench .bar{background:#dfe6f3;border-radius:10px 10px 4px 4px}
+.bench .bar.me{background:var(--terra)}
+.bench .cap{font-size:13px;color:var(--mute);margin-top:6px}
+.bench .val{font-family:Poppins;font-weight:700;color:var(--navy);font-size:18px}
+.crea{display:grid;grid-template-columns:320px 1fr;gap:28px;align-items:start}
+.crea img{width:100%;border-radius:16px;box-shadow:0 10px 30px rgba(2,24,89,.15)}
+audio{width:100%;margin:10px 0 16px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--ice-l);color:var(--navy);margin:0 6px 6px 0}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.persona .g{font-size:22px;color:var(--terra);line-height:1;margin-bottom:8px}
+footer{background:var(--navy);color:#cfe0f8;padding:56px 0 40px}
+footer h2{color:#fff}
+.contacts{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:26px 0 34px}
+.ct{display:block;background:rgba(255,255,255,.06);border:1px solid rgba(123,189,255,.3);border-radius:16px;padding:18px;color:#fff;text-decoration:none;transition:.2s}
+a.ct:hover{background:rgba(123,189,255,.15);border-color:var(--ice)}
+.ct b{display:block;font-family:Poppins;font-size:15px}
+.ct span{display:block;font-size:12.5px;color:#a9c4ea}
+.ct em{display:block;font-style:normal;font-size:12.5px;color:var(--ice);margin-top:8px;word-break:break-all}
+.ct.off{opacity:.55}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-top:1px solid rgba(123,189,255,.25);padding-top:26px;font-size:13px}
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.grid3,.contacts{grid-template-columns:repeat(2,1fr)}.grid2,.crea{grid-template-columns:1fr}.crea img{max-width:360px}}
+@media (max-width:560px){.wrap{padding:0 16px}section{padding:46px 0}.grid3,.contacts{grid-template-columns:1fr}.stat{padding:16px 14px}.hero-top{flex-direction:column}.hero-top .client{text-align:left}.hb{grid-template-columns:1fr auto}.hb-t{grid-column:1/-1;grid-row:2}.foot{flex-direction:column;align-items:flex-start}}
+figure{margin:0}.up{color:#13804b;font-weight:700}.dn{color:var(--terra-d);font-weight:700}tr.grp td{background:var(--navy)!important;color:#fff;font-family:Poppins;font-weight:600;font-size:13px;text-align:left}.card.navy .up{color:#7be0a8}table.cmp td:nth-child(4){font-weight:700;color:var(--navy)}details summary{padding:6px 0}
+@media (max-width:900px){.grid2[style*="2fr"]{grid-template-columns:1fr!important}}
+
+.contacts{grid-template-columns:repeat(4,1fr)}@media (max-width:900px){.contacts{grid-template-columns:repeat(2,1fr)}}@media (max-width:560px){.contacts{grid-template-columns:1fr}}</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <svg class="logo" style="height:118px;width:auto" aria-label="The Good Web" role="img"  xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="214 252 572 496">
+  
+  <defs>
+    
+  </defs>
+  <g>
+    <path fill="#fff" d="M292.13,387.3h-42.97v-94.37h-31.41v-37.41h105.8v37.41h-31.41v94.37Z"/>
+    <path fill="#fff" d="M411.11,337.23h-35.03v50.07h-42.97v-131.78h42.79v44.67h35.03v-44.67h43.15v131.78h-42.97v-50.07Z"/>
+    <path fill="#fff" d="M474.29,255.52h87.92v36.85h-47.48v11.35h44.59v34.43h-44.59v12.28h50.55v36.85h-90.99v-131.78Z"/>
+    <path fill="#fff" d="M288.42,538.95c-10.11,0-19.47-1.61-28.07-4.84-8.61-3.23-16.07-7.85-22.39-13.87-6.32-6.02-11.28-13.31-14.89-21.87-3.61-8.56-5.42-18.11-5.42-28.66s1.81-20.1,5.42-28.66c3.61-8.56,8.54-15.88,14.8-21.96,6.26-6.08,13.6-10.76,22.03-14.05,8.42-3.29,17.45-4.93,27.08-4.93s19.47,1.68,28.44,5.03c8.96,3.35,16.28,7.94,21.94,13.77l-25.1,31.08c-2.65-3.23-5.78-5.8-9.39-7.72-3.61-1.92-8.07-2.89-13.36-2.89-3.49,0-6.89.72-10.2,2.14-3.31,1.43-6.23,3.48-8.76,6.14-2.53,2.67-4.58,5.86-6.14,9.59-1.57,3.72-2.35,7.88-2.35,12.47,0,9.18,2.32,16.66,6.95,22.43,4.63,5.77,12.07,8.66,22.3,8.66,1.81,0,3.67-.15,5.6-.46,1.92-.31,3.43-.77,4.51-1.4v-10.05h-20.58v-34.81h58.68v72.03c-3.01,1.86-6.47,3.57-10.38,5.12-3.91,1.55-8.07,2.89-12.46,4-4.39,1.12-9,2.02-13.81,2.7-4.82.68-9.63,1.02-14.44,1.02Z"/>
+    <path fill="#fff" d="M351.61,468.97c0-10.55,1.81-20.07,5.42-28.57,3.61-8.5,8.58-15.73,14.89-21.68,6.32-5.96,13.81-10.55,22.48-13.77,8.67-3.23,18.05-4.84,28.16-4.84s19.5,1.61,28.17,4.84c8.67,3.23,16.19,7.82,22.57,13.77,6.38,5.96,11.37,13.19,14.99,21.68,3.61,8.5,5.42,18.02,5.42,28.57s-1.81,20.17-5.42,28.85c-3.61,8.69-8.61,16.1-14.99,22.24-6.38,6.14-13.9,10.89-22.57,14.24-8.67,3.35-18.05,5.03-28.17,5.03s-19.5-1.68-28.16-5.03-16.16-8.1-22.48-14.24c-6.32-6.14-11.28-13.56-14.89-22.24-3.61-8.68-5.42-18.3-5.42-28.85ZM397.28,468.97c0,4.35.63,8.31,1.9,11.91,1.26,3.6,3.01,6.7,5.24,9.31,2.23,2.61,4.9,4.62,8.03,6.05,3.13,1.43,6.5,2.14,10.11,2.14s6.95-.71,10.02-2.14c3.07-1.42,5.75-3.44,8.03-6.05,2.29-2.61,4.06-5.71,5.33-9.31,1.26-3.6,1.9-7.57,1.9-11.91s-.63-8.1-1.9-11.63c-1.26-3.54-3.04-6.51-5.33-8.93-2.29-2.42-4.96-4.31-8.03-5.68-3.07-1.36-6.41-2.05-10.02-2.05s-6.98.68-10.11,2.05c-3.13,1.37-5.81,3.26-8.03,5.68-2.23,2.42-3.97,5.4-5.24,8.93-1.26,3.54-1.9,7.42-1.9,11.63Z"/>
+    <path fill="#fff" d="M502.36,468.97c0-10.55,1.81-20.07,5.42-28.57,3.61-8.5,8.58-15.73,14.89-21.68,6.32-5.96,13.81-10.55,22.48-13.77,8.67-3.23,18.05-4.84,28.16-4.84s19.5,1.61,28.17,4.84c8.67,3.23,16.19,7.82,22.57,13.77,6.38,5.96,11.37,13.19,14.99,21.68,3.61,8.5,5.42,18.02,5.42,28.57s-1.81,20.17-5.42,28.85c-3.61,8.69-8.61,16.1-14.99,22.24-6.38,6.14-13.9,10.89-22.57,14.24s-18.05,5.03-28.17,5.03-19.5-1.68-28.16-5.03c-8.67-3.35-16.16-8.1-22.48-14.24-6.32-6.14-11.28-13.56-14.89-22.24-3.61-8.68-5.42-18.3-5.42-28.85ZM548.04,468.97c0,4.35.63,8.31,1.9,11.91,1.26,3.6,3.01,6.7,5.24,9.31,2.23,2.61,4.9,4.62,8.03,6.05,3.13,1.43,6.5,2.14,10.11,2.14s6.95-.71,10.02-2.14c3.07-1.42,5.75-3.44,8.03-6.05,2.29-2.61,4.06-5.71,5.33-9.31,1.26-3.6,1.9-7.57,1.9-11.91s-.63-8.1-1.9-11.63c-1.26-3.54-3.04-6.51-5.33-8.93-2.29-2.42-4.96-4.31-8.03-5.68-3.07-1.36-6.41-2.05-10.02-2.05s-6.98.68-10.11,2.05c-3.13,1.37-5.81,3.26-8.03,5.68-2.23,2.42-3.97,5.4-5.24,8.93-1.26,3.54-1.9,7.42-1.9,11.63Z"/>
+    <path fill="#fff" d="M658.89,535.6v-131.78h47.66c10.11,0,19.77,1.02,28.98,3.07,9.21,2.05,17.33,5.58,24.37,10.61,7.04,5.02,12.67,11.7,16.88,20.01,4.21,8.32,6.32,18.8,6.32,31.46,0,11.54-2.02,21.53-6.05,29.97-4.03,8.44-9.42,15.36-16.16,20.75-6.74,5.4-14.51,9.4-23.29,12.01-8.79,2.61-17.94,3.91-27.44,3.91h-51.27ZM700.23,441.42v56.02h7.94c10.11,0,17.87-2.26,23.29-6.77,5.42-4.51,8.12-11.9,8.12-22.17,0-8.53-2.71-15.18-8.12-19.94-5.42-4.76-12.64-7.14-21.67-7.14h-9.57Z"/>
+    <path fill="#fff" d="M295.65,683.9h-43.33l-34.84-131.78h45.5l13.72,74.08h.72l14.8-74.08h44.95l16.07,74.08h.72l13.9-74.08h44.05l-35.57,131.78h-43.33l-18.05-74.45h-.72l-18.6,74.45Z"/>
+    <path fill="#fff" d="M420.23,552.13h87.92v36.85h-47.48v11.35h44.59v34.43h-44.59v12.28h50.55v36.85h-90.99v-131.78Z"/>
+    <path fill="#fff" d="M609.07,615.41c3.01.75,5.96,1.95,8.85,3.63,2.89,1.68,5.47,3.79,7.76,6.33,2.28,2.54,4.09,5.49,5.42,8.84,1.32,3.35,1.99,7.07,1.99,11.17,0,7.2-1.42,13.25-4.24,18.15-2.83,4.9-6.56,8.87-11.19,11.91-4.64,3.04-9.93,5.21-15.89,6.51-5.96,1.3-12.07,1.95-18.32,1.95h-57.96v-131.78h52.54c5.17,0,10.68.4,16.52,1.21,5.84.81,11.22,2.42,16.16,4.84,4.93,2.42,9.03,5.96,12.28,10.61,3.25,4.65,4.87,10.77,4.87,18.33,0,7.07-1.71,12.91-5.14,17.5-3.43,4.59-7.98,8-13.63,10.24v.56ZM565.56,586.56v16.19h11.56c3.01,0,5.47-.71,7.4-2.14,1.92-1.42,2.89-3.63,2.89-6.61,0-2.48-1.02-4.34-3.07-5.58-2.05-1.24-4.76-1.86-8.12-1.86h-10.65ZM565.56,631.23v17.87h12.82c3.37,0,6.11-.77,8.21-2.33,2.11-1.55,3.16-3.82,3.16-6.79,0-1.74-.45-3.16-1.35-4.28s-2.02-2.02-3.34-2.7c-1.33-.68-2.74-1.15-4.24-1.4-1.51-.25-2.92-.37-4.24-.37h-11.01Z"/>
+  </g>
+  <path fill="#fff" d="M228.48,738.01c-.08,0-.19-.03-.27-.08l-4.72-2.74v5.44c0,.35-.27.54-.54.54s-.54-.19-.54-.54v-5.44l-4.72,2.74c-.08.05-.19.08-.27.08-.3,0-.54-.29-.54-.56,0-.19.08-.35.27-.46l4.72-2.71-4.72-2.74c-.19-.11-.27-.27-.27-.46,0-.27.24-.56.54-.56.08,0,.19.03.27.08l4.72,2.74v-5.44c0-.35.27-.54.54-.54s.54.19.54.54v5.44l4.72-2.74c.08-.05.19-.08.27-.08.29,0,.54.29.54.56,0,.19-.08.35-.27.46l-4.72,2.71,4.72,2.74c.19.11.27.27.27.46,0,.27-.24.56-.54.56Z"/>
+  <g>
+    <path fill="#fff" d="M606.22,313.32h-.03c-5.95-.02-10.78-4.88-10.77-10.84.02-5.94,4.86-10.76,10.8-10.76h.03c2.89,0,5.59,1.14,7.63,3.18,2.03,2.04,3.15,4.76,3.14,7.64h-.62s.62,0,.62,0c0,2.89-1.14,5.6-3.18,7.63-2.04,2.03-4.74,3.14-7.61,3.14ZM606.22,292.96c-5.26,0-9.54,4.27-9.56,9.52-.02,5.27,4.26,9.57,9.53,9.59h.03c2.54,0,4.94-.99,6.74-2.78,1.81-1.8,2.81-4.2,2.82-6.75,0-2.55-.98-4.95-2.78-6.76-1.8-1.81-4.2-2.81-6.75-2.82h-.03Z"/>
+    <path fill="#fff" d="M619.73,382.89l-12.3-.04.07-22.52c0-.39-.15-.75-.42-1.03s-.64-.43-1.02-.43h0c-.38,0-.74.15-1.02.42-.27.27-.43.64-.43,1.03l-.07,22.52-12.31-.04.16-51.25c0-.2-.16-.36-.36-.36h0c-.2,0-.36.16-.36.36l-.06,20.05-6.85-.02.08-24.38c.01-3.61,1.43-7.01,3.99-9.56,2.55-2.54,5.93-3.94,9.53-3.94h.04l15.61.05c3.61.01,7.01,1.43,9.56,3.99,2.55,2.57,3.95,5.97,3.94,9.58l-.08,24.38-6.83-.02.06-20.02c0-.19-.17-.36-.36-.36h0c-.21,0-.37.16-.37.35l-.18,51.22ZM608.67,381.61l9.82.03.18-49.98c0-.88.73-1.59,1.61-1.59h0c.88,0,1.6.72,1.6,1.6l-.06,18.78h4.35s.07-23.12.07-23.12h.62s-.62,0-.62,0c.02-6.78-5.48-12.31-12.25-12.33l-15.61-.05h-.04c-3.27,0-6.34,1.27-8.66,3.57-2.33,2.32-3.61,5.4-3.62,8.68l-.07,23.13h4.37s.06-18.79.06-18.79c0-.88.72-1.6,1.6-1.6h0c.88,0,1.6.73,1.6,1.61l-.15,50,9.83.03.07-21.28c0-.72.28-1.39.79-1.9.51-.51,1.18-.79,1.89-.79h0c.72,0,1.4.29,1.9.8.51.51.78,1.19.78,1.91l-.06,21.28Z"/>
+    <path fill="#fff" d="M774.01,293.18c-.12,0-.29-.04-.41-.12l-7.18-4.16v8.29c0,.53-.41.82-.82.82s-.82-.29-.82-.82v-8.29l-7.18,4.16c-.12.08-.29.12-.41.12-.45,0-.82-.45-.82-.86,0-.29.12-.53.41-.69l7.18-4.12-7.18-4.16c-.29-.16-.41-.41-.41-.69,0-.41.37-.86.82-.86.12,0,.29.04.41.12l7.18,4.16v-8.29c0-.53.41-.82.82-.82s.82.29.82.82v8.29l7.18-4.16c.12-.08.29-.12.41-.12.45,0,.82.45.82.86,0,.29-.12.53-.41.69l-7.18,4.12,7.18,4.16c.29.16.41.41.41.69,0,.41-.37.86-.82.86Z"/>
+    <path fill="#fff" d="M650.77,313.46h-.03c-5.95-.02-10.78-4.88-10.77-10.84.02-5.94,4.86-10.76,10.8-10.76h.03c2.89,0,5.59,1.14,7.63,3.18,2.03,2.04,3.15,4.76,3.14,7.64h0c-.02,5.94-4.86,10.77-10.8,10.77ZM650.77,293.1c-5.26,0-9.54,4.27-9.56,9.52-.02,5.27,4.26,9.57,9.53,9.59h.03c5.26,0,9.54-4.27,9.56-9.53,0-2.55-.98-4.95-2.78-6.76-1.8-1.81-4.2-2.81-6.75-2.82h-.03Z"/>
+    <path fill="#fff" d="M664.27,383.02l-12.3-.04.07-22.52c0-.8-.65-1.45-1.45-1.46h0c-.38,0-.74.15-1.02.42s-.43.64-.43,1.03l-.07,22.52-12.31-.04.16-51.25c0-.1-.04-.19-.1-.26-.07-.07-.16-.11-.25-.11h0c-.2,0-.36.16-.36.36l-.06,20.05-6.85-.02.08-24.38c.01-3.61,1.43-7.01,3.99-9.56,2.55-2.54,5.93-3.94,9.53-3.94h.04l15.61.05c7.46.02,13.51,6.11,13.49,13.58l-.08,24.38-6.83-.02.06-20.02c0-.12-.06-.21-.1-.25-.07-.07-.17-.12-.26-.11-.1,0-.2.04-.27.11-.07.07-.1.15-.1.25l-.18,51.22ZM653.22,381.75l9.82.03.18-49.98c0-.42.17-.82.47-1.12.31-.3.71-.47,1.14-.47.41-.01.84.17,1.14.48.3.3.47.7.46,1.13l-.06,18.78h4.35s.07-23.12.07-23.12c.02-6.78-5.48-12.31-12.25-12.33l-15.61-.05h-.04c-3.27,0-6.34,1.27-8.66,3.57-2.33,2.32-3.61,5.4-3.62,8.68l-.07,23.13h4.37s.06-18.79.06-18.79c0-.88.72-1.6,1.6-1.6h0c.43,0,.83.17,1.14.48.3.3.46.71.46,1.13l-.15,50,9.83.03.06-21.28c0-.72.28-1.39.79-1.9.51-.51,1.18-.79,1.9-.79h0c.72,0,1.39.29,1.9.8.51.51.78,1.19.78,1.91l-.07,21.28Z"/>
+    <path fill="#fff" d="M695.08,313.59h-.03c-2.88,0-5.59-1.14-7.63-3.19-2.03-2.05-3.15-4.76-3.14-7.65,0-2.88,1.14-5.59,3.19-7.62,2.04-2.02,4.74-3.14,7.61-3.14h.03c2.89,0,5.59,1.14,7.63,3.18,2.03,2.04,3.15,4.76,3.14,7.64,0,2.89-1.14,5.6-3.19,7.63-2.04,2.03-4.74,3.14-7.61,3.14ZM695.08,293.24c-5.26,0-9.54,4.27-9.56,9.52,0,2.56.98,4.96,2.78,6.77,1.8,1.81,4.19,2.81,6.75,2.82,2.57-.01,4.96-.98,6.77-2.78,1.81-1.8,2.81-4.2,2.82-6.75h0c0-2.55-.98-4.95-2.78-6.76-1.8-1.81-4.2-2.81-6.75-2.82h-.03Z"/>
+    <path fill="#fff" d="M708.58,383.16l-12.3-.04.07-22.52c0-.39-.15-.75-.42-1.03-.27-.27-.63-.42-1.02-.43h0c-.38,0-.75.15-1.02.42-.27.27-.43.64-.43,1.03l-.07,22.52-12.31-.04.16-51.24c0-.1-.04-.19-.1-.26-.07-.07-.19-.13-.25-.11-.12,0-.21.05-.25.1-.07.07-.11.16-.11.26l-.06,20.05-6.85-.02.08-24.38c.01-3.61,1.43-7.01,3.99-9.56,2.55-2.54,5.94-3.94,9.53-3.94h.04l15.61.05c7.46.02,13.51,6.12,13.49,13.58l-.08,24.38-6.83-.02.06-20.02c0-.12-.07-.21-.11-.25-.07-.07-.16-.11-.26-.11-.05.01-.2.04-.27.11-.07.07-.1.15-.1.25l-.18,51.22ZM697.52,381.88l9.82.03.18-49.98c0-.42.17-.82.47-1.12.31-.3.71-.47,1.14-.47h0c.88,0,1.6.72,1.6,1.6l-.06,18.78h4.35s.07-23.12.07-23.12h.62s-.62,0-.62,0c.02-6.78-5.48-12.31-12.25-12.33l-15.61-.05h-.04c-3.27,0-6.34,1.27-8.66,3.57-2.33,2.32-3.61,5.4-3.62,8.68l-.07,23.13h4.37s.06-18.79.06-18.79c0-.43.17-.84.47-1.14.3-.3.7-.46,1.13-.46h0c.43,0,.83.17,1.13.48.3.3.46.71.46,1.13l-.15,50,9.83.03.06-21.28c0-.72.28-1.39.79-1.9.51-.51,1.18-.79,1.89-.79.76.04,1.4.28,1.91.79.51.51.79,1.19.79,1.91l-.07,21.28Z"/>
+    <path fill="#fff" d="M749.2,302.96c-.02,5.63-4.58,10.17-10.21,10.15-5.62-.02-10.16-4.58-10.15-10.21.02-5.62,4.59-10.16,10.21-10.14s10.16,4.58,10.15,10.2Z"/>
+    <path fill="#fff" d="M759.67,327.74c.02-7.13-5.74-12.93-12.87-12.95l-15.61-.05c-7.13-.02-12.92,5.74-12.94,12.87l-.07,23.75,5.61.02.06-19.43c0-.54.43-.98.98-.98s.98.45.98.99l-.06,19.43h0l-.1,31.2,11.07.03.07-21.9c0-1.14.93-2.07,2.07-2.07s2.07.94,2.06,2.08l-.07,21.9,11.06.03.1-31.2h.02s.06-19.4.06-19.4c0-.54.45-.97,1-.97s.98.44.98.98l-.06,19.4,5.59.02.07-23.75Z"/>
+  </g>
+  <g>
+    <path fill="#fff" d="M244.94,744.06h-1.64v-15.08h-5.38v-1.5h12.4v1.5h-5.38v15.08Z"/>
+    <path fill="#fff" d="M252.28,727.48h1.63v7.19h8.77v-7.19h1.64v16.58h-1.64v-7.84h-8.77v7.84h-1.63v-16.58Z"/>
+    <path fill="#fff" d="M269.76,742.56h8.61v1.5h-10.24v-16.58h9.97v1.5h-8.34v5.69h7.79v1.5h-7.79v6.39Z"/>
+    <path fill="#fff" d="M298.54,730.48c-.56-.61-1.23-1.08-2-1.42-.77-.33-1.66-.5-2.66-.5s-1.96.2-2.78.58-1.53.92-2.1,1.58c-.58.66-1.02,1.43-1.33,2.3-.31.87-.47,1.79-.47,2.76s.16,1.89.47,2.76c.31.87.75,1.64,1.33,2.29.58.65,1.28,1.18,2.1,1.57s1.75.58,2.78.58c.91,0,1.74-.1,2.5-.3.76-.2,1.37-.46,1.84-.77v-5.03h-3.75v-1.5h5.38v7.49c-.88.55-1.82.95-2.84,1.22-1.01.27-2.07.4-3.16.4-1.21,0-2.33-.22-3.36-.66-1.03-.44-1.92-1.04-2.66-1.81-.74-.77-1.32-1.69-1.74-2.75s-.62-2.22-.62-3.49.21-2.43.64-3.49c.42-1.06,1.01-1.98,1.76-2.75.75-.77,1.64-1.38,2.66-1.81s2.13-.66,3.33-.66c1.29,0,2.41.2,3.36.6.95.4,1.77.95,2.45,1.65l-1.14,1.17Z"/>
+    <path fill="#fff" d="M319.48,735.77c0,1.26-.21,2.43-.64,3.49s-1.01,1.98-1.76,2.75c-.75.77-1.63,1.38-2.66,1.81-1.02.44-2.13.66-3.33.66s-2.31-.22-3.33-.66-1.91-1.04-2.66-1.81c-.75-.77-1.34-1.69-1.76-2.75-.42-1.06-.64-2.22-.64-3.49s.21-2.43.64-3.49c.42-1.06,1.01-1.98,1.76-2.75.75-.77,1.64-1.38,2.66-1.81s2.13-.66,3.33-.66,2.31.22,3.33.66c1.02.44,1.91,1.04,2.66,1.81.75.77,1.34,1.69,1.76,2.75.42,1.06.64,2.22.64,3.49ZM317.76,735.78c0-.97-.15-1.89-.46-2.76s-.74-1.64-1.32-2.3c-.58-.66-1.28-1.19-2.1-1.58s-1.75-.58-2.78-.58-1.96.2-2.78.58c-.83.39-1.53.92-2.1,1.58-.58.66-1.01,1.43-1.32,2.3s-.45,1.79-.45,2.76.15,1.89.45,2.76.74,1.64,1.32,2.29c.58.65,1.28,1.18,2.1,1.57s1.75.58,2.78.58,1.96-.19,2.78-.58,1.53-.91,2.1-1.57c.58-.65,1.01-1.42,1.32-2.29s.46-1.79.46-2.76Z"/>
+    <path fill="#fff" d="M338.33,735.77c0,1.26-.21,2.43-.64,3.49s-1.01,1.98-1.76,2.75c-.75.77-1.63,1.38-2.66,1.81-1.02.44-2.13.66-3.33.66s-2.31-.22-3.33-.66-1.91-1.04-2.66-1.81c-.75-.77-1.34-1.69-1.76-2.75-.42-1.06-.64-2.22-.64-3.49s.21-2.43.64-3.49c.42-1.06,1.01-1.98,1.76-2.75.75-.77,1.64-1.38,2.66-1.81s2.13-.66,3.33-.66,2.31.22,3.33.66c1.02.44,1.91,1.04,2.66,1.81.75.77,1.34,1.69,1.76,2.75.42,1.06.64,2.22.64,3.49ZM336.61,735.78c0-.97-.15-1.89-.46-2.76s-.74-1.64-1.32-2.3c-.58-.66-1.28-1.19-2.1-1.58s-1.75-.58-2.78-.58-1.96.2-2.78.58-1.53.92-2.1,1.58c-.58.66-1.01,1.43-1.32,2.3s-.45,1.79-.45,2.76.15,1.89.45,2.76.74,1.64,1.32,2.29c.58.65,1.28,1.18,2.1,1.57s1.75.58,2.78.58,1.96-.19,2.78-.58,1.53-.91,2.1-1.57c.58-.65,1.01-1.42,1.32-2.29s.46-1.79.46-2.76Z"/>
+    <path fill="#fff" d="M341.29,727.48h5.34c1,0,2,.17,3.01.51s1.92.86,2.73,1.56c.81.69,1.46,1.56,1.96,2.6.5,1.04.75,2.24.75,3.62s-.25,2.6-.75,3.63c-.5,1.03-1.16,1.89-1.96,2.59-.81.7-1.72,1.21-2.73,1.56-1.01.34-2.01.52-3.01.52h-5.34v-16.58ZM342.92,742.56h3.25c1.21,0,2.27-.2,3.17-.58.9-.39,1.65-.9,2.24-1.53.59-.63,1.03-1.35,1.33-2.17.29-.81.44-1.65.44-2.51s-.15-1.69-.44-2.51c-.3-.81-.74-1.53-1.33-2.17-.59-.63-1.34-1.14-2.24-1.53-.9-.39-1.96-.58-3.17-.58h-3.25v13.58Z"/>
+    <path fill="#fff" d="M362.73,744.06h-1.79l6.95-16.58h1.59l6.9,16.58h-1.82l-1.77-4.35h-8.31l-1.75,4.35ZM365.09,738.16h7.09l-3.54-8.8-3.54,8.8Z"/>
+    <path fill="#fff" d="M383.94,744.48c-1.21,0-2.2-.21-2.98-.64-.77-.43-1.39-.97-1.84-1.63-.46-.66-.77-1.37-.94-2.14-.17-.77-.26-1.5-.26-2.19v-10.4h1.63v10.21c0,.67.08,1.32.23,1.96.15.63.4,1.19.74,1.69s.79.89,1.35,1.19c.56.3,1.25.46,2.07.46s1.51-.15,2.07-.46,1.01-.7,1.35-1.19.59-1.05.74-1.69c.15-.63.23-1.28.23-1.96v-10.21h1.63v10.4c0,.69-.09,1.42-.26,2.19-.17.77-.49,1.49-.94,2.14-.45.66-1.07,1.2-1.85,1.63-.78.43-1.77.64-2.96.64Z"/>
+    <path fill="#fff" d="M393.68,727.48h5.34c1,0,2,.17,3.01.51s1.92.86,2.73,1.56c.81.69,1.46,1.56,1.96,2.6.5,1.04.75,2.24.75,3.62s-.25,2.6-.75,3.63c-.5,1.03-1.16,1.89-1.96,2.59-.81.7-1.72,1.21-2.73,1.56-1.01.34-2.01.52-3.01.52h-5.34v-16.58ZM395.32,742.56h3.25c1.21,0,2.27-.2,3.17-.58.9-.39,1.65-.9,2.24-1.53.59-.63,1.03-1.35,1.33-2.17.29-.81.44-1.65.44-2.51s-.15-1.69-.44-2.51c-.3-.81-.74-1.53-1.33-2.17-.59-.63-1.34-1.14-2.24-1.53-.9-.39-1.96-.58-3.17-.58h-3.25v13.58Z"/>
+    <path fill="#fff" d="M412.06,744.06h-1.63v-16.58h1.63v16.58Z"/>
+    <path fill="#fff" d="M417.51,742.56h8.61v1.5h-10.24v-16.58h9.97v1.5h-8.34v5.69h7.79v1.5h-7.79v6.39Z"/>
+    <path fill="#fff" d="M440.27,741.6h.04v-14.12h1.64v16.58h-2.04l-9.36-14.26h-.05v14.26h-1.63v-16.58h2.04l9.36,14.12Z"/>
+    <path fill="#fff" d="M459.3,741.37c-.27.42-.6.82-.99,1.2s-.83.71-1.34.99-1.07.51-1.68.68c-.61.17-1.28.25-2.01.25-1.21,0-2.33-.22-3.36-.66-1.03-.44-1.92-1.04-2.66-1.81-.74-.77-1.32-1.69-1.74-2.75s-.62-2.22-.62-3.49.21-2.43.64-3.49c.42-1.06,1.01-1.98,1.76-2.75.75-.77,1.64-1.38,2.66-1.81s2.13-.66,3.33-.66c.59,0,1.17.06,1.74.19.57.13,1.1.31,1.6.54.5.23.95.51,1.36.83.41.32.75.69,1.02,1.09l-1.36,1.03c-.17-.27-.39-.53-.67-.8s-.61-.5-.99-.7c-.38-.2-.79-.37-1.24-.49-.45-.12-.93-.19-1.44-.19-1.04,0-1.98.2-2.81.58-.83.39-1.53.91-2.1,1.58-.58.66-1.01,1.43-1.32,2.3-.3.87-.45,1.79-.45,2.75s.16,1.88.47,2.75c.31.87.75,1.64,1.33,2.3.58.66,1.28,1.19,2.1,1.57.83.39,1.75.58,2.78.58.92,0,1.8-.19,2.63-.58s1.53-1.01,2.09-1.87l1.27.84Z"/>
+    <path fill="#fff" d="M463.3,742.56h8.61v1.5h-10.24v-16.58h9.97v1.5h-8.34v5.69h7.79v1.5h-7.79v6.39Z"/>
+  </g>
+</svg>
+      <div class="client"><b>Villages Clubs du Soleil</b>Bilan de campagne · Audio digital &amp; cTV</div>
+    </div>
+    <div class="eyebrow">Bilan de campagne · Vague 3</div>
+    <h1>Hiver 2027 : l'audio et la cTV au service de la notoriété</h1>
+    <p class="sub">Restitution des résultats de la vague 3, diffusée du 23 au 30 novembre sur le temps fort White Friday : un volet audio digital (Spotify, Deezer, podcasts Ausha) et un volet cTV (M6+, Netflix, Disney+) pour installer l'offre auprès du plus grand nombre.</p>
+    <div class="pills">
+      <span class="pill"><b>Période</b> · 23/11 → 30/11/2026</span>
+      <span class="pill"><b>Budget</b> · 3 700 € HT</span>
+      <span class="pill"><b>Objectif</b> · Notoriété &amp; visibilité</span>
+      <span class="pill"><b>Zones</b> · IDF · AURA · HDF · PACA</span>
+    </div>
+  </div>
+</header>
+
+<nav class="anchors"><div class="wrap">
+  <a href="#objectifs">Objectifs</a><a href="#synthese">Synthèse</a><a href="#comparatif">Validé vs réalisé</a><a href="#dispositif">Dispositif</a><a href="#audio">Volet Audio</a><a href="#ctv">Volet cTV</a><a href="#rythme">Rythme de diffusion</a><a href="#geo">Géographie</a><a href="#audiences">Audiences</a><a href="#enseignements">Enseignements</a><a href="#contacts">Contacts</a>
+</div></nav>
+
+<section id="objectifs">
+  <div class="wrap">
+    <h2>Le rôle de ces leviers</h2>
+    <p class="lead">Avant de lire les chiffres, un rappel essentiel : l'audio digital et la cTV sont des leviers de <b style="color:var(--navy)">notoriété et de visibilité à 100 %</b>. Leur mission est de faire connaître l'offre au plus grand nombre, pas de générer directement des réservations.</p>
+    <div class="grid3">
+      <div class="card navy"><span class="num">1</span><h3>Objectif : être vu et entendu</h3><p>Le succès se mesure à la capacité à toucher la cible et à délivrer le message en entier, auprès d'un maximum de personnes, avec la bonne répétition.</p></div>
+      <div class="card ice"><span class="num">2</span><h3>Audio = écoutes complètes</h3><p>KPI principal : le nombre et le taux d'écoutes à 100 %. Le clic sur le visuel compagnon est un bonus d'engagement, pas l'indicateur de réussite.</p></div>
+      <div class="card ice"><span class="num">3</span><h3>cTV = vues complètes</h3><p>KPI principal : le nombre et le taux de vues à 100 %. La cTV travaille la mémorisation du message, pas le clic.</p></div>
+    </div>
+    <div class="card terra" style="margin-top:18px"><h3>Ce que ces leviers ne mesurent pas</h3><p>Les ventes et réservations dépendent de nombreux facteurs (prix, disponibilités, saisonnalité, autres canaux) et ne constituent pas un KPI de cette campagne. Les indicateurs de référence de ce bilan sont donc la couverture (reach), la répétition et les taux de complétion.</p></div>
+  </div>
+</section>
+
+<section id="synthese" class="alt">
+  <div class="wrap">
+    <h2>Synthèse des résultats</h2>
+    <p class="lead">En 8 jours, les deux volets ont délivré 137 707 impressions et 126 846 écoutes ou vues complètes. Les deux KPIs de visibilité dépassent largement les standards : 85,1 % d'écoutes complètes en audio, 95,70 % de vues complètes en cTV.</p>
+    <div class="stats">
+      <div class="stat hl"><div class="v">3 700 €</div><div class="l">budget HT du dispositif</div><span class="b">2 volets</span></div>
+      <div class="stat"><div class="v">137 707</div><div class="l">impressions totales</div><span class="b">100 % délivré</span></div>
+      <div class="stat"><div class="v">126 846</div><div class="l">écoutes et vues à 100 %</div><span class="b">92,1 % des impressions</span></div>
+      <div class="stat"><div class="v">34 426</div><div class="l">contacts uniques cumulés</div><span class="b">répétition 4 par volet</span></div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:26px"><table>
+      <thead><tr><th>Volet</th><th>Budget HT</th><th>Impressions</th><th>CPM effectif</th><th>Reach</th><th>Répétition</th><th>Complétion</th><th>Clics</th><th>KPI de coût</th></tr></thead>
+      <tbody>
+        <tr><td><b>Audio digital</b></td><td>700 €</td><td>46 703</td><td>14,99 €</td><td>11 675</td><td>4,0</td><td>85,1 %</td><td>441</td><td>Coût / écoute complète 0,018 €</td></tr>
+        <tr><td><b>cTV</b></td><td>3 000 €</td><td>91 004</td><td>32,97 €</td><td>22 751</td><td>4,0</td><td>95,70 %</td><td>-</td><td>Coût / vue complète 0,034 €</td></tr>
+        <tr class="tot"><td>Total</td><td>3 700 €</td><td>137 707</td><td>26,87 €</td><td>34 426</td><td>-</td><td>92,1 %</td><td>441</td><td>-</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Reach : contacts uniques par volet, additionnés (non dédupliqués entre audio et cTV). Clics audio : engagement complémentaire sur le visuel compagnon, hors KPI principal.</p>
+  </div>
+</section>
+
+<section id="comparatif">
+  <div class="wrap">
+    <h2>Validé vs réalisé</h2>
+    <p class="lead">Comparaison entre le plan validé pour la vague 3 et les résultats obtenus. Les volumes achetés ont été délivrés en totalité, et les taux d'écoute et de vue complète dépassent nettement les hypothèses du plan.</p>
+    <div class="grid3" style="margin-bottom:26px">
+      <div class="card navy"><h3><span class="up">+138 %</span> d'écoutes et vues complètes</h3><p>126 846 réalisées, contre 53 333 prévues dans le plan validé.</p></div>
+      <div class="card navy"><h3>100 % des impressions délivrées</h3><p>137 707 impressions diffusées pour 137 576 prévues, au CPM négocié.</p></div>
+      <div class="card navy"><h3>95,7 % de vues complètes</h3><p>Une complétion cTV quasi totale, pour 30 000 vues complètes prévues dans le plan.</p></div>
+    </div>
+    <div class="tbl-wrap"><table class="cmp">
+      <thead><tr><th>Indicateur</th><th>Validé · vague 3</th><th>Réalisé · vague 3</th><th>Écart</th></tr></thead>
+      <tbody>
+<tr class="grp"><td colspan="4">Audio digital · Spotify, Deezer, Ausha</td></tr>
+<tr><td>Budget HT</td><td>700 €</td><td>700 €</td><td>=</td></tr>
+<tr><td>CPM</td><td>15 €</td><td>14,99 € <small>effectif</small></td><td><span class="up">conforme</span></td></tr>
+<tr><td>Impressions</td><td>46 667</td><td>46 703</td><td><span class="up">conforme</span></td></tr>
+<tr><td>Écoutes à 100 %</td><td>23 333</td><td>39 754</td><td><span class="up">+70 %</span></td></tr>
+<tr><td>Taux d'écoute complète</td><td>50 %</td><td>85,1 %</td><td><span class="up">+35,1 pts</span></td></tr>
+<tr><td>Coût par écoute complète</td><td>0,030 €</td><td>0,018 €</td><td><span class="up">-41 %</span></td></tr>
+<tr class="grp"><td colspan="4">cTV · M6+, Netflix, Disney+</td></tr>
+<tr><td>Budget HT</td><td>3 000 €</td><td>3 000 €</td><td>=</td></tr>
+<tr><td>CPM</td><td>33 €</td><td>32,97 € <small>effectif</small></td><td><span class="up">conforme</span></td></tr>
+<tr><td>Impressions</td><td>90 909</td><td>91 004</td><td><span class="up">conforme</span></td></tr>
+<tr><td>Vues à 100 %</td><td>30 000</td><td>87 092</td><td><span class="up">+190 %</span></td></tr>
+<tr><td>Taux de vue complète</td><td>33 %</td><td>95,7 %</td><td><span class="up">+62,7 pts</span></td></tr>
+<tr><td>Coût par vue complète</td><td>0,100 €</td><td>0,034 €</td><td><span class="up">-66 %</span></td></tr>
+<tr class="tot"><td>Budget total</td><td>3 700 €</td><td>3 700 €</td><td>=</td></tr>
+<tr class="tot"><td>Impressions totales</td><td>137 576</td><td>137 707</td><td><span class="up">conforme</span></td></tr>
+<tr class="tot"><td>Écoutes + vues complètes</td><td>53 333</td><td>126 846</td><td><span class="up">+138 %</span></td></tr></tbody>
+    </table></div>
+    <div class="grid2" style="margin-top:22px">
+      <div class="card ice"><h3>Conformité du dispositif</h3><ul class="kv">
+        <li><span>Leviers</span><b>Audio + cTV · conforme</b></li>
+        <li><span>Rôle des leviers</span><b>Notoriété · temps fort · conforme</b></li>
+        <li><span>Période</span><b>23/11 → 30/11 · conforme</b></li>
+        <li><span>Zones</span><b>IDF, PACA, AURA, HDF · conforme</b></li>
+        <li><span>Répétition</span><b>4 sur chaque volet</b></li>
+        <li><span>Budget</span><b>3 700 € HT · aucun dépassement</b></li>
+      </ul></div>
+      <div class="card"><h3>Lecture</h3><p>Le volume acheté a été intégralement délivré, au CPM prévu. La vraie surperformance se joue sur la qualité d'exposition : 85,1 % des spots audio écoutés jusqu'au bout et 95,7 % des spots cTV vus en entier, soit plus de deux fois le nombre d'expositions complètes prévues.</p><p class="note">CPM effectif : budget investi rapporté aux impressions réellement délivrées. Plan validé : audio CPM 15 €, cTV + OTT CPM 33 €.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="dispositif" class="alt">
+  <div class="wrap">
+    <h2>Rappel du dispositif</h2>
+    <p class="lead">Deux leviers complémentaires activés sur la même semaine et les mêmes régions, au service d'un même objectif de notoriété.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>Volet Audio digital</h3>
+        <ul class="kv">
+          <li><span>Objectif</span><b>Notoriété · KPI écoutes à 100 %</b></li>
+          <li><span>Environnements</span><b>Spotify · Deezer · Podcasts Ausha</b></li>
+          <li><span>Période</span><b>23/11 → 30/11/2026</b></li>
+          <li><span>Mode d'achat</span><b>CPM 15 € HT</b></li>
+          <li><span>Budget</span><b>700 € HT</b></li>
+          <li><span>Répétition</span><b>4</b></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Volet cTV</h3>
+        <ul class="kv">
+          <li><span>Objectif</span><b>Notoriété · KPI vues à 100 %</b></li>
+          <li><span>Environnements</span><b>M6+ · Netflix · Disney+</b></li>
+          <li><span>Période</span><b>23/11 → 30/11/2026</b></li>
+          <li><span>Mode d'achat</span><b>CPM 33 € HT</b></li>
+          <li><span>Budget</span><b>3 000 € HT</b></li>
+          <li><span>Cible</span><b>H/F 30-50 ans, affinitaires voyage, montagne, outdoor</b></li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Zones géographiques communes aux deux volets : Île-de-France, Auvergne-Rhône-Alpes, Hauts-de-France, Provence-Alpes-Côte d'Azur.</p>
+  </div>
+</section>
+
+<section id="audio">
+  <div class="wrap">
+    <h2>Volet Audio digital</h2>
+    <p class="lead">46 703 impressions et 39 754 écoutes complètes (85,1 %). En complément, 441 auditeurs ont cliqué vers l'offre (CTR 0,94 %). Les trois plateformes affichent des performances très homogènes.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Plateforme</th><th>Budget HT</th><th>Impressions</th><th>Part</th><th>Clics</th><th>CTR</th><th>Écoutes 100 %</th><th>Complétion</th><th>CPC</th></tr></thead>
+      <tbody><tr><td><b>Spotify</b></td><td>343,01 €</td><td>22 885</td><td>49,0 %</td><td>216</td><td>0,94 %</td><td>19 287</td><td>84,3 %</td><td>1,59 €</td></tr><tr><td><b>Deezer</b></td><td>217,00 €</td><td>14 478</td><td>31,0 %</td><td>137</td><td>0,95 %</td><td>12 468</td><td>86,1 %</td><td>1,58 €</td></tr><tr><td><b>Podcasts · Ausha</b></td><td>139,99 €</td><td>9 340</td><td>20,0 %</td><td>88</td><td>0,94 %</td><td>7 999</td><td>85,6 %</td><td>1,59 €</td></tr><tr class="tot"><td>Total</td><td>700,00 €</td><td>46 703</td><td>100 %</td><td>441</td><td>0,94 %</td><td>39 754</td><td>85,1 %</td><td>1,59 €</td></tr></tbody>
+    </table></div>
+    <div class="grid3" style="margin-top:26px">
+      <div class="card ice"><span class="num">1</span><h3>Spotify</h3><p>49 % des impressions et 19 287 écoutes complètes : la plateforme qui apporte le plus de visibilité au volet.</p></div>
+      <div class="card ice"><span class="num">2</span><h3>Deezer</h3><p>31 % des impressions et la meilleure complétion du volet (86,1 %), avec un CTR de 0,95 %.</p></div>
+      <div class="card terra"><span class="num">3</span><h3>Podcasts · Ausha</h3><p>20 % des impressions et 85,6 % d'écoutes complètes : une écoute attentive, propre au format podcast.</p></div>
+    </div>
+    <div class="grid2" style="margin-top:26px">
+      <div class="card">
+        <h3>Complétion d'écoute vs benchmark</h3>
+        <div class="bench">
+          <div class="col"><div class="val">85,1 %</div><div class="bar me" style="height:136px"></div><div class="cap">Villages Clubs du Soleil</div></div>
+          <div class="col"><div class="val">70 %</div><div class="bar" style="height:112px"></div><div class="cap">Benchmark IAS</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Bonus d'engagement : CTR vs benchmark</h3>
+        <div class="bench">
+          <div class="col"><div class="val">0,94 %</div><div class="bar me" style="height:140px"></div><div class="cap">Villages Clubs du Soleil</div></div>
+          <div class="col"><div class="val">0,19 %</div><div class="bar" style="height:28px"></div><div class="cap">Benchmark IAS</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ctv" class="alt">
+  <div class="wrap">
+    <h2>Volet cTV</h2>
+    <p class="lead">Une diffusion premium sur trois plateformes de streaming, avec 95,70 % de complétion : la quasi-totalité des spots a été vue jusqu'au bout.</p>
+    <div class="stats">
+      <div class="stat hl"><div class="v">91 004</div><div class="l">impressions cTV</div><span class="b">3 éditeurs</span></div>
+      <div class="stat"><div class="v">87 092</div><div class="l">vues à 100 %</div><span class="b">KPI prioritaire</span></div>
+      <div class="stat"><div class="v">95,70 %</div><div class="l">taux de complétion</div><span class="b">pic 96,2 % le 29/11</span></div>
+      <div class="stat"><div class="v">0,034 €</div><div class="l">coût par vue complète</div><span class="b">CPM 33 €</span></div>
+      <div class="stat"><div class="v">22 751</div><div class="l">foyers uniques</div><span class="b">reach</span></div>
+      <div class="stat"><div class="v">4</div><div class="l">répétition moyenne</div><span class="b">4 expositions / foyer</span></div>
+      <div class="stat"><div class="v">3 000 €</div><div class="l">budget HT</div><span class="b">M6+ · Netflix · Disney+</span></div>
+      <div class="stat"><div class="v">11 376</div><div class="l">impressions par jour</div><span class="b">moyenne sur 8 jours</span></div>
+    </div>
+    <div class="grid2" style="margin-top:26px">
+      <div>
+        <h3>Répartition par éditeur</h3>
+        <div class="tbl-wrap"><table style="min-width:0">
+          <thead><tr><th>Éditeur</th><th>Part</th><th>Impressions</th><th>Budget HT</th></tr></thead>
+          <tbody><tr><td><b>M6+</b></td><td>34,18 %</td><td>31 105</td><td>1 025 €</td></tr><tr><td><b>Netflix</b></td><td>33,06 %</td><td>30 086</td><td>992 €</td></tr><tr><td><b>Disney+</b></td><td>32,76 %</td><td>29 813</td><td>983 €</td></tr><tr class="tot"><td>Total</td><td>100 %</td><td>91 004</td><td>3 000 €</td></tr></tbody>
+        </table></div>
+        <p class="note">Budget par éditeur réparti au prorata des impressions. Une répartition parfaitement équilibrée entre les trois plateformes.</p>
+      </div>
+      <div class="card">
+        <h3>Complétion vs benchmark cTV</h3>
+        <div class="bench">
+          <div class="col"><div class="val">95,70 %</div><div class="bar me" style="height:160px"></div><div class="cap">Villages Clubs du Soleil</div></div>
+          <div class="col"><div class="val">32 %</div><div class="bar" style="height:53px"></div><div class="cap">VTR benchmark IAS</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rythme">
+  <div class="wrap">
+    <h2>Rythme de diffusion</h2>
+    <p class="lead">Les deux volets ont été diffusés de façon régulière sur les 8 jours du temps fort, sans essoufflement en fin de vague.</p>
+    <h3>Audio : impressions et clics par jour</h3>
+    <div class="card">
+      <svg viewBox="0 0 760 260" class="chart" role="img" aria-label="Impressions et clics audio par jour"><line x1="44" x2="750" y1="214.0" y2="214.0" class="grid"/><text x="38" y="218.0" class="ax" text-anchor="end">0k</text><line x1="44" x2="750" y1="164.5" y2="164.5" class="grid"/><text x="38" y="168.5" class="ax" text-anchor="end">2k</text><line x1="44" x2="750" y1="115.0" y2="115.0" class="grid"/><text x="38" y="119.0" class="ax" text-anchor="end">4k</text><line x1="44" x2="750" y1="65.5" y2="65.5" class="grid"/><text x="38" y="69.5" class="ax" text-anchor="end">6k</text><line x1="44" x2="750" y1="16.0" y2="16.0" class="grid"/><text x="38" y="20.0" class="ax" text-anchor="end">8k</text><rect x="61.7" y="138.4" width="52.9" height="75.6" fill="var(--navy)"><title>23/11 · Spotify : 3 054 imp.</title></rect><rect x="61.7" y="90.6" width="52.9" height="47.8" fill="var(--ice)"><title>23/11 · Deezer : 1 932 imp.</title></rect><rect x="61.7" y="59.8" width="52.9" height="30.8" fill="#ffb79e"><title>23/11 · Ausha : 1 246 imp.</title></rect><text x="88.1" y="230" class="ax" text-anchor="middle">23/11</text><text x="88.1" y="244" class="ax mute" text-anchor="middle">lun</text><rect x="149.9" y="145.9" width="52.9" height="68.1" fill="var(--navy)"><title>24/11 · Spotify : 2 751 imp.</title></rect><rect x="149.9" y="102.8" width="52.9" height="43.1" fill="var(--ice)"><title>24/11 · Deezer : 1 740 imp.</title></rect><rect x="149.9" y="75.1" width="52.9" height="27.8" fill="#ffb79e"><title>24/11 · Ausha : 1 123 imp.</title></rect><text x="176.4" y="230" class="ax" text-anchor="middle">24/11</text><text x="176.4" y="244" class="ax mute" text-anchor="middle">mar</text><rect x="238.2" y="144.0" width="52.9" height="70.0" fill="var(--navy)"><title>25/11 · Spotify : 2 830 imp.</title></rect><rect x="238.2" y="99.6" width="52.9" height="44.3" fill="var(--ice)"><title>25/11 · Deezer : 1 791 imp.</title></rect><rect x="238.2" y="71.0" width="52.9" height="28.6" fill="#ffb79e"><title>25/11 · Ausha : 1 155 imp.</title></rect><text x="264.6" y="230" class="ax" text-anchor="middle">25/11</text><text x="264.6" y="244" class="ax mute" text-anchor="middle">mer</text><rect x="326.4" y="144.9" width="52.9" height="69.1" fill="var(--navy)"><title>26/11 · Spotify : 2 793 imp.</title></rect><rect x="326.4" y="101.1" width="52.9" height="43.7" fill="var(--ice)"><title>26/11 · Deezer : 1 767 imp.</title></rect><rect x="326.4" y="72.9" width="52.9" height="28.2" fill="#ffb79e"><title>26/11 · Ausha : 1 140 imp.</title></rect><text x="352.9" y="230" class="ax" text-anchor="middle">26/11</text><text x="352.9" y="244" class="ax mute" text-anchor="middle">jeu</text><rect x="414.6" y="145.6" width="52.9" height="68.4" fill="var(--navy)"><title>27/11 · Spotify : 2 762 imp.</title></rect><rect x="414.6" y="102.4" width="52.9" height="43.2" fill="var(--ice)"><title>27/11 · Deezer : 1 747 imp.</title></rect><rect x="414.6" y="74.5" width="52.9" height="27.9" fill="#ffb79e"><title>27/11 · Ausha : 1 127 imp.</title></rect><text x="441.1" y="230" class="ax" text-anchor="middle">27/11</text><text x="441.1" y="244" class="ax mute" text-anchor="middle">ven</text><rect x="502.9" y="146.9" width="52.9" height="67.1" fill="var(--navy)"><title>28/11 · Spotify : 2 712 imp.</title></rect><rect x="502.9" y="104.4" width="52.9" height="42.5" fill="var(--ice)"><title>28/11 · Deezer : 1 716 imp.</title></rect><rect x="502.9" y="77.0" width="52.9" height="27.4" fill="#ffb79e"><title>28/11 · Ausha : 1 107 imp.</title></rect><text x="529.4" y="230" class="ax" text-anchor="middle">28/11</text><text x="529.4" y="244" class="ax mute" text-anchor="middle">sam</text><rect x="591.1" y="141.6" width="52.9" height="72.4" fill="var(--navy)"><title>29/11 · Spotify : 2 925 imp.</title></rect><rect x="591.1" y="95.8" width="52.9" height="45.8" fill="var(--ice)"><title>29/11 · Deezer : 1 850 imp.</title></rect><rect x="591.1" y="66.3" width="52.9" height="29.6" fill="#ffb79e"><title>29/11 · Ausha : 1 194 imp.</title></rect><text x="617.6" y="230" class="ax" text-anchor="middle">29/11</text><text x="617.6" y="244" class="ax mute" text-anchor="middle">dim</text><rect x="679.4" y="138.3" width="52.9" height="75.7" fill="var(--navy)"><title>30/11 · Spotify : 3 058 imp.</title></rect><rect x="679.4" y="90.4" width="52.9" height="47.9" fill="var(--ice)"><title>30/11 · Deezer : 1 935 imp.</title></rect><rect x="679.4" y="59.5" width="52.9" height="30.9" fill="#ffb79e"><title>30/11 · Ausha : 1 248 imp.</title></rect><text x="705.9" y="230" class="ax" text-anchor="middle">30/11</text><text x="705.9" y="244" class="ax mute" text-anchor="middle">lun</text><polyline fill="none" stroke="var(--terra-d)" stroke-width="3" points="88.1,92.7 176.4,77.9 264.6,72.9 352.9,80.3 441.1,80.3 529.4,65.5 617.6,70.4 705.9,80.3"/><circle cx="88.1" cy="92.7" r="4" fill="#fff" stroke="var(--terra-d)" stroke-width="2"><title>23/11 : 49.0 clics</title></circle><circle cx="176.4" cy="77.9" r="4" fill="#fff" stroke="var(--terra-d)" stroke-width="2"><title>24/11 : 55.0 clics</title></circle><circle cx="264.6" cy="72.9" r="4" fill="#fff" stroke="var(--terra-d)" stroke-width="2"><title>25/11 : 57.0 clics</title></circle><circle cx="352.9" cy="80.3" r="4" fill="#fff" stroke="var(--terra-d)" stroke-width="2"><title>26/11 : 54.0 clics</title></circle><circle cx="441.1" cy="80.3" r="4" fill="#fff" stroke="var(--terra-d)" stroke-width="2"><title>27/11 : 54.0 clics</title></circle><circle cx="529.4" cy="65.5" r="4" fill="#fff" stroke="var(--terra-d)" stroke-width="2"><title>28/11 : 60.0 clics</title></circle><circle cx="617.6" cy="70.4" r="4" fill="#fff" stroke="var(--terra-d)" stroke-width="2"><title>29/11 : 58.0 clics</title></circle><circle cx="705.9" cy="80.3" r="4" fill="#fff" stroke="var(--terra-d)" stroke-width="2"><title>30/11 : 54.0 clics</title></circle></svg>
+      <div class="legend"><span><i style="background:var(--navy)"></i>Spotify</span><span><i style="background:var(--ice)"></i>Deezer</span><span><i style="background:#ffb79e"></i>Podcasts Ausha</span><span><i style="background:#fff;border:2px solid var(--terra-d);border-radius:50%"></i>Clics (échelle 0-80)</span></div>
+    </div>
+    <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700;color:var(--navy)">Détail audio jour par jour</summary>
+    <div class="tbl-wrap" style="margin-top:12px"><table>
+      <thead><tr><th>Jour</th><th>Impressions</th><th>Clics</th><th>CTR</th><th>Écoutes 100 %</th><th>Complétion</th></tr></thead>
+      <tbody><tr><td>Lun 23/11</td><td>6 232</td><td>49</td><td>0,79 %</td><td>5 087</td><td>81,6 %</td></tr><tr><td>Mar 24/11</td><td>5 614</td><td>55</td><td>0,98 %</td><td>4 967</td><td>88,5 %</td></tr><tr><td>Mer 25/11</td><td>5 776</td><td>57</td><td>0,99 %</td><td>4 961</td><td>85,9 %</td></tr><tr><td>Jeu 26/11</td><td>5 700</td><td>54</td><td>0,95 %</td><td>4 992</td><td>87,6 %</td></tr><tr><td>Ven 27/11</td><td>5 636</td><td>54</td><td>0,96 %</td><td>4 884</td><td>86,7 %</td></tr><tr><td>Sam 28/11</td><td>5 535</td><td>60</td><td>1,08 %</td><td>5 068</td><td>91,6 %</td></tr><tr><td>Dim 29/11</td><td>5 969</td><td>58</td><td>0,97 %</td><td>4 914</td><td>82,3 %</td></tr><tr><td>Lun 30/11</td><td>6 241</td><td>54</td><td>0,87 %</td><td>4 881</td><td>78,2 %</td></tr><tr class="tot"><td>Total</td><td>46 703</td><td>441</td><td>0,94 %</td><td>39 754</td><td>85,1 %</td></tr></tbody>
+    </table></div></details>
+    <p class="note">Audio : meilleur CTR quotidien le samedi 28/11 (1,08 %), pic de clics le samedi 28/11 (60 clics).</p>
+
+    <h3 style="margin-top:40px">cTV : impressions et complétion par jour</h3>
+    <div class="card">
+      <svg viewBox="0 0 760 250" class="chart" role="img" aria-label="Impressions cTV par jour"><line x1="44" x2="750" y1="204.0" y2="204.0" class="grid"/><text x="38" y="208.0" class="ax" text-anchor="end">0k</text><line x1="44" x2="750" y1="157.0" y2="157.0" class="grid"/><text x="38" y="161.0" class="ax" text-anchor="end">3,5k</text><line x1="44" x2="750" y1="110.0" y2="110.0" class="grid"/><text x="38" y="114.0" class="ax" text-anchor="end">7k</text><line x1="44" x2="750" y1="63.0" y2="63.0" class="grid"/><text x="38" y="67.0" class="ax" text-anchor="end">10,5k</text><line x1="44" x2="750" y1="16.0" y2="16.0" class="grid"/><text x="38" y="20.0" class="ax" text-anchor="end">14k</text><rect x="61.7" y="43.0" width="52.9" height="161.0" rx="3" fill="var(--navy)"><title>23/11 : 11 987 imp. · complétion 95,4 %</title></rect><text x="88.1" y="220" class="ax" text-anchor="middle">23/11</text><text x="88.1" y="234" class="ax mute" text-anchor="middle">lun</text><rect x="149.9" y="40.3" width="52.9" height="163.7" rx="3" fill="var(--navy)"><title>24/11 : 12 192 imp. · complétion 95,7 %</title></rect><text x="176.4" y="220" class="ax" text-anchor="middle">24/11</text><text x="176.4" y="234" class="ax mute" text-anchor="middle">mar</text><rect x="238.2" y="41.5" width="52.9" height="162.5" rx="3" fill="var(--navy)"><title>25/11 : 12 098 imp. · complétion 95,3 %</title></rect><text x="264.6" y="220" class="ax" text-anchor="middle">25/11</text><text x="264.6" y="234" class="ax mute" text-anchor="middle">mer</text><rect x="326.4" y="60.8" width="52.9" height="143.2" rx="3" fill="var(--navy)"><title>26/11 : 10 661 imp. · complétion 96,1 %</title></rect><text x="352.9" y="220" class="ax" text-anchor="middle">26/11</text><text x="352.9" y="234" class="ax mute" text-anchor="middle">jeu</text><rect x="414.6" y="48.3" width="52.9" height="155.7" rx="3" fill="var(--navy)"><title>27/11 : 11 597 imp. · complétion 95,6 %</title></rect><text x="441.1" y="220" class="ax" text-anchor="middle">27/11</text><text x="441.1" y="234" class="ax mute" text-anchor="middle">ven</text><rect x="502.9" y="60.0" width="52.9" height="144.0" rx="3" fill="var(--navy)"><title>28/11 : 10 722 imp. · complétion 95,9 %</title></rect><text x="529.4" y="220" class="ax" text-anchor="middle">28/11</text><text x="529.4" y="234" class="ax mute" text-anchor="middle">sam</text><rect x="591.1" y="58.3" width="52.9" height="145.7" rx="3" fill="var(--navy)"><title>29/11 : 10 849 imp. · complétion 96,2 %</title></rect><text x="617.6" y="220" class="ax" text-anchor="middle">29/11</text><text x="617.6" y="234" class="ax mute" text-anchor="middle">dim</text><rect x="679.4" y="57.7" width="52.9" height="146.3" rx="3" fill="var(--navy)"><title>30/11 : 10 898 imp. · complétion 95,5 %</title></rect><text x="705.9" y="220" class="ax" text-anchor="middle">30/11</text><text x="705.9" y="234" class="ax mute" text-anchor="middle">lun</text><polyline fill="none" stroke="var(--terra-d)" stroke-width="3" points="88.1,61.1 176.4,52.7 264.6,63.9 352.9,41.4 441.1,55.5 529.4,47.0 617.6,38.6 705.9,58.3"/><circle cx="88.1" cy="61.1" r="4" fill="#fff" stroke="var(--terra-d)" stroke-width="2"><title>23/11 : complétion 95,4 %</title></circle><circle cx="176.4" cy="52.7" r="4" fill="#fff" stroke="var(--terra-d)" stroke-width="2"><title>24/11 : complétion 95,7 %</title></circle><circle cx="264.6" cy="63.9" r="4" fill="#fff" stroke="var(--terra-d)" stroke-width="2"><title>25/11 : complétion 95,3 %</title></circle><circle cx="352.9" cy="41.4" r="4" fill="#fff" stroke="var(--terra-d)" stroke-width="2"><title>26/11 : complétion 96,1 %</title></circle><circle cx="441.1" cy="55.5" r="4" fill="#fff" stroke="var(--terra-d)" stroke-width="2"><title>27/11 : complétion 95,6 %</title></circle><circle cx="529.4" cy="47.0" r="4" fill="#fff" stroke="var(--terra-d)" stroke-width="2"><title>28/11 : complétion 95,9 %</title></circle><circle cx="617.6" cy="38.6" r="4" fill="#fff" stroke="var(--terra-d)" stroke-width="2"><title>29/11 : complétion 96,2 %</title></circle><circle cx="705.9" cy="58.3" r="4" fill="#fff" stroke="var(--terra-d)" stroke-width="2"><title>30/11 : complétion 95,5 %</title></circle></svg>
+      <div class="legend"><span><i style="background:var(--navy)"></i>Impressions cTV</span><span><i style="background:#fff;border:2px solid var(--terra-d);border-radius:50%"></i>Taux de complétion (95 à 97 %)</span></div>
+    </div>
+    <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700;color:var(--navy)">Détail cTV jour par jour</summary>
+    <div class="tbl-wrap" style="margin-top:12px"><table>
+      <thead><tr><th>Jour</th><th>Impressions</th><th>Vues à 100 %</th><th>Complétion</th></tr></thead>
+      <tbody><tr><td>Lun 23/11</td><td>11 987</td><td>11 436</td><td>95,4 %</td></tr><tr><td>Mar 24/11</td><td>12 192</td><td>11 668</td><td>95,7 %</td></tr><tr><td>Mer 25/11</td><td>12 098</td><td>11 529</td><td>95,3 %</td></tr><tr><td>Jeu 26/11</td><td>10 661</td><td>10 245</td><td>96,1 %</td></tr><tr><td>Ven 27/11</td><td>11 597</td><td>11 087</td><td>95,6 %</td></tr><tr><td>Sam 28/11</td><td>10 722</td><td>10 282</td><td>95,9 %</td></tr><tr><td>Dim 29/11</td><td>10 849</td><td>10 437</td><td>96,2 %</td></tr><tr><td>Lun 30/11</td><td>10 898</td><td>10 408</td><td>95,5 %</td></tr><tr class="tot"><td>Total</td><td>91 004</td><td>87 092</td><td>95,7 %</td></tr></tbody>
+    </table></div></details>
+    <p class="note">cTV : meilleure complétion le dimanche 29/11 (96,2 %).</p>
+  </div>
+</section>
+
+<section id="geo" class="alt">
+  <div class="wrap">
+    <h2>Répartition géographique</h2>
+    <p class="lead">Sur les deux volets, l'Île-de-France arrive en tête (46 % en audio, 35 % en cTV), suivie de l'Auvergne-Rhône-Alpes, région de proximité avec les massifs alpins.</p>
+    <div class="grid2">
+      <div class="card"><h3>Audio</h3><div class="hb"><div class="hb-l">Île-de-France</div><div class="hb-t"><div class="hb-f" style="width:100.0%;background:var(--navy)"></div></div><div class="hb-v">21 484 <span>46,0 %</span></div></div><div class="hb"><div class="hb-l">Auvergne-Rhône-Alpes</div><div class="hb-t"><div class="hb-f" style="width:54.3%;background:var(--navy)"></div></div><div class="hb-v">11 676 <span>25,0 %</span></div></div><div class="hb"><div class="hb-l">Provence-Alpes-Côte d'Azur</div><div class="hb-t"><div class="hb-f" style="width:32.6%;background:var(--navy)"></div></div><div class="hb-v">7 005 <span>15,0 %</span></div></div><div class="hb"><div class="hb-l">Hauts-de-France</div><div class="hb-t"><div class="hb-f" style="width:30.4%;background:var(--navy)"></div></div><div class="hb-v">6 538 <span>14,0 %</span></div></div></div>
+      <div class="card"><h3>cTV</h3><div class="hb"><div class="hb-l">Île-de-France</div><div class="hb-t"><div class="hb-f" style="width:100.0%;background:var(--ice)"></div></div><div class="hb-v">31 847 <span>35,0 %</span></div></div><div class="hb"><div class="hb-l">Auvergne-Rhône-Alpes</div><div class="hb-t"><div class="hb-f" style="width:77.3%;background:var(--ice)"></div></div><div class="hb-v">24 613 <span>27,0 %</span></div></div><div class="hb"><div class="hb-l">Provence-Alpes-Côte d'Azur</div><div class="hb-t"><div class="hb-f" style="width:60.5%;background:var(--ice)"></div></div><div class="hb-v">19 276 <span>21,2 %</span></div></div><div class="hb"><div class="hb-l">Hauts-de-France</div><div class="hb-t"><div class="hb-f" style="width:47.9%;background:var(--ice)"></div></div><div class="hb-v">15 268 <span>16,8 %</span></div></div></div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:22px"><table>
+      <thead><tr><th>cTV · Zone</th><th>Impressions</th><th>Répartition</th><th>Foyers uniques</th></tr></thead>
+      <tbody><tr><td>Île-de-France</td><td>31 847</td><td>35,00 %</td><td>7 964</td></tr><tr><td>Auvergne-Rhône-Alpes</td><td>24 613</td><td>27,05 %</td><td>6 153</td></tr><tr><td>Provence-Alpes-Côte d'Azur</td><td>19 276</td><td>21,18 %</td><td>4 819</td></tr><tr><td>Hauts-de-France</td><td>15 268</td><td>16,78 %</td><td>3 815</td></tr><tr class="tot"><td>Total</td><td>91 004</td><td>100 %</td><td>22 751</td></tr></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="audiences">
+  <div class="wrap">
+    <h2>Audiences touchées</h2>
+    <p class="lead">Deux leviers, deux audiences complémentaires : l'audio touche une audience légèrement masculine, la cTV une audience légèrement féminine. Les segments affinitaires portent plus de la moitié du volume sur chaque volet.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>Audio · hommes / femmes</h3>
+        <div class="donut-box"><svg viewBox="0 0 150 150" class="donut" role="img"><g transform="rotate(-90 75.0 75.0)"><circle cx="75.0" cy="75.0" r="64.0" fill="none" stroke="var(--navy)" stroke-width="22" stroke-dasharray="209.10 193.02" stroke-dashoffset="0.00"><title>Hommes : 52 %</title></circle><circle cx="75.0" cy="75.0" r="64.0" fill="none" stroke="var(--ice)" stroke-width="22" stroke-dasharray="193.02 209.10" stroke-dashoffset="-209.10"><title>Femmes : 48 %</title></circle></g></svg>
+          <div class="legend" style="flex-direction:column;gap:8px;margin:0"><span><i style="background:var(--navy)"></i><b style="color:var(--navy)">52 %</b> hommes</span><span><i style="background:var(--ice)"></i><b style="color:var(--navy)">48 %</b> femmes</span><span><i style="background:var(--terra)"></i><b style="color:var(--navy)">56,5 %</b> ciblage affinitaire</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>cTV · hommes / femmes</h3>
+        <div class="donut-box"><svg viewBox="0 0 150 150" class="donut" role="img"><g transform="rotate(-90 75.0 75.0)"><circle cx="75.0" cy="75.0" r="64.0" fill="none" stroke="var(--terra)" stroke-width="22" stroke-dasharray="209.10 193.02" stroke-dashoffset="0.00"><title>Femmes : 52 %</title></circle><circle cx="75.0" cy="75.0" r="64.0" fill="none" stroke="var(--navy)" stroke-width="22" stroke-dasharray="193.02 209.10" stroke-dashoffset="-209.10"><title>Hommes : 48 %</title></circle></g></svg>
+          <div class="legend" style="flex-direction:column;gap:8px;margin:0"><span><i style="background:var(--terra)"></i><b style="color:var(--navy)">52 %</b> femmes</span><span><i style="background:var(--navy)"></i><b style="color:var(--navy)">48 %</b> hommes</span><span><i style="background:var(--ice)"></i><b style="color:var(--navy)">56,9 %</b> ciblage affinitaire</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:22px">
+      <div class="card"><h3>Audio · top segments affinitaires</h3><div class="hb"><div class="hb-l">Musique grand public / Lifestyle</div><div class="hb-t"><div class="hb-f" style="width:100.0%;background:var(--terra)"></div></div><div class="hb-v">28 %</div></div><div class="hb"><div class="hb-l">Actualités & Société</div><div class="hb-t"><div class="hb-f" style="width:78.6%;background:var(--terra)"></div></div><div class="hb-v">22 %</div></div><div class="hb"><div class="hb-l">Business & Développement professionnel</div><div class="hb-t"><div class="hb-f" style="width:71.4%;background:var(--terra)"></div></div><div class="hb-v">20 %</div></div><div class="hb"><div class="hb-l">Culture, Société & Développement personnel</div><div class="hb-t"><div class="hb-f" style="width:60.7%;background:var(--terra)"></div></div><div class="hb-v">17 %</div></div><div class="hb"><div class="hb-l">Sport & Performance</div><div class="hb-t"><div class="hb-f" style="width:46.4%;background:var(--terra)"></div></div><div class="hb-v">13 %</div></div></div>
+      <div class="card"><h3>cTV · top segments affinitaires</h3><div class="hb"><div class="hb-l">Voyages & Vacances</div><div class="hb-t"><div class="hb-f" style="width:100.0%;background:var(--ice)"></div></div><div class="hb-v">26 %</div></div><div class="hb"><div class="hb-l">Montagne & Ski</div><div class="hb-t"><div class="hb-f" style="width:92.3%;background:var(--ice)"></div></div><div class="hb-v">24 %</div></div><div class="hb"><div class="hb-l">Loisirs & Activités Outdoor</div><div class="hb-t"><div class="hb-f" style="width:73.1%;background:var(--ice)"></div></div><div class="hb-v">19 %</div></div><div class="hb"><div class="hb-l">Bien-être & Lifestyle</div><div class="hb-t"><div class="hb-f" style="width:69.2%;background:var(--ice)"></div></div><div class="hb-v">18 %</div></div><div class="hb"><div class="hb-l">Gastronomie & Sorties</div><div class="hb-t"><div class="hb-f" style="width:50.0%;background:var(--ice)"></div></div><div class="hb-v">13 %</div></div></div>
+    </div>
+    <div class="card" style="margin-top:22px">
+      <h3>cTV · répartition par âge</h3>
+      <div class="hb"><div class="hb-l">30-34 ans</div><div class="hb-t" style="display:flex"><div class="hb-f" style="width:27.4%;background:var(--terra);border-radius:999px 0 0 999px"></div><div class="hb-f" style="width:25.3%;background:var(--navy);border-radius:0 999px 999px 0"></div></div><div class="hb-v">19 700 <span>22 %</span></div></div><div class="hb"><div class="hb-l">35-44 ans</div><div class="hb-t" style="display:flex"><div class="hb-f" style="width:50.0%;background:var(--terra);border-radius:999px 0 0 999px"></div><div class="hb-f" style="width:46.2%;background:var(--navy);border-radius:0 999px 999px 0"></div></div><div class="hb-v">36 000 <span>40 %</span></div></div><div class="hb"><div class="hb-l">45-50 ans</div><div class="hb-t" style="display:flex"><div class="hb-f" style="width:48.4%;background:var(--terra);border-radius:999px 0 0 999px"></div><div class="hb-f" style="width:45.9%;background:var(--navy);border-radius:0 999px 999px 0"></div></div><div class="hb-v">35 304 <span>39 %</span></div></div>
+      <div class="legend"><span><i style="background:var(--terra)"></i>Femmes</span><span><i style="background:var(--navy)"></i>Hommes</span></div>
+      <p class="note">Les 35-50 ans concentrent 78 % des impressions cTV : le cœur des familles avec enfants.</p>
+    </div>
+    <div class="grid3" style="margin-top:22px">
+      <div class="card persona"><div class="g">●</div><h3>Familles</h3><p>35-50 ans, majoritaires en cTV : la cible naturelle des clubs enfants et du tout compris.</p></div>
+      <div class="card persona"><div class="g">■</div><h3>Amoureux de la montagne</h3><p>Voyages, montagne &amp; ski et outdoor représentent 69 % des affinités cTV : une audience déjà en projet de vacances.</p></div>
+      <div class="card persona"><div class="g">◆</div><h3>Actifs connectés</h3><p>En audio, lifestyle, actualités et business dominent : un profil actif, touché dans ses moments d'écoute du quotidien.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="enseignements" class="alt">
+  <div class="wrap">
+    <h2>Enseignements &amp; recommandations</h2>
+    <p class="lead">Ce qu'il faut retenir de la vague 3, et les pistes pour la suite de la saison.</p>
+    <div class="grid3">
+      <div class="card"><span class="num">1</span><h3>Un duo complémentaire</h3><p>La cTV installe l'offre auprès des familles sur le grand écran (95,7 % de vues complètes), l'audio la rappelle dans les moments d'écoute du quotidien (85,1 % d'écoutes complètes).</p></div>
+      <div class="card"><span class="num">2</span><h3>Un message vu et entendu</h3><p>126 846 écoutes et vues complètes en une semaine : l'offre a été intégralement délivrée à plus de 9 contacts sur 10.</p></div>
+      <div class="card"><span class="num">3</span><h3>Des éditeurs à conserver</h3><p>Équilibre parfait M6+ / Netflix / Disney+ en cTV, Spotify / Deezer / Ausha en audio : chaque plateforme performe, le mix est à reconduire.</p></div>
+      <div class="card ice"><span class="num">4</span><h3>La data, moteur de performance</h3><p>Les segments affinitaires (voyage, montagne, outdoor) portent plus de la moitié du volume sur les deux volets : à renforcer sur les prochaines vagues.</p></div>
+      <div class="card ice"><span class="num">5</span><h3>Capitaliser avant Noël</h3><p>Enchaîner sur la dernière fenêtre de décembre permet de capitaliser sur les 34 426 contacts exposés pendant ce temps fort.</p></div>
+      <div class="card terra"><span class="num">6</span><h3>Installer la marque dans la durée</h3><p>La notoriété se construit par la répétition : la régularité des vagues sur la saison d'hiver ancre Villages Clubs du Soleil dans l'esprit des familles.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contacts">
+  <div class="wrap">
+    <h2>Contacts</h2>
+    <div class="contacts">
+      <a class="ct" href="mailto:jerome@thegoodweb.eu"><b>Jérôme Fages</b><span>Directeur commercial</span><span>06 18 74 66 75</span><em>jerome@thegoodweb.eu</em></a>
+      <a class="ct" href="mailto:mathilde@thegoodweb.eu"><b>Mathilde Coriton</b><span>Directrice de clientèle</span><span>06 48 61 92 92</span><em>mathilde@thegoodweb.eu</em></a>
+      <a class="ct" href="mailto:sofien@thegoodweb.eu"><b>Sofien Chaganiou</b><span>Chef de publicité</span><span>07 67 84 70 67</span><em>sofien@thegoodweb.eu</em></a>
+      <div class="ct off"><b>Pôle activation</b><span>Mise en ligne &amp; suivi</span><span>&nbsp;</span><em>activation@thegoodweb.eu</em></div>
+    </div>
+    <div class="foot">
+      <svg class="logo" style="height:88px;width:auto" aria-label="The Good Web" role="img"  xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="214 252 572 496">
+  
+  <defs>
+    
+  </defs>
+  <g>
+    <path fill="#fff" d="M292.13,387.3h-42.97v-94.37h-31.41v-37.41h105.8v37.41h-31.41v94.37Z"/>
+    <path fill="#fff" d="M411.11,337.23h-35.03v50.07h-42.97v-131.78h42.79v44.67h35.03v-44.67h43.15v131.78h-42.97v-50.07Z"/>
+    <path fill="#fff" d="M474.29,255.52h87.92v36.85h-47.48v11.35h44.59v34.43h-44.59v12.28h50.55v36.85h-90.99v-131.78Z"/>
+    <path fill="#fff" d="M288.42,538.95c-10.11,0-19.47-1.61-28.07-4.84-8.61-3.23-16.07-7.85-22.39-13.87-6.32-6.02-11.28-13.31-14.89-21.87-3.61-8.56-5.42-18.11-5.42-28.66s1.81-20.1,5.42-28.66c3.61-8.56,8.54-15.88,14.8-21.96,6.26-6.08,13.6-10.76,22.03-14.05,8.42-3.29,17.45-4.93,27.08-4.93s19.47,1.68,28.44,5.03c8.96,3.35,16.28,7.94,21.94,13.77l-25.1,31.08c-2.65-3.23-5.78-5.8-9.39-7.72-3.61-1.92-8.07-2.89-13.36-2.89-3.49,0-6.89.72-10.2,2.14-3.31,1.43-6.23,3.48-8.76,6.14-2.53,2.67-4.58,5.86-6.14,9.59-1.57,3.72-2.35,7.88-2.35,12.47,0,9.18,2.32,16.66,6.95,22.43,4.63,5.77,12.07,8.66,22.3,8.66,1.81,0,3.67-.15,5.6-.46,1.92-.31,3.43-.77,4.51-1.4v-10.05h-20.58v-34.81h58.68v72.03c-3.01,1.86-6.47,3.57-10.38,5.12-3.91,1.55-8.07,2.89-12.46,4-4.39,1.12-9,2.02-13.81,2.7-4.82.68-9.63,1.02-14.44,1.02Z"/>
+    <path fill="#fff" d="M351.61,468.97c0-10.55,1.81-20.07,5.42-28.57,3.61-8.5,8.58-15.73,14.89-21.68,6.32-5.96,13.81-10.55,22.48-13.77,8.67-3.23,18.05-4.84,28.16-4.84s19.5,1.61,28.17,4.84c8.67,3.23,16.19,7.82,22.57,13.77,6.38,5.96,11.37,13.19,14.99,21.68,3.61,8.5,5.42,18.02,5.42,28.57s-1.81,20.17-5.42,28.85c-3.61,8.69-8.61,16.1-14.99,22.24-6.38,6.14-13.9,10.89-22.57,14.24-8.67,3.35-18.05,5.03-28.17,5.03s-19.5-1.68-28.16-5.03-16.16-8.1-22.48-14.24c-6.32-6.14-11.28-13.56-14.89-22.24-3.61-8.68-5.42-18.3-5.42-28.85ZM397.28,468.97c0,4.35.63,8.31,1.9,11.91,1.26,3.6,3.01,6.7,5.24,9.31,2.23,2.61,4.9,4.62,8.03,6.05,3.13,1.43,6.5,2.14,10.11,2.14s6.95-.71,10.02-2.14c3.07-1.42,5.75-3.44,8.03-6.05,2.29-2.61,4.06-5.71,5.33-9.31,1.26-3.6,1.9-7.57,1.9-11.91s-.63-8.1-1.9-11.63c-1.26-3.54-3.04-6.51-5.33-8.93-2.29-2.42-4.96-4.31-8.03-5.68-3.07-1.36-6.41-2.05-10.02-2.05s-6.98.68-10.11,2.05c-3.13,1.37-5.81,3.26-8.03,5.68-2.23,2.42-3.97,5.4-5.24,8.93-1.26,3.54-1.9,7.42-1.9,11.63Z"/>
+    <path fill="#fff" d="M502.36,468.97c0-10.55,1.81-20.07,5.42-28.57,3.61-8.5,8.58-15.73,14.89-21.68,6.32-5.96,13.81-10.55,22.48-13.77,8.67-3.23,18.05-4.84,28.16-4.84s19.5,1.61,28.17,4.84c8.67,3.23,16.19,7.82,22.57,13.77,6.38,5.96,11.37,13.19,14.99,21.68,3.61,8.5,5.42,18.02,5.42,28.57s-1.81,20.17-5.42,28.85c-3.61,8.69-8.61,16.1-14.99,22.24-6.38,6.14-13.9,10.89-22.57,14.24s-18.05,5.03-28.17,5.03-19.5-1.68-28.16-5.03c-8.67-3.35-16.16-8.1-22.48-14.24-6.32-6.14-11.28-13.56-14.89-22.24-3.61-8.68-5.42-18.3-5.42-28.85ZM548.04,468.97c0,4.35.63,8.31,1.9,11.91,1.26,3.6,3.01,6.7,5.24,9.31,2.23,2.61,4.9,4.62,8.03,6.05,3.13,1.43,6.5,2.14,10.11,2.14s6.95-.71,10.02-2.14c3.07-1.42,5.75-3.44,8.03-6.05,2.29-2.61,4.06-5.71,5.33-9.31,1.26-3.6,1.9-7.57,1.9-11.91s-.63-8.1-1.9-11.63c-1.26-3.54-3.04-6.51-5.33-8.93-2.29-2.42-4.96-4.31-8.03-5.68-3.07-1.36-6.41-2.05-10.02-2.05s-6.98.68-10.11,2.05c-3.13,1.37-5.81,3.26-8.03,5.68-2.23,2.42-3.97,5.4-5.24,8.93-1.26,3.54-1.9,7.42-1.9,11.63Z"/>
+    <path fill="#fff" d="M658.89,535.6v-131.78h47.66c10.11,0,19.77,1.02,28.98,3.07,9.21,2.05,17.33,5.58,24.37,10.61,7.04,5.02,12.67,11.7,16.88,20.01,4.21,8.32,6.32,18.8,6.32,31.46,0,11.54-2.02,21.53-6.05,29.97-4.03,8.44-9.42,15.36-16.16,20.75-6.74,5.4-14.51,9.4-23.29,12.01-8.79,2.61-17.94,3.91-27.44,3.91h-51.27ZM700.23,441.42v56.02h7.94c10.11,0,17.87-2.26,23.29-6.77,5.42-4.51,8.12-11.9,8.12-22.17,0-8.53-2.71-15.18-8.12-19.94-5.42-4.76-12.64-7.14-21.67-7.14h-9.57Z"/>
+    <path fill="#fff" d="M295.65,683.9h-43.33l-34.84-131.78h45.5l13.72,74.08h.72l14.8-74.08h44.95l16.07,74.08h.72l13.9-74.08h44.05l-35.57,131.78h-43.33l-18.05-74.45h-.72l-18.6,74.45Z"/>
+    <path fill="#fff" d="M420.23,552.13h87.92v36.85h-47.48v11.35h44.59v34.43h-44.59v12.28h50.55v36.85h-90.99v-131.78Z"/>
+    <path fill="#fff" d="M609.07,615.41c3.01.75,5.96,1.95,8.85,3.63,2.89,1.68,5.47,3.79,7.76,6.33,2.28,2.54,4.09,5.49,5.42,8.84,1.32,3.35,1.99,7.07,1.99,11.17,0,7.2-1.42,13.25-4.24,18.15-2.83,4.9-6.56,8.87-11.19,11.91-4.64,3.04-9.93,5.21-15.89,6.51-5.96,1.3-12.07,1.95-18.32,1.95h-57.96v-131.78h52.54c5.17,0,10.68.4,16.52,1.21,5.84.81,11.22,2.42,16.16,4.84,4.93,2.42,9.03,5.96,12.28,10.61,3.25,4.65,4.87,10.77,4.87,18.33,0,7.07-1.71,12.91-5.14,17.5-3.43,4.59-7.98,8-13.63,10.24v.56ZM565.56,586.56v16.19h11.56c3.01,0,5.47-.71,7.4-2.14,1.92-1.42,2.89-3.63,2.89-6.61,0-2.48-1.02-4.34-3.07-5.58-2.05-1.24-4.76-1.86-8.12-1.86h-10.65ZM565.56,631.23v17.87h12.82c3.37,0,6.11-.77,8.21-2.33,2.11-1.55,3.16-3.82,3.16-6.79,0-1.74-.45-3.16-1.35-4.28s-2.02-2.02-3.34-2.7c-1.33-.68-2.74-1.15-4.24-1.4-1.51-.25-2.92-.37-4.24-.37h-11.01Z"/>
+  </g>
+  <path fill="#fff" d="M228.48,738.01c-.08,0-.19-.03-.27-.08l-4.72-2.74v5.44c0,.35-.27.54-.54.54s-.54-.19-.54-.54v-5.44l-4.72,2.74c-.08.05-.19.08-.27.08-.3,0-.54-.29-.54-.56,0-.19.08-.35.27-.46l4.72-2.71-4.72-2.74c-.19-.11-.27-.27-.27-.46,0-.27.24-.56.54-.56.08,0,.19.03.27.08l4.72,2.74v-5.44c0-.35.27-.54.54-.54s.54.19.54.54v5.44l4.72-2.74c.08-.05.19-.08.27-.08.29,0,.54.29.54.56,0,.19-.08.35-.27.46l-4.72,2.71,4.72,2.74c.19.11.27.27.27.46,0,.27-.24.56-.54.56Z"/>
+  <g>
+    <path fill="#fff" d="M606.22,313.32h-.03c-5.95-.02-10.78-4.88-10.77-10.84.02-5.94,4.86-10.76,10.8-10.76h.03c2.89,0,5.59,1.14,7.63,3.18,2.03,2.04,3.15,4.76,3.14,7.64h-.62s.62,0,.62,0c0,2.89-1.14,5.6-3.18,7.63-2.04,2.03-4.74,3.14-7.61,3.14ZM606.22,292.96c-5.26,0-9.54,4.27-9.56,9.52-.02,5.27,4.26,9.57,9.53,9.59h.03c2.54,0,4.94-.99,6.74-2.78,1.81-1.8,2.81-4.2,2.82-6.75,0-2.55-.98-4.95-2.78-6.76-1.8-1.81-4.2-2.81-6.75-2.82h-.03Z"/>
+    <path fill="#fff" d="M619.73,382.89l-12.3-.04.07-22.52c0-.39-.15-.75-.42-1.03s-.64-.43-1.02-.43h0c-.38,0-.74.15-1.02.42-.27.27-.43.64-.43,1.03l-.07,22.52-12.31-.04.16-51.25c0-.2-.16-.36-.36-.36h0c-.2,0-.36.16-.36.36l-.06,20.05-6.85-.02.08-24.38c.01-3.61,1.43-7.01,3.99-9.56,2.55-2.54,5.93-3.94,9.53-3.94h.04l15.61.05c3.61.01,7.01,1.43,9.56,3.99,2.55,2.57,3.95,5.97,3.94,9.58l-.08,24.38-6.83-.02.06-20.02c0-.19-.17-.36-.36-.36h0c-.21,0-.37.16-.37.35l-.18,51.22ZM608.67,381.61l9.82.03.18-49.98c0-.88.73-1.59,1.61-1.59h0c.88,0,1.6.72,1.6,1.6l-.06,18.78h4.35s.07-23.12.07-23.12h.62s-.62,0-.62,0c.02-6.78-5.48-12.31-12.25-12.33l-15.61-.05h-.04c-3.27,0-6.34,1.27-8.66,3.57-2.33,2.32-3.61,5.4-3.62,8.68l-.07,23.13h4.37s.06-18.79.06-18.79c0-.88.72-1.6,1.6-1.6h0c.88,0,1.6.73,1.6,1.61l-.15,50,9.83.03.07-21.28c0-.72.28-1.39.79-1.9.51-.51,1.18-.79,1.89-.79h0c.72,0,1.4.29,1.9.8.51.51.78,1.19.78,1.91l-.06,21.28Z"/>
+    <path fill="#fff" d="M774.01,293.18c-.12,0-.29-.04-.41-.12l-7.18-4.16v8.29c0,.53-.41.82-.82.82s-.82-.29-.82-.82v-8.29l-7.18,4.16c-.12.08-.29.12-.41.12-.45,0-.82-.45-.82-.86,0-.29.12-.53.41-.69l7.18-4.12-7.18-4.16c-.29-.16-.41-.41-.41-.69,0-.41.37-.86.82-.86.12,0,.29.04.41.12l7.18,4.16v-8.29c0-.53.41-.82.82-.82s.82.29.82.82v8.29l7.18-4.16c.12-.08.29-.12.41-.12.45,0,.82.45.82.86,0,.29-.12.53-.41.69l-7.18,4.12,7.18,4.16c.29.16.41.41.41.69,0,.41-.37.86-.82.86Z"/>
+    <path fill="#fff" d="M650.77,313.46h-.03c-5.95-.02-10.78-4.88-10.77-10.84.02-5.94,4.86-10.76,10.8-10.76h.03c2.89,0,5.59,1.14,7.63,3.18,2.03,2.04,3.15,4.76,3.14,7.64h0c-.02,5.94-4.86,10.77-10.8,10.77ZM650.77,293.1c-5.26,0-9.54,4.27-9.56,9.52-.02,5.27,4.26,9.57,9.53,9.59h.03c5.26,0,9.54-4.27,9.56-9.53,0-2.55-.98-4.95-2.78-6.76-1.8-1.81-4.2-2.81-6.75-2.82h-.03Z"/>
+    <path fill="#fff" d="M664.27,383.02l-12.3-.04.07-22.52c0-.8-.65-1.45-1.45-1.46h0c-.38,0-.74.15-1.02.42s-.43.64-.43,1.03l-.07,22.52-12.31-.04.16-51.25c0-.1-.04-.19-.1-.26-.07-.07-.16-.11-.25-.11h0c-.2,0-.36.16-.36.36l-.06,20.05-6.85-.02.08-24.38c.01-3.61,1.43-7.01,3.99-9.56,2.55-2.54,5.93-3.94,9.53-3.94h.04l15.61.05c7.46.02,13.51,6.11,13.49,13.58l-.08,24.38-6.83-.02.06-20.02c0-.12-.06-.21-.1-.25-.07-.07-.17-.12-.26-.11-.1,0-.2.04-.27.11-.07.07-.1.15-.1.25l-.18,51.22ZM653.22,381.75l9.82.03.18-49.98c0-.42.17-.82.47-1.12.31-.3.71-.47,1.14-.47.41-.01.84.17,1.14.48.3.3.47.7.46,1.13l-.06,18.78h4.35s.07-23.12.07-23.12c.02-6.78-5.48-12.31-12.25-12.33l-15.61-.05h-.04c-3.27,0-6.34,1.27-8.66,3.57-2.33,2.32-3.61,5.4-3.62,8.68l-.07,23.13h4.37s.06-18.79.06-18.79c0-.88.72-1.6,1.6-1.6h0c.43,0,.83.17,1.14.48.3.3.46.71.46,1.13l-.15,50,9.83.03.06-21.28c0-.72.28-1.39.79-1.9.51-.51,1.18-.79,1.9-.79h0c.72,0,1.39.29,1.9.8.51.51.78,1.19.78,1.91l-.07,21.28Z"/>
+    <path fill="#fff" d="M695.08,313.59h-.03c-2.88,0-5.59-1.14-7.63-3.19-2.03-2.05-3.15-4.76-3.14-7.65,0-2.88,1.14-5.59,3.19-7.62,2.04-2.02,4.74-3.14,7.61-3.14h.03c2.89,0,5.59,1.14,7.63,3.18,2.03,2.04,3.15,4.76,3.14,7.64,0,2.89-1.14,5.6-3.19,7.63-2.04,2.03-4.74,3.14-7.61,3.14ZM695.08,293.24c-5.26,0-9.54,4.27-9.56,9.52,0,2.56.98,4.96,2.78,6.77,1.8,1.81,4.19,2.81,6.75,2.82,2.57-.01,4.96-.98,6.77-2.78,1.81-1.8,2.81-4.2,2.82-6.75h0c0-2.55-.98-4.95-2.78-6.76-1.8-1.81-4.2-2.81-6.75-2.82h-.03Z"/>
+    <path fill="#fff" d="M708.58,383.16l-12.3-.04.07-22.52c0-.39-.15-.75-.42-1.03-.27-.27-.63-.42-1.02-.43h0c-.38,0-.75.15-1.02.42-.27.27-.43.64-.43,1.03l-.07,22.52-12.31-.04.16-51.24c0-.1-.04-.19-.1-.26-.07-.07-.19-.13-.25-.11-.12,0-.21.05-.25.1-.07.07-.11.16-.11.26l-.06,20.05-6.85-.02.08-24.38c.01-3.61,1.43-7.01,3.99-9.56,2.55-2.54,5.94-3.94,9.53-3.94h.04l15.61.05c7.46.02,13.51,6.12,13.49,13.58l-.08,24.38-6.83-.02.06-20.02c0-.12-.07-.21-.11-.25-.07-.07-.16-.11-.26-.11-.05.01-.2.04-.27.11-.07.07-.1.15-.1.25l-.18,51.22ZM697.52,381.88l9.82.03.18-49.98c0-.42.17-.82.47-1.12.31-.3.71-.47,1.14-.47h0c.88,0,1.6.72,1.6,1.6l-.06,18.78h4.35s.07-23.12.07-23.12h.62s-.62,0-.62,0c.02-6.78-5.48-12.31-12.25-12.33l-15.61-.05h-.04c-3.27,0-6.34,1.27-8.66,3.57-2.33,2.32-3.61,5.4-3.62,8.68l-.07,23.13h4.37s.06-18.79.06-18.79c0-.43.17-.84.47-1.14.3-.3.7-.46,1.13-.46h0c.43,0,.83.17,1.13.48.3.3.46.71.46,1.13l-.15,50,9.83.03.06-21.28c0-.72.28-1.39.79-1.9.51-.51,1.18-.79,1.89-.79.76.04,1.4.28,1.91.79.51.51.79,1.19.79,1.91l-.07,21.28Z"/>
+    <path fill="#fff" d="M749.2,302.96c-.02,5.63-4.58,10.17-10.21,10.15-5.62-.02-10.16-4.58-10.15-10.21.02-5.62,4.59-10.16,10.21-10.14s10.16,4.58,10.15,10.2Z"/>
+    <path fill="#fff" d="M759.67,327.74c.02-7.13-5.74-12.93-12.87-12.95l-15.61-.05c-7.13-.02-12.92,5.74-12.94,12.87l-.07,23.75,5.61.02.06-19.43c0-.54.43-.98.98-.98s.98.45.98.99l-.06,19.43h0l-.1,31.2,11.07.03.07-21.9c0-1.14.93-2.07,2.07-2.07s2.07.94,2.06,2.08l-.07,21.9,11.06.03.1-31.2h.02s.06-19.4.06-19.4c0-.54.45-.97,1-.97s.98.44.98.98l-.06,19.4,5.59.02.07-23.75Z"/>
+  </g>
+  <g>
+    <path fill="#fff" d="M244.94,744.06h-1.64v-15.08h-5.38v-1.5h12.4v1.5h-5.38v15.08Z"/>
+    <path fill="#fff" d="M252.28,727.48h1.63v7.19h8.77v-7.19h1.64v16.58h-1.64v-7.84h-8.77v7.84h-1.63v-16.58Z"/>
+    <path fill="#fff" d="M269.76,742.56h8.61v1.5h-10.24v-16.58h9.97v1.5h-8.34v5.69h7.79v1.5h-7.79v6.39Z"/>
+    <path fill="#fff" d="M298.54,730.48c-.56-.61-1.23-1.08-2-1.42-.77-.33-1.66-.5-2.66-.5s-1.96.2-2.78.58-1.53.92-2.1,1.58c-.58.66-1.02,1.43-1.33,2.3-.31.87-.47,1.79-.47,2.76s.16,1.89.47,2.76c.31.87.75,1.64,1.33,2.29.58.65,1.28,1.18,2.1,1.57s1.75.58,2.78.58c.91,0,1.74-.1,2.5-.3.76-.2,1.37-.46,1.84-.77v-5.03h-3.75v-1.5h5.38v7.49c-.88.55-1.82.95-2.84,1.22-1.01.27-2.07.4-3.16.4-1.21,0-2.33-.22-3.36-.66-1.03-.44-1.92-1.04-2.66-1.81-.74-.77-1.32-1.69-1.74-2.75s-.62-2.22-.62-3.49.21-2.43.64-3.49c.42-1.06,1.01-1.98,1.76-2.75.75-.77,1.64-1.38,2.66-1.81s2.13-.66,3.33-.66c1.29,0,2.41.2,3.36.6.95.4,1.77.95,2.45,1.65l-1.14,1.17Z"/>
+    <path fill="#fff" d="M319.48,735.77c0,1.26-.21,2.43-.64,3.49s-1.01,1.98-1.76,2.75c-.75.77-1.63,1.38-2.66,1.81-1.02.44-2.13.66-3.33.66s-2.31-.22-3.33-.66-1.91-1.04-2.66-1.81c-.75-.77-1.34-1.69-1.76-2.75-.42-1.06-.64-2.22-.64-3.49s.21-2.43.64-3.49c.42-1.06,1.01-1.98,1.76-2.75.75-.77,1.64-1.38,2.66-1.81s2.13-.66,3.33-.66,2.31.22,3.33.66c1.02.44,1.91,1.04,2.66,1.81.75.77,1.34,1.69,1.76,2.75.42,1.06.64,2.22.64,3.49ZM317.76,735.78c0-.97-.15-1.89-.46-2.76s-.74-1.64-1.32-2.3c-.58-.66-1.28-1.19-2.1-1.58s-1.75-.58-2.78-.58-1.96.2-2.78.58c-.83.39-1.53.92-2.1,1.58-.58.66-1.01,1.43-1.32,2.3s-.45,1.79-.45,2.76.15,1.89.45,2.76.74,1.64,1.32,2.29c.58.65,1.28,1.18,2.1,1.57s1.75.58,2.78.58,1.96-.19,2.78-.58,1.53-.91,2.1-1.57c.58-.65,1.01-1.42,1.32-2.29s.46-1.79.46-2.76Z"/>
+    <path fill="#fff" d="M338.33,735.77c0,1.26-.21,2.43-.64,3.49s-1.01,1.98-1.76,2.75c-.75.77-1.63,1.38-2.66,1.81-1.02.44-2.13.66-3.33.66s-2.31-.22-3.33-.66-1.91-1.04-2.66-1.81c-.75-.77-1.34-1.69-1.76-2.75-.42-1.06-.64-2.22-.64-3.49s.21-2.43.64-3.49c.42-1.06,1.01-1.98,1.76-2.75.75-.77,1.64-1.38,2.66-1.81s2.13-.66,3.33-.66,2.31.22,3.33.66c1.02.44,1.91,1.04,2.66,1.81.75.77,1.34,1.69,1.76,2.75.42,1.06.64,2.22.64,3.49ZM336.61,735.78c0-.97-.15-1.89-.46-2.76s-.74-1.64-1.32-2.3c-.58-.66-1.28-1.19-2.1-1.58s-1.75-.58-2.78-.58-1.96.2-2.78.58-1.53.92-2.1,1.58c-.58.66-1.01,1.43-1.32,2.3s-.45,1.79-.45,2.76.15,1.89.45,2.76.74,1.64,1.32,2.29c.58.65,1.28,1.18,2.1,1.57s1.75.58,2.78.58,1.96-.19,2.78-.58,1.53-.91,2.1-1.57c.58-.65,1.01-1.42,1.32-2.29s.46-1.79.46-2.76Z"/>
+    <path fill="#fff" d="M341.29,727.48h5.34c1,0,2,.17,3.01.51s1.92.86,2.73,1.56c.81.69,1.46,1.56,1.96,2.6.5,1.04.75,2.24.75,3.62s-.25,2.6-.75,3.63c-.5,1.03-1.16,1.89-1.96,2.59-.81.7-1.72,1.21-2.73,1.56-1.01.34-2.01.52-3.01.52h-5.34v-16.58ZM342.92,742.56h3.25c1.21,0,2.27-.2,3.17-.58.9-.39,1.65-.9,2.24-1.53.59-.63,1.03-1.35,1.33-2.17.29-.81.44-1.65.44-2.51s-.15-1.69-.44-2.51c-.3-.81-.74-1.53-1.33-2.17-.59-.63-1.34-1.14-2.24-1.53-.9-.39-1.96-.58-3.17-.58h-3.25v13.58Z"/>
+    <path fill="#fff" d="M362.73,744.06h-1.79l6.95-16.58h1.59l6.9,16.58h-1.82l-1.77-4.35h-8.31l-1.75,4.35ZM365.09,738.16h7.09l-3.54-8.8-3.54,8.8Z"/>
+    <path fill="#fff" d="M383.94,744.48c-1.21,0-2.2-.21-2.98-.64-.77-.43-1.39-.97-1.84-1.63-.46-.66-.77-1.37-.94-2.14-.17-.77-.26-1.5-.26-2.19v-10.4h1.63v10.21c0,.67.08,1.32.23,1.96.15.63.4,1.19.74,1.69s.79.89,1.35,1.19c.56.3,1.25.46,2.07.46s1.51-.15,2.07-.46,1.01-.7,1.35-1.19.59-1.05.74-1.69c.15-.63.23-1.28.23-1.96v-10.21h1.63v10.4c0,.69-.09,1.42-.26,2.19-.17.77-.49,1.49-.94,2.14-.45.66-1.07,1.2-1.85,1.63-.78.43-1.77.64-2.96.64Z"/>
+    <path fill="#fff" d="M393.68,727.48h5.34c1,0,2,.17,3.01.51s1.92.86,2.73,1.56c.81.69,1.46,1.56,1.96,2.6.5,1.04.75,2.24.75,3.62s-.25,2.6-.75,3.63c-.5,1.03-1.16,1.89-1.96,2.59-.81.7-1.72,1.21-2.73,1.56-1.01.34-2.01.52-3.01.52h-5.34v-16.58ZM395.32,742.56h3.25c1.21,0,2.27-.2,3.17-.58.9-.39,1.65-.9,2.24-1.53.59-.63,1.03-1.35,1.33-2.17.29-.81.44-1.65.44-2.51s-.15-1.69-.44-2.51c-.3-.81-.74-1.53-1.33-2.17-.59-.63-1.34-1.14-2.24-1.53-.9-.39-1.96-.58-3.17-.58h-3.25v13.58Z"/>
+    <path fill="#fff" d="M412.06,744.06h-1.63v-16.58h1.63v16.58Z"/>
+    <path fill="#fff" d="M417.51,742.56h8.61v1.5h-10.24v-16.58h9.97v1.5h-8.34v5.69h7.79v1.5h-7.79v6.39Z"/>
+    <path fill="#fff" d="M440.27,741.6h.04v-14.12h1.64v16.58h-2.04l-9.36-14.26h-.05v14.26h-1.63v-16.58h2.04l9.36,14.12Z"/>
+    <path fill="#fff" d="M459.3,741.37c-.27.42-.6.82-.99,1.2s-.83.71-1.34.99-1.07.51-1.68.68c-.61.17-1.28.25-2.01.25-1.21,0-2.33-.22-3.36-.66-1.03-.44-1.92-1.04-2.66-1.81-.74-.77-1.32-1.69-1.74-2.75s-.62-2.22-.62-3.49.21-2.43.64-3.49c.42-1.06,1.01-1.98,1.76-2.75.75-.77,1.64-1.38,2.66-1.81s2.13-.66,3.33-.66c.59,0,1.17.06,1.74.19.57.13,1.1.31,1.6.54.5.23.95.51,1.36.83.41.32.75.69,1.02,1.09l-1.36,1.03c-.17-.27-.39-.53-.67-.8s-.61-.5-.99-.7c-.38-.2-.79-.37-1.24-.49-.45-.12-.93-.19-1.44-.19-1.04,0-1.98.2-2.81.58-.83.39-1.53.91-2.1,1.58-.58.66-1.01,1.43-1.32,2.3-.3.87-.45,1.79-.45,2.75s.16,1.88.47,2.75c.31.87.75,1.64,1.33,2.3.58.66,1.28,1.19,2.1,1.57.83.39,1.75.58,2.78.58.92,0,1.8-.19,2.63-.58s1.53-1.01,2.09-1.87l1.27.84Z"/>
+    <path fill="#fff" d="M463.3,742.56h8.61v1.5h-10.24v-16.58h9.97v1.5h-8.34v5.69h7.79v1.5h-7.79v6.39Z"/>
+  </g>
+</svg>
+      <div>Bilan Villages Clubs du Soleil · Vague 3 Audio &amp; cTV · Décembre 2026<br>Données de diffusion du 23/11 au 30/11/2026, montants HT.</div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

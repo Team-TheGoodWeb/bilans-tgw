@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bilan Literie n°1 · Campagne Social Ads et SMS novembre 2026</title>
-<meta name="description" content="Bilan de la campagne Social Ads Meta et TikTok et SMS de Literie n°1, en novembre 2026.">
+<title>Bilan Literie n°1 · Campagne Social Ads, SMS et cTV novembre 2026</title>
+<meta name="description" content="Bilan de la campagne Social Ads Meta et TikTok, SMS, cTV et Replay de Literie n°1, du 9 novembre au 9 décembre 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -224,6 +224,30 @@ b,strong{font-weight:600}
 @media (max-width:1020px){.sms-grid{grid-template-columns:1fr}}
 @media (max-width:600px){.pige{grid-template-columns:110px 1fr;padding:20px;gap:16px}}
 
+
+/* cTV */
+.chart-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.dbars{display:flex;align-items:flex-end;gap:6px;height:230px;padding-top:24px}
+.dcol{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.dcol .b{width:100%;max-width:38px;border-radius:8px 8px 3px 3px;background:var(--ice-200);height:0;transition:height 1s cubic-bezier(.2,.8,.2,1),background .2s}
+.dcol:hover .b{background:var(--ice)}
+.dcol.top .b{background:var(--terra)}
+.dcol .lb{font-size:11px;color:var(--muted);margin-top:8px;white-space:nowrap}
+.dcol .vv{font-size:10.5px;font-weight:700;color:var(--navy);margin-bottom:4px;opacity:0;white-space:nowrap;transition:.2s}
+.dcol:hover .vv,.dcol.top .vv{opacity:1}
+.dcol.top .vv{color:var(--terra)}
+.peaks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.peak{background:var(--bg);border-radius:14px;padding:14px 16px}
+.peak small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.peak strong{display:block;font-family:Poppins,sans-serif;font-size:20px;color:var(--navy)}
+.peak span{font-size:12.5px;color:var(--muted)}
+.hbar.ed .hb,.hbar.aff .hb{grid-template-columns:minmax(110px,180px) 1fr 44px}
+.hbar.zones .hb{grid-template-columns:minmax(120px,200px) 1fr 44px 190px}
+.hb .im{font-size:12.5px;color:var(--muted);text-align:right}
+.ctv-tbl tr.best td:first-child::after{content:"Meilleure complétion"}
+@media (max-width:820px){.peaks{grid-template-columns:1fr 1fr}.hbar.zones .hb{grid-template-columns:minmax(100px,1.2fr) 2fr 40px}.hb .im{display:none}}
+@media (max-width:600px){.hbar.ed .hb,.hbar.aff .hb{grid-template-columns:minmax(0,1.1fr) 1.4fr 40px}.dbars{gap:3px}.dcol .lb{font-size:8.5px;writing-mode:vertical-rl;transform:rotate(180deg)}.dcol .vv{display:none}.dcol.top .vv{display:block;font-size:9px}}
+
 /* Conclusion */
 .concl{background:var(--navy);border-radius:26px;padding:44px;color:var(--white);position:relative;overflow:hidden}
 .concl::before{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(rgba(123,189,255,.25),transparent 70%)}
@@ -365,13 +389,13 @@ a.ct:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
     </div>
     <div class="hero-grid">
       <div>
-        <div class="eyebrow">Social Ads et SMS · Notoriété et trafic</div>
+        <div class="eyebrow">Social Ads, SMS et cTV · Notoriété et trafic</div>
         <h1>Literie n°1</h1>
         <div class="sub">Campagne de novembre · <b>Offre -40&nbsp;% linge de lit et matelas Ressorts Georges</b></div>
-        <p class="lead">Trois semaines de vidéos verticales sur Meta et TikTok autour des quatre magasins de Plan de Campagne, Avignon, Toulon et Aubagne, renforcées par deux envois SMS pour pousser l'offre en magasin.</p>
+        <p class="lead">Trois semaines de vidéos verticales sur Meta et TikTok autour des quatre magasins de Plan de Campagne, Avignon, Toulon et Aubagne, renforcées par deux envois SMS pour pousser l'offre en magasin et par un spot sur le grand écran en cTV et Replay.</p>
         <div class="pills">
-          <div class="pill"><small>Période</small><strong>09/11 au 30/11/2026</strong></div>
-          <div class="pill"><small>Leviers</small><strong>Meta · TikTok · SMS</strong></div>
+          <div class="pill"><small>Période</small><strong>09/11 au 09/12/2026</strong></div>
+          <div class="pill"><small>Leviers</small><strong>Social · SMS · cTV</strong></div>
           <div class="pill"><small>Zone</small><strong>4 magasins · 22 km</strong></div>
           <div class="pill hl"><small>Clics générés</small><strong>16&nbsp;618</strong></div>
         </div>
@@ -398,6 +422,7 @@ a.ct:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
     <a href="#meta">Meta</a>
     <a href="#tiktok">TikTok</a>
     <a href="#sms">SMS</a>
+    <a href="#ctv">cTV</a>
     <a href="#audiences">Audiences</a>
     <a href="#budget">Budget</a>
     <a href="#conclusion">Conclusion</a>
@@ -410,22 +435,22 @@ a.ct:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
 <section class="block" id="synthese">
   <div class="sec-head rv">
     <div><div class="kicker"><span class="n">01</span>Synthèse</div><h2>L'essentiel en un coup d'œil</h2></div>
-    <p>Près d'un million d'impressions sur la zone des quatre magasins, et un SMS qui a fait cliquer plus de 4 destinataires sur 10.</p>
+    <p>Plus de 1,2 million d'impressions vidéo autour des quatre magasins, sur mobile comme sur le grand écran, et un SMS qui a fait cliquer plus de 4 destinataires sur 10.</p>
   </div>
   <div class="kpis rv">
-    <div class="kpi star"><small>Impressions Social Ads</small><div class="v num" data-count="972654">972&nbsp;654</div><div class="d"><em>≈ 1 million</em> de contacts</div></div>
-    <div class="kpi"><small>Personnes touchées</small><div class="v num" data-count="303890">303&nbsp;890</div><div class="d">cumul Meta et TikTok</div></div>
-    <div class="kpi"><small>Répétition</small><div class="v num">3,2</div><div class="d"><em>capping de 3</em> respecté</div></div>
-    <div class="kpi"><small>CPM Social Ads</small><div class="v num">1,54&nbsp;€</div><div class="d"><em>4x moins</em> que le plafond de 6&nbsp;€</div></div>
+    <div class="kpi star"><small>Impressions vidéo</small><div class="v num" data-count="1222654">1&nbsp;222&nbsp;654</div><div class="d"><em>972&nbsp;654</em> social · 250&nbsp;000 TV</div></div>
+    <div class="kpi"><small>Personnes touchées</small><div class="v num" data-count="303890">303&nbsp;890</div><div class="d">sur Meta et TikTok, 3,2 fois</div></div>
+    <div class="kpi"><small>Individus uniques TV</small><div class="v num" data-count="50000">50&nbsp;000</div><div class="d">exposés 5 fois en cTV et Replay</div></div>
+    <div class="kpi"><small>Complétion TV</small><div class="v num">99,65&nbsp;%</div><div class="d"><em>249&nbsp;132</em> spots vus en entier</div></div>
     <div class="kpi"><small>SMS envoyés</small><div class="v num" data-count="38695">38&nbsp;695</div><div class="d">envoi initial et repasse</div></div>
-    <div class="kpi"><small>Taux d'ouverture SMS</small><div class="v num">98,15&nbsp;%</div><div class="d">sur l'envoi initial</div></div>
+    <div class="kpi"><small>CPM Social Ads</small><div class="v num">1,54&nbsp;€</div><div class="d"><em>4x moins</em> que le plafond de 6&nbsp;€</div></div>
     <div class="kpi star"><small>Clics générés</small><div class="v num" data-count="16618">16&nbsp;618</div><div class="d"><em>15&nbsp;845</em> SMS · 773 Social Ads</div></div>
     <div class="kpi"><small>Taux de clics SMS</small><div class="v num">40,95&nbsp;%</div><div class="d">clics / SMS envoyés</div></div>
   </div>
   <div class="verdict">
     <div class="vcard rv"><div class="ic">✓</div><div><h4>Couverture et répétition au rendez-vous</h4><p>303&nbsp;890 personnes touchées en moyenne 3,2 fois sur les réseaux sociaux, pour un CPM de 1,54&nbsp;€, 74&nbsp;% sous le plafond fixé à l'achat.</p></div></div>
     <div class="vcard t rv"><div class="ic">↗</div><div><h4>Un SMS qui fait passer à l'action</h4><p>15&nbsp;845 clics vers l'offre pour 38&nbsp;695 SMS envoyés, soit 40,95&nbsp;% de taux de clics, avec seulement 0,20&nbsp;% de désinscriptions.</p></div></div>
-    <div class="vcard i rv"><div class="ic">◆</div><div><h4>Des leviers complémentaires</h4><p>Les réseaux sociaux installent l'offre auprès d'un large public, le SMS la transforme en visites sur le site et en trafic magasin.</p></div></div>
+    <div class="vcard i rv"><div class="ic">◆</div><div><h4>Le grand écran en renfort</h4><p>250&nbsp;000 spots diffusés sur M6+, TF1+, Prime Video et les TV connectées, vus jusqu'au bout dans 99,65&nbsp;% des cas.</p></div></div>
   </div>
 </section>
 
@@ -435,12 +460,12 @@ a.ct:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
   </div>
   <div class="ctx">
     <div class="card rv">
-      <p class="intro">Prise de parole de <strong>Literie n°1</strong> pour installer la marque et ses offres du moment auprès des habitants de la zone de chalandise de ses <strong>quatre magasins</strong> : l'offre <strong>-40&nbsp;% sur le linge de lit</strong> (couettes, oreillers, traversins Drouault et Anne de Solène) et le <strong>matelas Ressorts Georges</strong> à 459&nbsp;€. Un dispositif Social Ads sur <strong>Meta et TikTok</strong>, à destination des <strong>30 ans et plus</strong>, acheté au CPM avec une répétition minimale de 3 contacts par personne, complété par <strong>deux envois SMS</strong> (envoi initial et repasse) pour générer du trafic en magasin avant la fin de l'offre le 30 novembre.</p>
+      <p class="intro">Prise de parole de <strong>Literie n°1</strong> pour installer la marque et ses offres du moment auprès des habitants de la zone de chalandise de ses <strong>quatre magasins</strong> : l'offre <strong>-40&nbsp;% sur le linge de lit</strong> (couettes, oreillers, traversins Drouault et Anne de Solène) et le <strong>matelas Ressorts Georges</strong> à 459&nbsp;€. Un dispositif Social Ads sur <strong>Meta et TikTok</strong>, à destination des <strong>30 ans et plus</strong>, acheté au CPM avec une répétition minimale de 3 contacts par personne, complété par <strong>deux envois SMS</strong> (envoi initial et repasse) pour générer du trafic en magasin avant la fin de l'offre le 30 novembre, puis par un <strong>spot vidéo en cTV et Replay</strong> du 25 novembre au 9 décembre (M6+, TF1+, RMC BFM Play, Prime Video et chaînes gratuites des téléviseurs connectés).</p>
       <div class="specs">
-        <div class="spec"><small>Leviers</small><strong>Social Ads Meta et TikTok · SMS</strong></div>
+        <div class="spec"><small>Leviers</small><strong>Social Ads · SMS · cTV et Replay</strong></div>
         <div class="spec"><small>Objectifs</small><strong>Notoriété · trafic magasin</strong></div>
-        <div class="spec"><small>Formats</small><strong>Vidéo verticale 10 s · SMS avec lien</strong></div>
-        <div class="spec"><small>Géolocalisation</small><strong>4 magasins · rayon de 22 km</strong></div>
+        <div class="spec"><small>Formats</small><strong>Vidéo verticale · spot TV · SMS</strong></div>
+        <div class="spec"><small>Géolocalisation</small><strong>4 magasins · 22 km (social), 40 km (cTV)</strong></div>
         <div class="spec"><small>Socio‑démo</small><strong>Hommes et femmes 30 ans et plus</strong></div>
         <div class="spec"><small>Achat</small><strong>CPM max 6&nbsp;€ · capping min. 3</strong></div>
       </div>
@@ -458,6 +483,7 @@ a.ct:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
         <div class="kp"><div class="g">■</div><div><h4>Répétition</h4><p>Nombre moyen d'expositions par personne, avec un minimum de 3 contacts pour ancrer le message.</p></div></div>
         <div class="kp"><div class="g">◆</div><div><h4>Coût pour mille (CPM)</h4><p>Coût de 1&nbsp;000 impressions, à maintenir sous le plafond de 6&nbsp;€ fixé à l'achat.</p></div></div>
         <div class="kp"><div class="g">⌂</div><div><h4>Taux de clics SMS</h4><p>Part des destinataires qui cliquent sur le lien de l'offre, et taux de désinscription associé.</p></div></div>
+        <div class="kp"><div class="g">◐</div><div><h4>Taux de complétion</h4><p>Part des spots cTV et Replay regardés jusqu'à la fin.</p></div></div>
       </div>
     </div>
   </div>
@@ -587,9 +613,125 @@ a.ct:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
   </div>
 </section>
 
+<section class="block" id="ctv">
+  <div class="sec-head rv">
+    <div><div class="kicker"><span class="n">06</span>Levier 4 · cTV et Replay</div><h2>Le grand écran : un spot vu jusqu'au bout</h2></div>
+    <span class="lever-badge"><i>Budget</i>7&nbsp;500&nbsp;€</span>
+  </div>
+  <div class="kpis sm rv">
+    <div class="kpi star"><small>Impressions</small><div class="v num" data-count="250000">250&nbsp;000</div><div class="d"><em>100&nbsp;%</em> du volume prévu</div></div>
+    <div class="kpi"><small>Individus uniques</small><div class="v num" data-count="50000">50&nbsp;000</div><div class="d">autour des 4 magasins</div></div>
+    <div class="kpi"><small>Répétition</small><div class="v num">5</div><div class="d">expositions par personne</div></div>
+    <div class="kpi star"><small>Taux de complétion</small><div class="v num">99,65&nbsp;%</div><div class="d"><em>249&nbsp;132</em> spots vus en entier</div></div>
+    <div class="kpi"><small>Replay</small><div class="v num" data-count="175000">175&nbsp;000</div><div class="d">M6+, TF1+, RMC BFM Play</div></div>
+    <div class="kpi"><small>cTV</small><div class="v num" data-count="75000">75&nbsp;000</div><div class="d">Prime Video et chaînes FAST</div></div>
+    <div class="kpi"><small>CPM</small><div class="v num">30&nbsp;€</div><div class="d">coût pour mille impressions</div></div>
+    <div class="kpi"><small>Durée</small><div class="v num">15 jours</div><div class="d">du 25/11 au 09/12/2026</div></div>
+  </div>
+
+  <div class="card rv" style="margin-top:18px">
+    <h3 style="margin-bottom:16px">Résultats par volet</h3>
+    <div class="tbl-scroll">
+    <table class="tbl num ctv-tbl">
+      <thead><tr><th>Volet</th><th>Budget</th><th>Impressions</th><th>Individus uniques</th><th>Répétition</th><th>Vues complètes</th><th>Complétion</th></tr></thead>
+      <tbody>
+        <tr class="best"><td>Replay</td><td>5&nbsp;250&nbsp;€</td><td>175&nbsp;000</td><td>35&nbsp;000</td><td>5</td><td>174&nbsp;880</td><td>99,93&nbsp;%</td></tr>
+        <tr><td>cTV</td><td>2&nbsp;250&nbsp;€</td><td>75&nbsp;000</td><td>15&nbsp;000</td><td>5</td><td>74&nbsp;252</td><td>99,00&nbsp;%</td></tr>
+        <tr class="tot"><td>Total</td><td>7&nbsp;500&nbsp;€</td><td>250&nbsp;000</td><td>50&nbsp;000</td><td>5</td><td>249&nbsp;132</td><td>99,65&nbsp;%</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card rv">
+      <h3 style="margin-bottom:4px">Replay · 175&nbsp;000 impressions</h3>
+      <p class="muted" style="font-size:14px;margin-bottom:18px">Les plateformes des grandes chaînes, dans des programmes à forte audience.</p>
+      <div class="hbar ed">
+        <div class="hb top"><span>M6+</span><div class="tr"><div class="fl" data-w="100"></div></div><span class="p">41&nbsp;%</span></div>
+        <div class="hb"><span>TF1+</span><div class="tr"><div class="fl" data-w="71.6"></div></div><span class="p">30&nbsp;%</span></div>
+        <div class="hb"><span>RMC BFM Play</span><div class="tr"><div class="fl" data-w="70.1"></div></div><span class="p">29&nbsp;%</span></div>
+      </div>
+      <p class="note">72&nbsp;398 impressions sur M6+, 51&nbsp;870 sur TF1+ et 50&nbsp;732 sur RMC BFM Play.</p>
+    </div>
+    <div class="card rv">
+      <h3 style="margin-bottom:4px">cTV · 75&nbsp;000 impressions</h3>
+      <p class="muted" style="font-size:14px;margin-bottom:18px">Une diffusion équilibrée entre Prime Video et les chaînes gratuites des téléviseurs connectés.</p>
+      <div class="hbar ed">
+        <div class="hb top"><span>Prime Video</span><div class="tr"><div class="fl" data-w="100"></div></div><span class="p">25&nbsp;%</span></div>
+        <div class="hb"><span>LG Channels</span><div class="tr"><div class="fl" data-w="99.1"></div></div><span class="p">25&nbsp;%</span></div>
+        <div class="hb"><span>Pluto TV</span><div class="tr"><div class="fl" data-w="98.5"></div></div><span class="p">25&nbsp;%</span></div>
+        <div class="hb"><span>Samsung TV Plus</span><div class="tr"><div class="fl" data-w="97.8"></div></div><span class="p">25&nbsp;%</span></div>
+      </div>
+      <p class="note">Entre 18&nbsp;543 et 18&nbsp;969 impressions par plateforme, pour une présence homogène sur tous les écrans.</p>
+    </div>
+  </div>
+
+  <div class="card rv" style="margin-top:18px">
+    <div class="chart-top"><h3>Diffusion quotidienne</h3><span class="muted" style="font-size:13px">Impressions par jour, échelle à partir de 14&nbsp;000</span></div>
+    <div class="dbars" id="dbars"></div>
+    <div class="peaks">
+      <div class="peak"><small>Moyenne par jour</small><strong class="num">16&nbsp;667</strong><span>impressions</span></div>
+      <div class="peak"><small>Plus forte journée</small><strong class="num">17&nbsp;962</strong><span>le mardi 01/12</span></div>
+      <div class="peak"><small>Meilleure complétion</small><strong class="num">99,82&nbsp;%</strong><span>le mardi 08/12</span></div>
+      <div class="peak"><small>Complétion minimale</small><strong class="num">99,35&nbsp;%</strong><span>le mercredi 25/11</span></div>
+    </div>
+  </div>
+
+  <div class="grid g3" style="margin-top:18px">
+    <div class="card rv">
+      <h3 style="margin-bottom:18px">Audience exposée</h3>
+      <div class="donut-wrap">
+        <svg class="donut" viewBox="0 0 42 42" aria-label="cTV et Replay : 52&nbsp;% de femmes, 48&nbsp;% d'hommes">
+          <circle cx="21" cy="21" r="15.9" fill="none" stroke="var(--ice)" stroke-width="5.2"/>
+          <circle cx="21" cy="21" r="15.9" fill="none" stroke="var(--navy)" stroke-width="5.2" stroke-dasharray="48 52" stroke-dashoffset="25"/>
+          <text x="21" y="21.5" text-anchor="middle" font-size="7" font-weight="700" fill="var(--navy)">52%</text>
+          <text x="21" y="27" text-anchor="middle" font-size="3" fill="var(--muted)" font-family="Inter">femmes</text>
+        </svg>
+        <div class="leg">
+          <div><i style="background:var(--navy)"></i>Hommes <strong>48&nbsp;%</strong></div>
+          <div><i style="background:var(--ice)"></i>Femmes <strong>52&nbsp;%</strong></div>
+        </div>
+      </div>
+      <div class="hbar" style="margin-top:22px">
+        <div class="hb"><span>25‑30</span><div class="tr"><div class="fl" data-w="48.8"></div></div><span class="p">14&nbsp;%</span></div>
+        <div class="hb"><span>31‑35</span><div class="tr"><div class="fl" data-w="60.1"></div></div><span class="p">17&nbsp;%</span></div>
+        <div class="hb"><span>36‑40</span><div class="tr"><div class="fl" data-w="67.4"></div></div><span class="p">19&nbsp;%</span></div>
+        <div class="hb top"><span>41‑54</span><div class="tr"><div class="fl" data-w="100"></div></div><span class="p">28&nbsp;%</span></div>
+        <div class="hb"><span>55 +</span><div class="tr"><div class="fl" data-w="77.2"></div></div><span class="p">22&nbsp;%</span></div>
+      </div>
+    </div>
+    <div class="card rv" style="grid-column:span 2">
+      <h3 style="margin-bottom:6px">Centres d'intérêt de l'audience</h3>
+      <p class="muted" style="font-size:14px;margin-bottom:18px">Le ciblage affinitaire porte 54&nbsp;% des impressions, le ciblage socio‑démographique 46&nbsp;%.</p>
+      <div class="hbar aff">
+        <div class="hb top"><span>Maison et décoration</span><div class="tr"><div class="fl" data-w="100"></div></div><span class="p">27&nbsp;%</span></div>
+        <div class="hb"><span>Literie et sommeil</span><div class="tr"><div class="fl" data-w="92.6"></div></div><span class="p">25&nbsp;%</span></div>
+        <div class="hb"><span>Bien‑être et confort</span><div class="tr"><div class="fl" data-w="74.1"></div></div><span class="p">20&nbsp;%</span></div>
+        <div class="hb"><span>Aménagement et mobilier</span><div class="tr"><div class="fl" data-w="59.3"></div></div><span class="p">16&nbsp;%</span></div>
+        <div class="hb"><span>Shopping et bons plans</span><div class="tr"><div class="fl" data-w="44.4"></div></div><span class="p">12&nbsp;%</span></div>
+      </div>
+      <div class="share" style="margin-top:24px"><div style="width:54.28%;background:var(--terra)"></div><div style="width:45.72%;background:var(--navy)"></div></div>
+      <div class="share-leg"><span><i style="background:var(--terra)"></i>Affinitaire · 54,28&nbsp;%</span><span><i style="background:var(--navy)"></i>Socio‑démographique · 45,72&nbsp;%</span></div>
+    </div>
+  </div>
+
+  <div class="card rv" style="margin-top:18px">
+    <h3 style="margin-bottom:6px">Diffusion par zone</h3>
+    <p class="muted" style="font-size:14px;margin-bottom:18px">Une diffusion autour de chaque magasin, élargie à 40 km pour capter les foyers plus éloignés.</p>
+    <div class="hbar zones num">
+      <div class="hb top"><span>Toulon</span><div class="tr"><div class="fl" data-w="100"></div></div><span class="p">24&nbsp;%</span><span class="im">60&nbsp;500 imp. · 12&nbsp;100 indiv.</span></div>
+      <div class="hb"><span>Avignon</span><div class="tr"><div class="fl" data-w="87.3"></div></div><span class="p">21&nbsp;%</span><span class="im">52&nbsp;825 imp. · 10&nbsp;565 indiv.</span></div>
+      <div class="hb"><span>Zones élargies à 40 km</span><div class="tr"><div class="fl" data-w="82"></div></div><span class="p">20&nbsp;%</span><span class="im">49&nbsp;600 imp. · 9&nbsp;920 indiv.</span></div>
+      <div class="hb"><span>Aubagne</span><div class="tr"><div class="fl" data-w="73.9"></div></div><span class="p">18&nbsp;%</span><span class="im">44&nbsp;700 imp. · 8&nbsp;940 indiv.</span></div>
+      <div class="hb"><span>Plan de Campagne</span><div class="tr"><div class="fl" data-w="70"></div></div><span class="p">17&nbsp;%</span><span class="im">42&nbsp;375 imp. · 8&nbsp;475 indiv.</span></div>
+    </div>
+  </div>
+</section>
+
 <section class="block" id="audiences">
   <div class="sec-head rv">
-    <div><div class="kicker"><span class="n">06</span>Audiences</div><h2>Qui a vu la campagne ?</h2></div>
+    <div><div class="kicker"><span class="n">07</span>Audiences</div><h2>Qui a vu la campagne ?</h2></div>
     <p>Sur les réseaux sociaux, deux audiences bien distinctes qui se complètent pour couvrir l'ensemble des 30 ans et plus.</p>
   </div>
   <div class="grid g2">
@@ -669,39 +811,41 @@ a.ct:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
 
 <section class="block" id="budget">
   <div class="sec-head rv">
-    <div><div class="kicker"><span class="n">07</span>Budget</div><h2>Budget du volet Social Ads</h2></div>
-    <p>Un budget consommé à 100&nbsp;%, réparti à 70&nbsp;% sur Meta et 30&nbsp;% sur TikTok.</p>
+    <div><div class="kicker"><span class="n">08</span>Budget</div><h2>Budget des volets Social Ads et cTV</h2></div>
+    <p>9&nbsp;000&nbsp;€ consommés à 100&nbsp;% entre réseaux sociaux et télévision, pour plus de 1,2 million d'impressions vidéo.</p>
   </div>
   <div class="card rv">
     <div class="tbl-scroll">
     <table class="tbl num">
-      <thead><tr><th>Levier</th><th>Budget</th><th>Impressions</th><th>Personnes touchées</th><th>Clics</th><th>CPM</th></tr></thead>
+      <thead><tr><th>Levier</th><th>Budget</th><th>Impressions</th><th>Personnes touchées</th><th>Répétition</th><th>CPM</th></tr></thead>
       <tbody>
-        <tr><td>Meta · Facebook et Instagram</td><td>1&nbsp;050&nbsp;€</td><td>380&nbsp;689</td><td>118&nbsp;672</td><td>253</td><td>2,76&nbsp;€</td></tr>
-        <tr><td>TikTok</td><td>450&nbsp;€</td><td>591&nbsp;965</td><td>185&nbsp;218</td><td>520</td><td>0,76&nbsp;€</td></tr>
-        <tr class="tot"><td>Total</td><td>1&nbsp;500&nbsp;€</td><td>972&nbsp;654</td><td>303&nbsp;890</td><td>773</td><td>1,54&nbsp;€</td></tr>
+        <tr><td>Meta · Facebook et Instagram</td><td>1&nbsp;050&nbsp;€</td><td>380&nbsp;689</td><td>118&nbsp;672</td><td>3,2</td><td>2,76&nbsp;€</td></tr>
+        <tr><td>TikTok</td><td>450&nbsp;€</td><td>591&nbsp;965</td><td>185&nbsp;218</td><td>3,2</td><td>0,76&nbsp;€</td></tr>
+        <tr><td>Replay · M6+, TF1+, RMC BFM Play</td><td>5&nbsp;250&nbsp;€</td><td>175&nbsp;000</td><td>35&nbsp;000</td><td>5</td><td>30&nbsp;€</td></tr>
+        <tr><td>cTV · Prime Video et chaînes FAST</td><td>2&nbsp;250&nbsp;€</td><td>75&nbsp;000</td><td>15&nbsp;000</td><td>5</td><td>30&nbsp;€</td></tr>
+        <tr class="tot"><td>Total</td><td>9&nbsp;000&nbsp;€</td><td>1&nbsp;222&nbsp;654</td><td>353&nbsp;890</td><td>3,5</td><td>7,36&nbsp;€</td></tr>
       </tbody>
     </table>
     </div>
-    <div class="share"><div style="width:70%;background:var(--navy)"></div><div style="width:30%;background:var(--terra)"></div></div>
-    <div class="share-leg"><span><i style="background:var(--navy)"></i>Meta · 70&nbsp;% du budget, 39&nbsp;% des impressions</span><span><i style="background:var(--terra)"></i>TikTok · 30&nbsp;% du budget, 61&nbsp;% des impressions</span></div>
-    <p class="note">Les personnes touchées sont additionnées entre plateformes : une même personne exposée sur Meta et sur TikTok peut être comptée deux fois.</p>
+    <div class="share"><div style="width:11.67%;background:var(--navy)"></div><div style="width:5%;background:var(--ice)"></div><div style="width:58.33%;background:var(--terra)"></div><div style="width:25%;background:var(--navy-3);opacity:.55"></div></div>
+    <div class="share-leg"><span><i style="background:var(--navy)"></i>Meta · 12&nbsp;% du budget</span><span><i style="background:var(--ice)"></i>TikTok · 5&nbsp;%</span><span><i style="background:var(--terra)"></i>Replay · 58&nbsp;%</span><span><i style="background:var(--navy-3);opacity:.55"></i>cTV · 25&nbsp;%</span></div>
+    <p class="note">Les personnes touchées sont additionnées entre plateformes : une même personne exposée sur plusieurs écrans peut être comptée plusieurs fois. Le volet SMS est présenté en section 05.</p>
   </div>
 </section>
 
 <section class="block" id="conclusion">
   <div class="concl rv">
-    <div class="kicker" style="color:var(--ice)"><span class="n" style="background:rgba(255,255,255,.1);color:var(--ice)">08</span>Conclusion</div>
-    <h2>Une campagne réussie, de la notoriété jusqu'au clic</h2>
+    <div class="kicker" style="color:var(--ice)"><span class="n" style="background:rgba(255,255,255,.1);color:var(--ice)">09</span>Conclusion</div>
+    <h2>Une campagne réussie, du grand écran jusqu'au clic</h2>
     <div class="cols">
-      <div class="ccol"><div class="g">●</div><h4>Des objectifs tenus</h4><p><b>972&nbsp;654 impressions</b> sur la zone des magasins, <b>303&nbsp;890 personnes</b> touchées <b>3,2 fois</b> en moyenne pour un CPM de <b>1,54&nbsp;€</b>, et <b>16&nbsp;618 clics</b> au total, dont <b>15&nbsp;845</b> sur le SMS.</p></div>
-      <div class="ccol"><div class="g">■</div><h4>Des insights réutilisables</h4><p>Meta installe la marque auprès des <b>45 ans et plus</b>, TikTok apporte <b>61&nbsp;% du volume</b> Social Ads pour 30&nbsp;% du budget. Le SMS transforme : <b>40,95&nbsp;%</b> de taux de clics, et la repasse ajoute <b>3&nbsp;817 clics</b>.</p></div>
-      <div class="ccol"><div class="g">◆</div><h4>Une diffusion locale et maîtrisée</h4><p>Une diffusion sociale <b>100&nbsp;% dans un rayon de 22 km</b> autour des quatre magasins, et une base SMS <b>bien acceptée</b> : seulement <b>0,20&nbsp;%</b> de désinscriptions sur les deux envois.</p></div>
+      <div class="ccol"><div class="g">●</div><h4>Des objectifs tenus</h4><p><b>1&nbsp;222&nbsp;654 impressions vidéo</b> sur la zone des magasins, dont <b>250&nbsp;000</b> sur le grand écran, <b>38&nbsp;695 SMS</b> envoyés et <b>16&nbsp;618 clics</b> au total, dont <b>15&nbsp;845</b> sur le SMS.</p></div>
+      <div class="ccol"><div class="g">■</div><h4>Des insights réutilisables</h4><p>Meta installe la marque auprès des <b>45 ans et plus</b>, TikTok apporte le volume à petit prix, la cTV fait voir le spot <b>en entier à 99,65&nbsp;%</b>. Le SMS transforme : <b>40,95&nbsp;%</b> de taux de clics.</p></div>
+      <div class="ccol"><div class="g">◆</div><h4>Une diffusion locale et maîtrisée</h4><p>Une diffusion <b>100&nbsp;% locale</b> autour des quatre magasins, des environnements premium et <b>brand safe</b> sur la TV (M6+, TF1+, Prime Video), et seulement <b>0,20&nbsp;%</b> de désinscriptions SMS.</p></div>
     </div>
     <div class="recos-title">Nos recommandations pour la suite</div>
     <div class="recos">
       <div class="reco"><div class="n">1</div><h4>Rééquilibrer le Social Ads</h4><p>Renforcer le poids de TikTok, qui génère l'essentiel des clics Social Ads à moindre coût, et ouvrir davantage les Stories Instagram pour mieux toucher les femmes de 35 à 54 ans, décisionnaires sur l'équipement de la maison.</p></div>
-      <div class="reco"><div class="n">2</div><h4>Mesurer les visites en magasin</h4><p>Ajouter une brique pDisplay drive-to-store géolocalisée autour des quatre magasins, pour transformer la notoriété acquise en visites et les mesurer.</p></div>
+      <div class="reco"><div class="n">2</div><h4>Mesurer les visites en magasin</h4><p>Ajouter une brique pDisplay drive-to-store géolocalisée autour des quatre magasins, pour transformer la notoriété acquise sur le grand écran et les réseaux en visites mesurées.</p></div>
       <div class="reco"><div class="n">3</div><h4>Reconduire SMS et repasse</h4><p>Pour les soldes d'hiver, reconduire le duo envoi initial et repasse, et tester le RCS pour enrichir le message avec visuels, carrousel produits et itinéraire vers le magasin le plus proche.</p></div>
     </div>
   </div>
@@ -776,8 +920,14 @@ a.ct:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
 <script>
 document.body.classList.remove('no-js');
 const fr=(n,d=0)=>n.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+
+/* ---------- cTV daily ---------- */
+const dd=[['mer.','25/11',17344,17231],['jeu.','26/11',15966,15893],['ven.','27/11',15740,15687],['sam.','28/11',16974,16881],['dim.','29/11',15768,15700],['lun.','30/11',16830,16772],['mar.','01/12',17962,17898],['mer.','02/12',17042,16985],['jeu.','03/12',16993,16945],['ven.','04/12',17414,17361],['sam.','05/12',16177,16139],['dim.','06/12',16895,16847],['lun.','07/12',15495,15462],['mar.','08/12',15518,15490],['mer.','09/12',17882,17841]];
+const dmax=Math.max(...dd.map(x=>x[2]));
+document.getElementById('dbars').innerHTML=dd.map(x=>`<div class="dcol${x[2]===dmax?' top':''}" title="${x[0]} ${x[1]} : ${fr(x[2])} impressions, ${fr(x[3]/x[2]*100,2)} % vues en entier"><span class="vv">${fr(x[2])}</span><div class="b" data-h="${((x[2]-14000)/4000*100).toFixed(0)}"></div><span class="lb">${x[1]}</span></div>`).join('');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');
   el.querySelectorAll('[data-w]').forEach(f=>f.style.width=f.dataset.w+'%');
+  el.querySelectorAll('.dcol .b').forEach(b=>b.style.height=(b.dataset.h*.82)+'%');
   el.querySelectorAll('[data-count]').forEach(n=>{if(n.dataset.done)return;n.dataset.done=1;const t=+n.dataset.count,st=performance.now();
     const step=now=>{const p=Math.min((now-st)/1200,1),e2=1-Math.pow(1-p,3);n.textContent=fr(Math.round(t*e2));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
   io.unobserve(el)}),{threshold:.15});

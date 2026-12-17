@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcoop · Une santé d'avance · Bilan Google Ads · The Good Web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#021859;--ice:#7bbdff;--terra:#f25430;--white:#fff;--ice-10:#eef6ff;--ice-20:#dcecff;--terra-10:#fdeeea;--ink:#1c2740;--muted:#5b6785;--line:#e3e8f2;--bg:#f6f8fc}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:15px}
+h1,h2,h3,h4{font-family:Poppins,sans-serif;color:var(--navy);line-height:1.2}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+/* HERO */
+.hero{background:var(--navy);color:var(--white);padding:40px 0 48px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(123,189,255,.22),transparent 70%)}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+.hero .logo svg{width:118px;height:auto;display:block}
+.hero .tag{display:inline-block;background:var(--terra);color:var(--white);font-family:Poppins;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.hero h1{color:var(--white);font-size:38px;margin:28px 0 8px;font-weight:700}
+.hero .sub{color:var(--ice);font-size:17px;max-width:760px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pill{background:rgba(255,255,255,.08);border:1px solid rgba(123,189,255,.35);border-radius:12px;padding:10px 14px;min-width:150px}
+.pill small{display:block;color:var(--ice);font-size:11px;text-transform:uppercase;letter-spacing:.07em}
+.pill b{font-family:Poppins;font-size:15px;color:var(--white);font-weight:600}
+/* NAV */
+nav.anchors{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(2,24,89,.05)}
+nav.anchors .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.anchors a{white-space:nowrap;padding:14px 14px;color:var(--navy);text-decoration:none;font-family:Poppins;font-size:13px;font-weight:500;border-bottom:3px solid transparent}
+nav.anchors a:hover,nav.anchors a.on{border-color:var(--terra)}
+section{padding:48px 0 8px;scroll-margin-top:56px}
+.eyebrow{color:var(--terra);font-family:Poppins;font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+h2{font-size:26px;margin-bottom:10px}
+.lead{color:var(--muted);max-width:820px;margin-bottom:22px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.kpi{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px 20px;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ice)}
+.kpi.hl::before{background:var(--terra)}
+.kpi small{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.kpi .v{font-family:Poppins;font-size:28px;font-weight:700;color:var(--navy);margin-top:4px}
+.kpi .n{font-size:12.5px;color:var(--muted)}
+.bar{height:12px;background:var(--ice-20);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--terra);border-radius:99px}
+.bar i.b{background:var(--navy)}
+.legend{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+/* tabs chart */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:1px solid var(--line);background:var(--white);color:var(--navy);font-family:Poppins;font-size:13px;padding:7px 14px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:var(--navy);color:var(--white);border-color:var(--navy)}
+.chart{display:flex;align-items:flex-end;gap:6px;height:220px;padding:10px 4px 0;border-bottom:1px solid var(--line)}
+.col{flex:1;display:flex;flex-direction:column-reverse;align-items:stretch;height:100%;position:relative;cursor:default}
+.col span{display:block;border-radius:3px 3px 0 0;transition:height .35s}
+.col .s1{background:var(--navy)}.col .s2{background:var(--terra)}.col .s3{background:var(--ice)}
+.col .tip{display:none;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--navy);color:var(--white);font-size:11.5px;padding:6px 8px;border-radius:8px;white-space:nowrap;z-index:3}
+.col:hover .tip{display:block}
+.xl{display:flex;gap:6px;padding:6px 4px 0}.xl div{flex:1;text-align:center;font-size:11px;color:var(--muted)}
+.keys{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--muted)}
+.keys i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* lever blocks */
+.lever{background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:22px}
+.lever-h{background:var(--ice-10);padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.lever-h h3{font-size:19px}
+.lever-h .budget{font-family:Poppins;font-weight:600;color:var(--navy)}
+.lever-h .budget em{font-style:normal;color:var(--terra)}
+.lever-b{padding:22px}
+.mini{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
+.mini div{background:var(--bg);border-radius:12px;padding:12px 14px}
+.mini small{display:block;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.mini b{font-family:Poppins;font-size:19px;color:var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-family:Poppins;font-weight:600;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line)}
+td.r,th.r{text-align:right}
+.split{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:8px 0 6px;font-size:12px;font-family:Poppins;font-weight:600;color:var(--white)}
+.split div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.h4{font-family:Poppins;font-size:15px;font-weight:600;color:var(--navy);margin:18px 0 8px}
+/* optimisation block */
+.optim{background:var(--navy);color:var(--white);border-radius:22px;padding:30px;position:relative;overflow:hidden}
+.optim h2{color:var(--white)}
+.optim .lead{color:var(--ice)}
+.optim .ocard{background:rgba(255,255,255,.06);border:1px solid rgba(123,189,255,.3);border-radius:16px;padding:20px}
+.optim h4{color:var(--white);font-size:16px;margin-bottom:8px}
+.optim p,.optim li{color:#d9e6fb;font-size:14px}
+.optim ul{padding-left:18px;margin-top:6px}
+.optim .glyph{color:var(--terra);font-size:18px;margin-right:6px}
+.status{display:inline-flex;align-items:center;gap:8px;background:var(--terra);color:var(--white);font-family:Poppins;font-weight:600;font-size:13px;padding:8px 14px;border-radius:999px;margin-top:20px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--white);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+/* timeline */
+.tl{position:relative;padding-left:28px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--ice-20)}
+.step{position:relative;margin-bottom:14px}
+.step::before{content:"";position:absolute;left:-26px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--white);border:3px solid var(--ice)}
+.step.today::before{border-color:var(--terra);background:var(--terra)}
+.step details{background:var(--white);border:1px solid var(--line);border-radius:14px}
+.step summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.step summary::-webkit-details-marker{display:none}
+.step summary .d{font-family:Poppins;font-weight:600;color:var(--terra);min-width:92px}
+.step summary .t{font-family:Poppins;font-weight:600;color:var(--navy)}
+.step summary .chev{margin-left:auto;color:var(--muted);font-size:12px}
+.step details[open] .chev{transform:rotate(180deg)}
+.step ul{padding:0 18px 16px 38px;color:var(--ink);font-size:14px}
+.step li{margin-bottom:4px}
+.badge{display:inline-block;font-size:11px;font-family:Poppins;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--ice-20);color:var(--navy);margin-left:6px}
+.badge.t{background:var(--terra-10);color:var(--terra)}
+/* footer */
+footer{background:var(--navy);color:var(--white);margin-top:56px;padding:44px 0 30px}
+footer .logo svg{width:88px;height:auto}
+footer h3{color:var(--white);font-size:20px;margin:18px 0 16px}
+.contacts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ct{display:block;text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(123,189,255,.28);border-radius:14px;padding:14px 16px;color:var(--white)}
+a.ct:hover{border-color:var(--terra)}
+.ct b{font-family:Poppins;font-size:14.5px;display:block}
+.ct small{color:var(--ice);font-size:12.5px;display:block}
+.ct span{font-size:12.5px;color:#d9e6fb}
+.ct.off{opacity:.6;cursor:default}
+.foot-note{margin-top:24px;font-size:12px;color:var(--ice)}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2{grid-template-columns:1fr}.mini{grid-template-columns:repeat(2,1fr)}.contacts{grid-template-columns:1fr 1fr}.hero h1{font-size:30px}}
+@media(max-width:560px){.split{font-size:9.5px;height:30px}.split div{padding:0 3px}.g4{grid-template-columns:1fr 1fr}.contacts{grid-template-columns:1fr}.chart{gap:3px}.xl div{font-size:9px}.optim{padding:22px}.kpi .v{font-size:23px}table{font-size:13px;display:block;overflow-x:auto;white-space:nowrap}td,th{padding:8px 6px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="214 252 572 496" role="img" aria-label="The Good Web">
+  
+  
+  <g>
+    <path fill="#fff" d="M292.13,387.3h-42.97v-94.37h-31.41v-37.41h105.8v37.41h-31.41v94.37Z"/>
+    <path fill="#fff" d="M411.11,337.23h-35.03v50.07h-42.97v-131.78h42.79v44.67h35.03v-44.67h43.15v131.78h-42.97v-50.07Z"/>
+    <path fill="#fff" d="M474.29,255.52h87.92v36.85h-47.48v11.35h44.59v34.43h-44.59v12.28h50.55v36.85h-90.99v-131.78Z"/>
+    <path fill="#fff" d="M288.42,538.95c-10.11,0-19.47-1.61-28.07-4.84-8.61-3.23-16.07-7.85-22.39-13.87-6.32-6.02-11.28-13.31-14.89-21.87-3.61-8.56-5.42-18.11-5.42-28.66s1.81-20.1,5.42-28.66c3.61-8.56,8.54-15.88,14.8-21.96,6.26-6.08,13.6-10.76,22.03-14.05,8.42-3.29,17.45-4.93,27.08-4.93s19.47,1.68,28.44,5.03c8.96,3.35,16.28,7.94,21.94,13.77l-25.1,31.08c-2.65-3.23-5.78-5.8-9.39-7.72-3.61-1.92-8.07-2.89-13.36-2.89-3.49,0-6.89.72-10.2,2.14-3.31,1.43-6.23,3.48-8.76,6.14-2.53,2.67-4.58,5.86-6.14,9.59-1.57,3.72-2.35,7.88-2.35,12.47,0,9.18,2.32,16.66,6.95,22.43,4.63,5.77,12.07,8.66,22.3,8.66,1.81,0,3.67-.15,5.6-.46,1.92-.31,3.43-.77,4.51-1.4v-10.05h-20.58v-34.81h58.68v72.03c-3.01,1.86-6.47,3.57-10.38,5.12-3.91,1.55-8.07,2.89-12.46,4-4.39,1.12-9,2.02-13.81,2.7-4.82.68-9.63,1.02-14.44,1.02Z"/>
+    <path fill="#fff" d="M351.61,468.97c0-10.55,1.81-20.07,5.42-28.57,3.61-8.5,8.58-15.73,14.89-21.68,6.32-5.96,13.81-10.55,22.48-13.77,8.67-3.23,18.05-4.84,28.16-4.84s19.5,1.61,28.17,4.84c8.67,3.23,16.19,7.82,22.57,13.77,6.38,5.96,11.37,13.19,14.99,21.68,3.61,8.5,5.42,18.02,5.42,28.57s-1.81,20.17-5.42,28.85c-3.61,8.69-8.61,16.1-14.99,22.24-6.38,6.14-13.9,10.89-22.57,14.24-8.67,3.35-18.05,5.03-28.17,5.03s-19.5-1.68-28.16-5.03-16.16-8.1-22.48-14.24c-6.32-6.14-11.28-13.56-14.89-22.24-3.61-8.68-5.42-18.3-5.42-28.85ZM397.28,468.97c0,4.35.63,8.31,1.9,11.91,1.26,3.6,3.01,6.7,5.24,9.31,2.23,2.61,4.9,4.62,8.03,6.05,3.13,1.43,6.5,2.14,10.11,2.14s6.95-.71,10.02-2.14c3.07-1.42,5.75-3.44,8.03-6.05,2.29-2.61,4.06-5.71,5.33-9.31,1.26-3.6,1.9-7.57,1.9-11.91s-.63-8.1-1.9-11.63c-1.26-3.54-3.04-6.51-5.33-8.93-2.29-2.42-4.96-4.31-8.03-5.68-3.07-1.36-6.41-2.05-10.02-2.05s-6.98.68-10.11,2.05c-3.13,1.37-5.81,3.26-8.03,5.68-2.23,2.42-3.97,5.4-5.24,8.93-1.26,3.54-1.9,7.42-1.9,11.63Z"/>
+    <path fill="#fff" d="M502.36,468.97c0-10.55,1.81-20.07,5.42-28.57,3.61-8.5,8.58-15.73,14.89-21.68,6.32-5.96,13.81-10.55,22.48-13.77,8.67-3.23,18.05-4.84,28.16-4.84s19.5,1.61,28.17,4.84c8.67,3.23,16.19,7.82,22.57,13.77,6.38,5.96,11.37,13.19,14.99,21.68,3.61,8.5,5.42,18.02,5.42,28.57s-1.81,20.17-5.42,28.85c-3.61,8.69-8.61,16.1-14.99,22.24-6.38,6.14-13.9,10.89-22.57,14.24s-18.05,5.03-28.17,5.03-19.5-1.68-28.16-5.03c-8.67-3.35-16.16-8.1-22.48-14.24-6.32-6.14-11.28-13.56-14.89-22.24-3.61-8.68-5.42-18.3-5.42-28.85ZM548.04,468.97c0,4.35.63,8.31,1.9,11.91,1.26,3.6,3.01,6.7,5.24,9.31,2.23,2.61,4.9,4.62,8.03,6.05,3.13,1.43,6.5,2.14,10.11,2.14s6.95-.71,10.02-2.14c3.07-1.42,5.75-3.44,8.03-6.05,2.29-2.61,4.06-5.71,5.33-9.31,1.26-3.6,1.9-7.57,1.9-11.91s-.63-8.1-1.9-11.63c-1.26-3.54-3.04-6.51-5.33-8.93-2.29-2.42-4.96-4.31-8.03-5.68-3.07-1.36-6.41-2.05-10.02-2.05s-6.98.68-10.11,2.05c-3.13,1.37-5.81,3.26-8.03,5.68-2.23,2.42-3.97,5.4-5.24,8.93-1.26,3.54-1.9,7.42-1.9,11.63Z"/>
+    <path fill="#fff" d="M658.89,535.6v-131.78h47.66c10.11,0,19.77,1.02,28.98,3.07,9.21,2.05,17.33,5.58,24.37,10.61,7.04,5.02,12.67,11.7,16.88,20.01,4.21,8.32,6.32,18.8,6.32,31.46,0,11.54-2.02,21.53-6.05,29.97-4.03,8.44-9.42,15.36-16.16,20.75-6.74,5.4-14.51,9.4-23.29,12.01-8.79,2.61-17.94,3.91-27.44,3.91h-51.27ZM700.23,441.42v56.02h7.94c10.11,0,17.87-2.26,23.29-6.77,5.42-4.51,8.12-11.9,8.12-22.17,0-8.53-2.71-15.18-8.12-19.94-5.42-4.76-12.64-7.14-21.67-7.14h-9.57Z"/>
+    <path fill="#fff" d="M295.65,683.9h-43.33l-34.84-131.78h45.5l13.72,74.08h.72l14.8-74.08h44.95l16.07,74.08h.72l13.9-74.08h44.05l-35.57,131.78h-43.33l-18.05-74.45h-.72l-18.6,74.45Z"/>
+    <path fill="#fff" d="M420.23,552.13h87.92v36.85h-47.48v11.35h44.59v34.43h-44.59v12.28h50.55v36.85h-90.99v-131.78Z"/>
+    <path fill="#fff" d="M609.07,615.41c3.01.75,5.96,1.95,8.85,3.63,2.89,1.68,5.47,3.79,7.76,6.33,2.28,2.54,4.09,5.49,5.42,8.84,1.32,3.35,1.99,7.07,1.99,11.17,0,7.2-1.42,13.25-4.24,18.15-2.83,4.9-6.56,8.87-11.19,11.91-4.64,3.04-9.93,5.21-15.89,6.51-5.96,1.3-12.07,1.95-18.32,1.95h-57.96v-131.78h52.54c5.17,0,10.68.4,16.52,1.21,5.84.81,11.22,2.42,16.16,4.84,4.93,2.42,9.03,5.96,12.28,10.61,3.25,4.65,4.87,10.77,4.87,18.33,0,7.07-1.71,12.91-5.14,17.5-3.43,4.59-7.98,8-13.63,10.24v.56ZM565.56,586.56v16.19h11.56c3.01,0,5.47-.71,7.4-2.14,1.92-1.42,2.89-3.63,2.89-6.61,0-2.48-1.02-4.34-3.07-5.58-2.05-1.24-4.76-1.86-8.12-1.86h-10.65ZM565.56,631.23v17.87h12.82c3.37,0,6.11-.77,8.21-2.33,2.11-1.55,3.16-3.82,3.16-6.79,0-1.74-.45-3.16-1.35-4.28s-2.02-2.02-3.34-2.7c-1.33-.68-2.74-1.15-4.24-1.4-1.51-.25-2.92-.37-4.24-.37h-11.01Z"/>
+  </g>
+  <path fill="#fff" d="M228.48,738.01c-.08,0-.19-.03-.27-.08l-4.72-2.74v5.44c0,.35-.27.54-.54.54s-.54-.19-.54-.54v-5.44l-4.72,2.74c-.08.05-.19.08-.27.08-.3,0-.54-.29-.54-.56,0-.19.08-.35.27-.46l4.72-2.71-4.72-2.74c-.19-.11-.27-.27-.27-.46,0-.27.24-.56.54-.56.08,0,.19.03.27.08l4.72,2.74v-5.44c0-.35.27-.54.54-.54s.54.19.54.54v5.44l4.72-2.74c.08-.05.19-.08.27-.08.29,0,.54.29.54.56,0,.19-.08.35-.27.46l-4.72,2.71,4.72,2.74c.19.11.27.27.27.46,0,.27-.24.56-.54.56Z"/>
+  <g>
+    <path fill="#fff" d="M606.22,313.32h-.03c-5.95-.02-10.78-4.88-10.77-10.84.02-5.94,4.86-10.76,10.8-10.76h.03c2.89,0,5.59,1.14,7.63,3.18,2.03,2.04,3.15,4.76,3.14,7.64h-.62s.62,0,.62,0c0,2.89-1.14,5.6-3.18,7.63-2.04,2.03-4.74,3.14-7.61,3.14ZM606.22,292.96c-5.26,0-9.54,4.27-9.56,9.52-.02,5.27,4.26,9.57,9.53,9.59h.03c2.54,0,4.94-.99,6.74-2.78,1.81-1.8,2.81-4.2,2.82-6.75,0-2.55-.98-4.95-2.78-6.76-1.8-1.81-4.2-2.81-6.75-2.82h-.03Z"/>
+    <path fill="#fff" d="M619.73,382.89l-12.3-.04.07-22.52c0-.39-.15-.75-.42-1.03s-.64-.43-1.02-.43h0c-.38,0-.74.15-1.02.42-.27.27-.43.64-.43,1.03l-.07,22.52-12.31-.04.16-51.25c0-.2-.16-.36-.36-.36h0c-.2,0-.36.16-.36.36l-.06,20.05-6.85-.02.08-24.38c.01-3.61,1.43-7.01,3.99-9.56,2.55-2.54,5.93-3.94,9.53-3.94h.04l15.61.05c3.61.01,7.01,1.43,9.56,3.99,2.55,2.57,3.95,5.97,3.94,9.58l-.08,24.38-6.83-.02.06-20.02c0-.19-.17-.36-.36-.36h0c-.21,0-.37.16-.37.35l-.18,51.22ZM608.67,381.61l9.82.03.18-49.98c0-.88.73-1.59,1.61-1.59h0c.88,0,1.6.72,1.6,1.6l-.06,18.78h4.35s.07-23.12.07-23.12h.62s-.62,0-.62,0c.02-6.78-5.48-12.31-12.25-12.33l-15.61-.05h-.04c-3.27,0-6.34,1.27-8.66,3.57-2.33,2.32-3.61,5.4-3.62,8.68l-.07,23.13h4.37s.06-18.79.06-18.79c0-.88.72-1.6,1.6-1.6h0c.88,0,1.6.73,1.6,1.61l-.15,50,9.83.03.07-21.28c0-.72.28-1.39.79-1.9.51-.51,1.18-.79,1.89-.79h0c.72,0,1.4.29,1.9.8.51.51.78,1.19.78,1.91l-.06,21.28Z"/>
+    <path fill="#fff" d="M774.01,293.18c-.12,0-.29-.04-.41-.12l-7.18-4.16v8.29c0,.53-.41.82-.82.82s-.82-.29-.82-.82v-8.29l-7.18,4.16c-.12.08-.29.12-.41.12-.45,0-.82-.45-.82-.86,0-.29.12-.53.41-.69l7.18-4.12-7.18-4.16c-.29-.16-.41-.41-.41-.69,0-.41.37-.86.82-.86.12,0,.29.04.41.12l7.18,4.16v-8.29c0-.53.41-.82.82-.82s.82.29.82.82v8.29l7.18-4.16c.12-.08.29-.12.41-.12.45,0,.82.45.82.86,0,.29-.12.53-.41.69l-7.18,4.12,7.18,4.16c.29.16.41.41.41.69,0,.41-.37.86-.82.86Z"/>
+    <path fill="#fff" d="M650.77,313.46h-.03c-5.95-.02-10.78-4.88-10.77-10.84.02-5.94,4.86-10.76,10.8-10.76h.03c2.89,0,5.59,1.14,7.63,3.18,2.03,2.04,3.15,4.76,3.14,7.64h0c-.02,5.94-4.86,10.77-10.8,10.77ZM650.77,293.1c-5.26,0-9.54,4.27-9.56,9.52-.02,5.27,4.26,9.57,9.53,9.59h.03c5.26,0,9.54-4.27,9.56-9.53,0-2.55-.98-4.95-2.78-6.76-1.8-1.81-4.2-2.81-6.75-2.82h-.03Z"/>
+    <path fill="#fff" d="M664.27,383.02l-12.3-.04.07-22.52c0-.8-.65-1.45-1.45-1.46h0c-.38,0-.74.15-1.02.42s-.43.64-.43,1.03l-.07,22.52-12.31-.04.16-51.25c0-.1-.04-.19-.1-.26-.07-.07-.16-.11-.25-.11h0c-.2,0-.36.16-.36.36l-.06,20.05-6.85-.02.08-24.38c.01-3.61,1.43-7.01,3.99-9.56,2.55-2.54,5.93-3.94,9.53-3.94h.04l15.61.05c7.46.02,13.51,6.11,13.49,13.58l-.08,24.38-6.83-.02.06-20.02c0-.12-.06-.21-.1-.25-.07-.07-.17-.12-.26-.11-.1,0-.2.04-.27.11-.07.07-.1.15-.1.25l-.18,51.22ZM653.22,381.75l9.82.03.18-49.98c0-.42.17-.82.47-1.12.31-.3.71-.47,1.14-.47.41-.01.84.17,1.14.48.3.3.47.7.46,1.13l-.06,18.78h4.35s.07-23.12.07-23.12c.02-6.78-5.48-12.31-12.25-12.33l-15.61-.05h-.04c-3.27,0-6.34,1.27-8.66,3.57-2.33,2.32-3.61,5.4-3.62,8.68l-.07,23.13h4.37s.06-18.79.06-18.79c0-.88.72-1.6,1.6-1.6h0c.43,0,.83.17,1.14.48.3.3.46.71.46,1.13l-.15,50,9.83.03.06-21.28c0-.72.28-1.39.79-1.9.51-.51,1.18-.79,1.9-.79h0c.72,0,1.39.29,1.9.8.51.51.78,1.19.78,1.91l-.07,21.28Z"/>
+    <path fill="#fff" d="M695.08,313.59h-.03c-2.88,0-5.59-1.14-7.63-3.19-2.03-2.05-3.15-4.76-3.14-7.65,0-2.88,1.14-5.59,3.19-7.62,2.04-2.02,4.74-3.14,7.61-3.14h.03c2.89,0,5.59,1.14,7.63,3.18,2.03,2.04,3.15,4.76,3.14,7.64,0,2.89-1.14,5.6-3.19,7.63-2.04,2.03-4.74,3.14-7.61,3.14ZM695.08,293.24c-5.26,0-9.54,4.27-9.56,9.52,0,2.56.98,4.96,2.78,6.77,1.8,1.81,4.19,2.81,6.75,2.82,2.57-.01,4.96-.98,6.77-2.78,1.81-1.8,2.81-4.2,2.82-6.75h0c0-2.55-.98-4.95-2.78-6.76-1.8-1.81-4.2-2.81-6.75-2.82h-.03Z"/>
+    <path fill="#fff" d="M708.58,383.16l-12.3-.04.07-22.52c0-.39-.15-.75-.42-1.03-.27-.27-.63-.42-1.02-.43h0c-.38,0-.75.15-1.02.42-.27.27-.43.64-.43,1.03l-.07,22.52-12.31-.04.16-51.24c0-.1-.04-.19-.1-.26-.07-.07-.19-.13-.25-.11-.12,0-.21.05-.25.1-.07.07-.11.16-.11.26l-.06,20.05-6.85-.02.08-24.38c.01-3.61,1.43-7.01,3.99-9.56,2.55-2.54,5.94-3.94,9.53-3.94h.04l15.61.05c7.46.02,13.51,6.12,13.49,13.58l-.08,24.38-6.83-.02.06-20.02c0-.12-.07-.21-.11-.25-.07-.07-.16-.11-.26-.11-.05.01-.2.04-.27.11-.07.07-.1.15-.1.25l-.18,51.22ZM697.52,381.88l9.82.03.18-49.98c0-.42.17-.82.47-1.12.31-.3.71-.47,1.14-.47h0c.88,0,1.6.72,1.6,1.6l-.06,18.78h4.35s.07-23.12.07-23.12h.62s-.62,0-.62,0c.02-6.78-5.48-12.31-12.25-12.33l-15.61-.05h-.04c-3.27,0-6.34,1.27-8.66,3.57-2.33,2.32-3.61,5.4-3.62,8.68l-.07,23.13h4.37s.06-18.79.06-18.79c0-.43.17-.84.47-1.14.3-.3.7-.46,1.13-.46h0c.43,0,.83.17,1.13.48.3.3.46.71.46,1.13l-.15,50,9.83.03.06-21.28c0-.72.28-1.39.79-1.9.51-.51,1.18-.79,1.89-.79.76.04,1.4.28,1.91.79.51.51.79,1.19.79,1.91l-.07,21.28Z"/>
+    <path fill="#fff" d="M749.2,302.96c-.02,5.63-4.58,10.17-10.21,10.15-5.62-.02-10.16-4.58-10.15-10.21.02-5.62,4.59-10.16,10.21-10.14s10.16,4.58,10.15,10.2Z"/>
+    <path fill="#fff" d="M759.67,327.74c.02-7.13-5.74-12.93-12.87-12.95l-15.61-.05c-7.13-.02-12.92,5.74-12.94,12.87l-.07,23.75,5.61.02.06-19.43c0-.54.43-.98.98-.98s.98.45.98.99l-.06,19.43h0l-.1,31.2,11.07.03.07-21.9c0-1.14.93-2.07,2.07-2.07s2.07.94,2.06,2.08l-.07,21.9,11.06.03.1-31.2h.02s.06-19.4.06-19.4c0-.54.45-.97,1-.97s.98.44.98.98l-.06,19.4,5.59.02.07-23.75Z"/>
+  </g>
+  <g>
+    <path fill="#fff" d="M244.94,744.06h-1.64v-15.08h-5.38v-1.5h12.4v1.5h-5.38v15.08Z"/>
+    <path fill="#fff" d="M252.28,727.48h1.63v7.19h8.77v-7.19h1.64v16.58h-1.64v-7.84h-8.77v7.84h-1.63v-16.58Z"/>
+    <path fill="#fff" d="M269.76,742.56h8.61v1.5h-10.24v-16.58h9.97v1.5h-8.34v5.69h7.79v1.5h-7.79v6.39Z"/>
+    <path fill="#fff" d="M298.54,730.48c-.56-.61-1.23-1.08-2-1.42-.77-.33-1.66-.5-2.66-.5s-1.96.2-2.78.58-1.53.92-2.1,1.58c-.58.66-1.02,1.43-1.33,2.3-.31.87-.47,1.79-.47,2.76s.16,1.89.47,2.76c.31.87.75,1.64,1.33,2.29.58.65,1.28,1.18,2.1,1.57s1.75.58,2.78.58c.91,0,1.74-.1,2.5-.3.76-.2,1.37-.46,1.84-.77v-5.03h-3.75v-1.5h5.38v7.49c-.88.55-1.82.95-2.84,1.22-1.01.27-2.07.4-3.16.4-1.21,0-2.33-.22-3.36-.66-1.03-.44-1.92-1.04-2.66-1.81-.74-.77-1.32-1.69-1.74-2.75s-.62-2.22-.62-3.49.21-2.43.64-3.49c.42-1.06,1.01-1.98,1.76-2.75.75-.77,1.64-1.38,2.66-1.81s2.13-.66,3.33-.66c1.29,0,2.41.2,3.36.6.95.4,1.77.95,2.45,1.65l-1.14,1.17Z"/>
+    <path fill="#fff" d="M319.48,735.77c0,1.26-.21,2.43-.64,3.49s-1.01,1.98-1.76,2.75c-.75.77-1.63,1.38-2.66,1.81-1.02.44-2.13.66-3.33.66s-2.31-.22-3.33-.66-1.91-1.04-2.66-1.81c-.75-.77-1.34-1.69-1.76-2.75-.42-1.06-.64-2.22-.64-3.49s.21-2.43.64-3.49c.42-1.06,1.01-1.98,1.76-2.75.75-.77,1.64-1.38,2.66-1.81s2.13-.66,3.33-.66,2.31.22,3.33.66c1.02.44,1.91,1.04,2.66,1.81.75.77,1.34,1.69,1.76,2.75.42,1.06.64,2.22.64,3.49ZM317.76,735.78c0-.97-.15-1.89-.46-2.76s-.74-1.64-1.32-2.3c-.58-.66-1.28-1.19-2.1-1.58s-1.75-.58-2.78-.58-1.96.2-2.78.58c-.83.39-1.53.92-2.1,1.58-.58.66-1.01,1.43-1.32,2.3s-.45,1.79-.45,2.76.15,1.89.45,2.76.74,1.64,1.32,2.29c.58.65,1.28,1.18,2.1,1.57s1.75.58,2.78.58,1.96-.19,2.78-.58,1.53-.91,2.1-1.57c.58-.65,1.01-1.42,1.32-2.29s.46-1.79.46-2.76Z"/>
+    <path fill="#fff" d="M338.33,735.77c0,1.26-.21,2.43-.64,3.49s-1.01,1.98-1.76,2.75c-.75.77-1.63,1.38-2.66,1.81-1.02.44-2.13.66-3.33.66s-2.31-.22-3.33-.66-1.91-1.04-2.66-1.81c-.75-.77-1.34-1.69-1.76-2.75-.42-1.06-.64-2.22-.64-3.49s.21-2.43.64-3.49c.42-1.06,1.01-1.98,1.76-2.75.75-.77,1.64-1.38,2.66-1.81s2.13-.66,3.33-.66,2.31.22,3.33.66c1.02.44,1.91,1.04,2.66,1.81.75.77,1.34,1.69,1.76,2.75.42,1.06.64,2.22.64,3.49ZM336.61,735.78c0-.97-.15-1.89-.46-2.76s-.74-1.64-1.32-2.3c-.58-.66-1.28-1.19-2.1-1.58s-1.75-.58-2.78-.58-1.96.2-2.78.58-1.53.92-2.1,1.58c-.58.66-1.01,1.43-1.32,2.3s-.45,1.79-.45,2.76.15,1.89.45,2.76.74,1.64,1.32,2.29c.58.65,1.28,1.18,2.1,1.57s1.75.58,2.78.58,1.96-.19,2.78-.58,1.53-.91,2.1-1.57c.58-.65,1.01-1.42,1.32-2.29s.46-1.79.46-2.76Z"/>
+    <path fill="#fff" d="M341.29,727.48h5.34c1,0,2,.17,3.01.51s1.92.86,2.73,1.56c.81.69,1.46,1.56,1.96,2.6.5,1.04.75,2.24.75,3.62s-.25,2.6-.75,3.63c-.5,1.03-1.16,1.89-1.96,2.59-.81.7-1.72,1.21-2.73,1.56-1.01.34-2.01.52-3.01.52h-5.34v-16.58ZM342.92,742.56h3.25c1.21,0,2.27-.2,3.17-.58.9-.39,1.65-.9,2.24-1.53.59-.63,1.03-1.35,1.33-2.17.29-.81.44-1.65.44-2.51s-.15-1.69-.44-2.51c-.3-.81-.74-1.53-1.33-2.17-.59-.63-1.34-1.14-2.24-1.53-.9-.39-1.96-.58-3.17-.58h-3.25v13.58Z"/>
+    <path fill="#fff" d="M362.73,744.06h-1.79l6.95-16.58h1.59l6.9,16.58h-1.82l-1.77-4.35h-8.31l-1.75,4.35ZM365.09,738.16h7.09l-3.54-8.8-3.54,8.8Z"/>
+    <path fill="#fff" d="M383.94,744.48c-1.21,0-2.2-.21-2.98-.64-.77-.43-1.39-.97-1.84-1.63-.46-.66-.77-1.37-.94-2.14-.17-.77-.26-1.5-.26-2.19v-10.4h1.63v10.21c0,.67.08,1.32.23,1.96.15.63.4,1.19.74,1.69s.79.89,1.35,1.19c.56.3,1.25.46,2.07.46s1.51-.15,2.07-.46,1.01-.7,1.35-1.19.59-1.05.74-1.69c.15-.63.23-1.28.23-1.96v-10.21h1.63v10.4c0,.69-.09,1.42-.26,2.19-.17.77-.49,1.49-.94,2.14-.45.66-1.07,1.2-1.85,1.63-.78.43-1.77.64-2.96.64Z"/>
+    <path fill="#fff" d="M393.68,727.48h5.34c1,0,2,.17,3.01.51s1.92.86,2.73,1.56c.81.69,1.46,1.56,1.96,2.6.5,1.04.75,2.24.75,3.62s-.25,2.6-.75,3.63c-.5,1.03-1.16,1.89-1.96,2.59-.81.7-1.72,1.21-2.73,1.56-1.01.34-2.01.52-3.01.52h-5.34v-16.58ZM395.32,742.56h3.25c1.21,0,2.27-.2,3.17-.58.9-.39,1.65-.9,2.24-1.53.59-.63,1.03-1.35,1.33-2.17.29-.81.44-1.65.44-2.51s-.15-1.69-.44-2.51c-.3-.81-.74-1.53-1.33-2.17-.59-.63-1.34-1.14-2.24-1.53-.9-.39-1.96-.58-3.17-.58h-3.25v13.58Z"/>
+    <path fill="#fff" d="M412.06,744.06h-1.63v-16.58h1.63v16.58Z"/>
+    <path fill="#fff" d="M417.51,742.56h8.61v1.5h-10.24v-16.58h9.97v1.5h-8.34v5.69h7.79v1.5h-7.79v6.39Z"/>
+    <path fill="#fff" d="M440.27,741.6h.04v-14.12h1.64v16.58h-2.04l-9.36-14.26h-.05v14.26h-1.63v-16.58h2.04l9.36,14.12Z"/>
+    <path fill="#fff" d="M459.3,741.37c-.27.42-.6.82-.99,1.2s-.83.71-1.34.99-1.07.51-1.68.68c-.61.17-1.28.25-2.01.25-1.21,0-2.33-.22-3.36-.66-1.03-.44-1.92-1.04-2.66-1.81-.74-.77-1.32-1.69-1.74-2.75s-.62-2.22-.62-3.49.21-2.43.64-3.49c.42-1.06,1.01-1.98,1.76-2.75.75-.77,1.64-1.38,2.66-1.81s2.13-.66,3.33-.66c.59,0,1.17.06,1.74.19.57.13,1.1.31,1.6.54.5.23.95.51,1.36.83.41.32.75.69,1.02,1.09l-1.36,1.03c-.17-.27-.39-.53-.67-.8s-.61-.5-.99-.7c-.38-.2-.79-.37-1.24-.49-.45-.12-.93-.19-1.44-.19-1.04,0-1.98.2-2.81.58-.83.39-1.53.91-2.1,1.58-.58.66-1.01,1.43-1.32,2.3-.3.87-.45,1.79-.45,2.75s.16,1.88.47,2.75c.31.87.75,1.64,1.33,2.3.58.66,1.28,1.19,2.1,1.57.83.39,1.75.58,2.78.58.92,0,1.8-.19,2.63-.58s1.53-1.01,2.09-1.87l1.27.84Z"/>
+    <path fill="#fff" d="M463.3,742.56h8.61v1.5h-10.24v-16.58h9.97v1.5h-8.34v5.69h7.79v1.5h-7.79v6.39Z"/>
+  </g>
+</svg></div>
+      <span class="tag">Bilan de campagne</span>
+    </div>
+    <h1>Welcoop · Une santé d'avance</h1>
+    <p class="sub">Bilan de la campagne Google Ads (Search et Demand Gen) de La Coopérative Welcoop auprès des pharmaciens et des équipes officinales.</p>
+    <div class="pills">
+      <div class="pill"><small>Période</small><b>16/11 → 13/12/2026</b></div>
+      <div class="pill"><small>Durée</small><b>28 jours</b></div>
+      <div class="pill"><small>Budget</small><b>9 090 € HT</b></div>
+      <div class="pill"><small>Leviers</small><b>Google Search · Demand Gen</b></div>
+      <div class="pill"><small>Cible</small><b>Pharmaciens et équipes officinales</b></div>
+    </div>
+  </div>
+</header>
+
+<nav class="anchors">
+  <div class="wrap">
+    <a href="#synthese">Synthèse</a>
+    <a href="#rythme">Diffusion</a>
+    <a href="#search">Google Search</a>
+    <a href="#demandgen">Demand Gen</a>
+    <a href="#contexte">Une campagne exigeante</a>
+    <a href="#actions">Actions menées</a>
+    <a href="#enseignements">Enseignements</a>
+    <a href="#contacts">Contacts</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="synthese">
+  <div class="eyebrow">Synthèse</div>
+  <h2>Les chiffres clés de la campagne</h2>
+  <p class="lead">Vingt-huit jours de diffusion : la campagne Search a tourné du 16/11 au 13/12 et la campagne Demand Gen du 23/11 au 13/12. Les indicateurs de coût sont calculés sur la base du budget campagne.</p>
+  <div class="grid g4">
+    <div class="kpi hl"><small>Budget campagne</small><div class="v">9 090 €</div><div class="n">HT · Search 25 % · Demand Gen 75 %</div></div>
+    <div class="kpi"><small>Impressions</small><div class="v">2,76 M</div><div class="n">dont 6 682 sur Google Search</div></div>
+    <div class="kpi"><small>Clics</small><div class="v">52 398</div><div class="n">CTR global 1,90 %</div></div>
+    <div class="kpi"><small>CPM moyen</small><div class="v">3,29 €</div><div class="n">CPC moyen 0,17 €</div></div>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="kpi"><small>CTR Search</small><div class="v">5,42 %</div><div class="n">362 clics sur des recherches ciblées</div></div>
+    <div class="kpi"><small>CTR Marque</small><div class="v">9,78 %</div><div class="n">10,56 % en décembre</div></div>
+    <div class="kpi"><small>Interactions vidéo</small><div class="v">13 172</div><div class="n">CTR vidéo 3,25 %</div></div>
+  </div>
+</section>
+
+<section id="rythme">
+  <div class="eyebrow">Diffusion</div>
+  <h2>Jour par jour</h2>
+  <p class="lead">Trois phases nettes : un démarrage très volumique, un recentrage sur l'audience professionnelle à partir du 30/11, puis une relance du Demand Gen le 08/12 sur cette audience qualifiée. Passez la souris sur une barre pour le détail du jour.</p>
+  <div class="card">
+    <div class="tabs" id="tabs">
+      <button class="on" data-m="b">Budget</button>
+      <button data-m="i">Impressions</button>
+      <button data-m="c">Clics</button>
+    </div>
+    <div class="chart" id="chart"></div>
+    <div class="xl" id="xl"></div>
+    <div class="keys"><span><i style="background:var(--navy)"></i>Search · Une santé d'avance</span><span><i style="background:var(--ice)"></i>Search · Marque</span><span><i style="background:var(--terra)"></i>Demand Gen · Pros officine</span></div>
+  </div>
+</section>
+
+<section id="search">
+  <div class="eyebrow">Volet 1</div>
+  <h2>Google Search</h2>
+  <p class="lead">Deux campagnes : « Une santé d'avance » (groupes Modèle coopératif et Positionnement) et une campagne Marque dédiée, ouverte le 20/11 pour isoler les recherches sur Welcoop.</p>
+
+  <div class="lever">
+    <div class="lever-h"><h3>Search · ensemble du volet</h3><div class="budget">2 272 € <em>HT</em></div></div>
+    <div class="lever-b">
+      <div class="mini">
+        <div><small>Impressions</small><b>6 682</b></div>
+        <div><small>Clics</small><b>362</b></div>
+        <div><small>CTR</small><b>5,42 %</b></div>
+        <div><small>CPC</small><b>6,28 €</b></div>
+        <div><small>CPM</small><b>340,07 €</b></div>
+      </div>
+      <table>
+        <thead><tr><th>Campagne</th><th class="r">Budget</th><th class="r">Impr.</th><th class="r">Clics</th><th class="r">CTR</th><th class="r">CPC</th></tr></thead>
+        <tbody>
+          <tr><td>Une santé d'avance</td><td class="r">2 035 €</td><td class="r">6 038</td><td class="r">299</td><td class="r">4,95 %</td><td class="r">6,81 €</td></tr>
+          <tr><td>Marque (dédiée)</td><td class="r">237 €</td><td class="r">644</td><td class="r">63</td><td class="r">9,78 %</td><td class="r">3,76 €</td></tr>
+        </tbody>
+      </table>
+
+      <div class="h4">Répartition du budget Search par thématique</div>
+      <div class="split">
+        <div style="width:53%;background:var(--navy)">Modèle coopératif · 53 %</div>
+        <div style="width:28%;background:var(--terra)">Positionnement · 28 %</div>
+        <div style="width:19%;background:var(--ice);color:var(--navy)">Marque · 19 %</div>
+      </div>
+
+      <div class="grid g3" style="margin-top:18px">
+        <div class="card" style="background:var(--bg);border:none">
+          <div class="h4" style="margin-top:0">■ Positionnement</div>
+          <p style="font-size:14px">Le meilleur relais du discours de Welcoop. « nouvelles missions du pharmacien » est le premier mot clé de la campagne : 70 clics et <b>68 %</b> des impressions disponibles captées. « coordination des soins » et « pharmacie de demain » complètent le dispositif.</p>
+        </div>
+        <div class="card" style="background:var(--bg);border:none">
+          <div class="h4" style="margin-top:0">● Marque</div>
+          <p style="font-size:14px">Isolée dans une campagne dédiée, la marque affiche un CTR de 9,8 % (10,6 % en décembre) pour un coût par clic presque deux fois plus bas que dans la campagne principale.</p>
+        </div>
+        <div class="card" style="background:var(--bg);border:none">
+          <div class="h4" style="margin-top:0">◆ Modèle coopératif</div>
+          <p style="font-size:14px">Un sujet très peu recherché (environ 70 recherches par mois en France). Après nettoyage des recherches d'emploi le 30/11, le volume a baissé mais la qualité a progressé : le CTR de la campagne est passé de 4,74 % à 6,07 % en décembre.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="demandgen">
+  <div class="eyebrow">Volet 2</div>
+  <h2>Demand Gen · Pros officine</h2>
+  <p class="lead">Campagne lancée le 23/11 sur l'audience « Titulaires et équipes officinales », avec un carrousel d'images et deux vidéos.</p>
+
+  <div class="lever">
+    <div class="lever-h"><h3>Demand Gen · Titulaires et équipes officinales</h3><div class="budget">6 818 € <em>HT</em></div></div>
+    <div class="lever-b">
+      <div class="mini">
+        <div><small>Impressions</small><b>2 757 742</b></div>
+        <div><small>Clics</small><b>52 036</b></div>
+        <div><small>CTR</small><b>1,89 %</b></div>
+        <div><small>CPM</small><b>2,47 €</b></div>
+        <div><small>CPC</small><b>0,13 €</b></div>
+      </div>
+
+      <div class="grid g2">
+        <div>
+          <div class="h4" style="margin-top:0">Répartition par canal (budget)</div>
+          <div class="split">
+            <div style="width:85%;background:var(--navy)">YouTube · 85 %</div>
+            <div style="width:15%;background:var(--terra)">Display 15 %</div>
+          </div>
+          <p class="note" style="margin-top:4px">Le Réseau Display (15 %) ne concerne que la première semaine : il a été retiré le 30/11.</p>
+        </div>
+        <div>
+          <div class="h4" style="margin-top:0">Répartition par appareil (budget)</div>
+          <div class="split">
+            <div style="width:95%;background:var(--navy)">Mobile · 95 %</div>
+            <div style="width:5%;background:var(--ice);color:var(--navy)">5 %</div>
+          </div>
+          <p class="note" style="margin-top:4px">Tablettes : 5 %, exclues à partir du 30/11. Ordinateur : 0,1 %.</p>
+        </div>
+      </div>
+
+      <div class="h4">Performance par format</div>
+      <table>
+        <thead><tr><th>Format</th><th class="r">Budget</th><th class="r">Impr.</th><th class="r">Clics</th><th class="r">CTR</th><th class="r">CPM</th></tr></thead>
+        <tbody>
+          <tr><td>Carrousel d'images</td><td class="r">5 954 €</td><td class="r">2 585 199</td><td class="r">46 421</td><td class="r">1,80 %</td><td class="r">2,30 €</td></tr>
+          <tr><td>Vidéos (Renée, Jeanne)</td><td class="r">863 €</td><td class="r">172 543</td><td class="r">5 615</td><td class="r">3,25 %</td><td class="r">5,00 €</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Les vidéos ont généré 13 172 interactions, avec un CTR presque deux fois supérieur à celui des images.</p>
+
+      <div class="h4">Performance par segment d'audience</div>
+      <table>
+        <thead><tr><th>Segment</th><th class="r">Impr.</th><th class="r">Clics</th><th class="r">CTR</th></tr></thead>
+        <tbody>
+          <tr><td>Lecteurs de la presse pharmaceutique</td><td class="r">1 092 057</td><td class="r">21 038</td><td class="r">1,93 %</td></tr>
+          <tr><td>Recherches de professionnels d'officine</td><td class="r">558 554</td><td class="r">7 009</td><td class="r">1,25 %</td></tr>
+          <tr><td>Installation et reprise d'officine</td><td class="r">23 749</td><td class="r">437</td><td class="r">1,84 %</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Le segment « Lecteurs de la presse pharmaceutique » a porté plus de la moitié de la diffusion. Le reste des impressions vient du ciblage élargi de la première semaine, avant sa désactivation le 30/11.</p>
+
+      <div class="h4">Un inventaire plus qualitatif après recentrage</div>
+      <div class="grid g3">
+        <div class="kpi"><small>23 → 30/11 · démarrage</small><div class="v">1,77 €</div><div class="n">CPM · ciblage élargi, Display inclus</div></div>
+        <div class="kpi"><small>01 → 07/12 · recentrage</small><div class="v">3,06 €</div><div class="n">CPM · audience pros uniquement</div></div>
+        <div class="kpi hl"><small>08 → 13/12 · relance</small><div class="v">3,96 €</div><div class="n">CPM · CTR remonté à 2,07 %</div></div>
+      </div>
+      <p class="note">Un CPM plus élevé reflète ici un inventaire plus sélectif : moins de diffusion bon marché sur applications mobiles, plus de diffusion auprès de l'audience professionnelle sur YouTube. Le CTR est remonté à 2,07 % sur la dernière semaine.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="h4" style="margin-top:0">Budget total du dispositif</div>
+    <table>
+      <thead><tr><th>Volet</th><th class="r">Budget</th><th class="r">Impr.</th><th class="r">Clics</th><th class="r">CPM</th><th class="r">CPC</th></tr></thead>
+      <tbody>
+        <tr><td>Google Search · Une santé d'avance</td><td class="r">2 035 €</td><td class="r">6 038</td><td class="r">299</td><td class="r">337,10 €</td><td class="r">6,81 €</td></tr>
+        <tr><td>Google Search · Marque</td><td class="r">237 €</td><td class="r">644</td><td class="r">63</td><td class="r">367,92 €</td><td class="r">3,76 €</td></tr>
+        <tr><td>Demand Gen · Pros officine</td><td class="r">6 818 €</td><td class="r">2 757 742</td><td class="r">52 036</td><td class="r">2,47 €</td><td class="r">0,13 €</td></tr>
+        <tr style="font-weight:600;background:var(--ice-10)"><td>Total</td><td class="r">9 090 €</td><td class="r">2 764 424</td><td class="r">52 398</td><td class="r">3,29 €</td><td class="r">0,17 €</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="contexte">
+  <div class="optim">
+    <div class="eyebrow" style="color:var(--terra)">Contexte</div>
+    <h2>Une campagne exigeante, pilotée au plus près</h2>
+    <p class="lead">Welcoop porte un discours institutionnel auprès d'une cible professionnelle très étroite. Cette combinaison est l'une des plus difficiles à faire fonctionner avec les automatismes de Google, qui ont besoin de volume et de signaux pour bien diffuser.</p>
+    <div class="grid g2">
+      <div class="ocard">
+        <h4><span class="glyph">●</span>Des audiences multiples et restreintes</h4>
+        <p>Pharmaciens titulaires, adjoints, préparateurs, porteurs de projet d'installation : autant de publics proches mais distincts, qui représentent au total une population réduite à l'échelle de la France. Sur une audience aussi étroite, Google élargit spontanément la diffusion pour dépenser le budget, au détriment de la précision.</p>
+      </div>
+      <div class="ocard">
+        <h4><span class="glyph">■</span>Un message à plusieurs niveaux</h4>
+        <p>La signature « Une santé d'avance » et les créations (bien vieillir chez soi, prévention des chutes) parlent à la fois aux professionnels et au grand public. Ce double niveau de lecture est riche pour la marque, mais il attire aussi une audience plus large que les seuls professionnels d'officine.</p>
+      </div>
+      <div class="ocard">
+        <h4><span class="glyph">◆</span>Des mots clés rares et ambigus</h4>
+        <p>Le modèle coopératif et le positionnement du groupe génèrent très peu de recherches. Les termes voisins (« pharmacie », « pharmacien », « officine ») sont dominés par des recherches d'emploi, de salaire ou d'orientation, qu'il a fallu écarter une à une.</p>
+      </div>
+      <div class="ocard">
+        <h4><span class="glyph">◐</span>Aucun signal de conversion</h4>
+        <p>Sans action mesurée sur unesantedavance.com, les algorithmes ne peuvent pas distinguer une visite qualifiée d'une autre. Tout le pilotage s'est donc fait manuellement, à partir des audiences, des recherches et des emplacements observés.</p>
+      </div>
+    </div>
+    <p style="margin-top:20px;color:#d9e6fb;font-size:14.5px;max-width:880px">Face à ces contraintes, nous avons mobilisé l'ensemble des leviers d'optimisation disponibles tout au long de la campagne : isolation de la marque, exclusions de mots clés, resserrement de l'audience, choix des canaux et des emplacements, pilotage quotidien du rythme. Le budget a été intégralement diffusé, en recentrant progressivement chaque euro sur l'audience professionnelle.</p>
+  </div>
+</section>
+
+<section id="actions">
+  <div class="eyebrow">Récapitulatif</div>
+  <h2>Les actions menées sur le compte</h2>
+  <p class="lead">Synthèse non exhaustive des principales actions, de la construction de la campagne à sa clôture. Cliquez sur une étape pour la déplier.</p>
+  <div class="tl">
+    <div class="step"><details open>
+      <summary><span class="d">Avant 16/11</span><span class="t">Travail initial de cadrage</span><span class="badge">Stratégie</span><span class="chev">▼</span></summary>
+      <ul>
+        <li>Cartographie du groupe Welcoop et de ses filiales : la campagne promeut uniquement La Coopérative, les noms des filiales sont exclus.</li>
+        <li>Étude des volumes de recherche : environ 1 210 recherches mensuelles sur la marque, 360 sur le positionnement, 70 sur le modèle coopératif.</li>
+        <li>Choix des thématiques (Marque, Modèle coopératif, Positionnement) et écriture des annonces, validées en amont.</li>
+        <li>« Une santé d'avance » traitée comme un mot clé de marque.</li>
+      </ul>
+    </details></div>
+    <div class="step"><details>
+      <summary><span class="d">16/11</span><span class="t">Mise en ligne du Search</span><span class="badge">Search</span><span class="chev">▼</span></summary>
+      <ul>
+        <li>Trois groupes d'annonces, 26 mots clés, 3 annonces responsives et 4 accroches.</li>
+        <li>65 mots exclus dès le lancement : filiales du groupe et intentions emploi.</li>
+        <li>« pharmacien titulaire » et « pharmacien coordinateur » écartés, car surtout recherchés dans un contexte d'emploi ou de découverte du métier.</li>
+      </ul>
+    </details></div>
+    <div class="step"><details>
+      <summary><span class="d">20/11</span><span class="t">Isolation de la marque</span><span class="badge">Search</span><span class="chev">▼</span></summary>
+      <ul>
+        <li>Création d'une campagne réservée aux recherches de marque (Welcoop, La Coopérative Welcoop).</li>
+        <li>Mise en pause du groupe Marque de la campagne principale : coût par clic presque divisé par deux sur la marque.</li>
+      </ul>
+    </details></div>
+    <div class="step"><details>
+      <summary><span class="d">23/11</span><span class="t">Lancement du Demand Gen</span><span class="badge">Demand Gen</span><span class="chev">▼</span></summary>
+      <ul>
+        <li>Audience « Titulaires et équipes officinales » construite à partir de segments personnalisés (lecteurs de la presse pharmaceutique, installation et reprise d'officine).</li>
+        <li>Carrousel d'images et vidéos, vers unesantedavance.com.</li>
+      </ul>
+    </details></div>
+    <div class="step"><details>
+      <summary><span class="d">26/11</span><span class="t">Premiers ajustements de rythme</span><span class="badge">Budget</span><span class="chev">▼</span></summary>
+      <ul>
+        <li>Budget quotidien du Demand Gen revu pour lisser la diffusion.</li>
+        <li>Date de fin fixée au 13/12 sur les trois campagnes.</li>
+      </ul>
+    </details></div>
+    <div class="step today"><details open>
+      <summary><span class="d">30/11</span><span class="t">Optimisation de fond à mi-parcours</span><span class="badge t">Clé</span><span class="chev">▼</span></summary>
+      <ul>
+        <li><b>Demand Gen · ciblage :</b> ciblage optimisé désactivé, diffusion limitée à l'audience professionnelle.</li>
+        <li><b>Demand Gen · canaux :</b> Réseau Display retiré, diffusion recentrée sur YouTube, Discover et Gmail.</li>
+        <li><b>Demand Gen · appareils et contenus :</b> tablettes exclues, 43 catégories d'applications exclues (jeux et applications pour enfants, Android et iOS).</li>
+        <li><b>Search · mots clés :</b> mot clé en correspondance large « cooperative pharmacie » mis en pause.</li>
+        <li><b>Search · exclusions :</b> 38 mots exclus ajoutés sur les intentions emploi (emploi, poste, annonce, intérim, salaire, grille, préparateur, métier, reconversion, apprentissage…).</li>
+        <li><b>Search · Marque :</b> exclusion des recherches de connexion à l'espace coopérateur (déjà clients).</li>
+        <li><b>Search · réglages :</b> partenaires du Réseau de Recherche coupés, enchères mobiles réduites de 40 % sur le groupe Modèle coopératif.</li>
+      </ul>
+    </details></div>
+    <div class="step"><details>
+      <summary><span class="d">Début décembre</span><span class="t">Élargissement maîtrisé de l'audience</span><span class="badge">Demand Gen</span><span class="chev">▼</span></summary>
+      <ul>
+        <li>Ajout du segment « Recherches de professionnels d'officine » pour redonner du volume à la campagne sans rouvrir le ciblage automatique.</li>
+      </ul>
+    </details></div>
+    <div class="step"><details>
+      <summary><span class="d">08/12</span><span class="t">Relance de la diffusion</span><span class="badge">Budget</span><span class="chev">▼</span></summary>
+      <ul>
+        <li>Budget quotidien du Demand Gen relevé pour livrer l'intégralité du budget d'ici au 13/12, sur l'audience recentrée.</li>
+        <li>Search : plafond d'enchère relevé pour gagner en visibilité sur les recherches qualifiées.</li>
+        <li>Groupe Modèle coopératif : « coopérative pharmacie » et « cooperative pharmacie » ajoutés en correspondance exacte et en expression, pour retrouver du volume sans les recherches d'emploi.</li>
+      </ul>
+    </details></div>
+    <div class="step"><details>
+      <summary><span class="d">13/12</span><span class="t">Fin de campagne</span><span class="badge">Clôture</span><span class="chev">▼</span></summary>
+      <ul>
+        <li>Budget de 9 090 € HT intégralement diffusé.</li>
+      </ul>
+    </details></div>
+  </div>
+</section>
+
+<section id="enseignements">
+  <div class="eyebrow">Enseignements</div>
+  <h2>Ce que nous retenons pour une prochaine activation</h2>
+  <div class="grid g2">
+    <div class="card"><div class="h4" style="margin-top:0">● Mesurer une action sur le site</div><p style="font-size:14px">Un suivi de conversion sur unesantedavance.com (temps passé, défilement, clic vers un contact ou un téléchargement) donnerait à Google le signal qui lui a manqué pour trier les visites.</p></div>
+    <div class="card"><div class="h4" style="margin-top:0">■ S'appuyer sur la donnée Welcoop</div><p style="font-size:14px">Une liste de contacts professionnels (coopérateurs, prospects) importée de façon sécurisée permettrait de cibler ou d'exclure précisément, et de construire des audiences similaires.</p></div>
+    <div class="card"><div class="h4" style="margin-top:0">◆ Des messages dédiés aux pros</div><p style="font-size:14px">Des créations pensées pour les pharmaciens (modèle coopératif, accompagnement de l'officine) concentreraient la diffusion sur la cible, là où les messages grand public élargissent l'audience.</p></div>
+    <div class="card"><div class="h4" style="margin-top:0">◐ Privilégier la vidéo</div><p style="font-size:14px">Le format vidéo a obtenu le meilleur taux de clic du dispositif (3,25 %) : il mérite une place plus importante dans le mix.</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer id="contacts">
+  <div class="wrap">
+    <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="214 252 572 496" role="img" aria-label="The Good Web">
+  
+  
+  <g>
+    <path fill="#fff" d="M292.13,387.3h-42.97v-94.37h-31.41v-37.41h105.8v37.41h-31.41v94.37Z"/>
+    <path fill="#fff" d="M411.11,337.23h-35.03v50.07h-42.97v-131.78h42.79v44.67h35.03v-44.67h43.15v131.78h-42.97v-50.07Z"/>
+    <path fill="#fff" d="M474.29,255.52h87.92v36.85h-47.48v11.35h44.59v34.43h-44.59v12.28h50.55v36.85h-90.99v-131.78Z"/>
+    <path fill="#fff" d="M288.42,538.95c-10.11,0-19.47-1.61-28.07-4.84-8.61-3.23-16.07-7.85-22.39-13.87-6.32-6.02-11.28-13.31-14.89-21.87-3.61-8.56-5.42-18.11-5.42-28.66s1.81-20.1,5.42-28.66c3.61-8.56,8.54-15.88,14.8-21.96,6.26-6.08,13.6-10.76,22.03-14.05,8.42-3.29,17.45-4.93,27.08-4.93s19.47,1.68,28.44,5.03c8.96,3.35,16.28,7.94,21.94,13.77l-25.1,31.08c-2.65-3.23-5.78-5.8-9.39-7.72-3.61-1.92-8.07-2.89-13.36-2.89-3.49,0-6.89.72-10.2,2.14-3.31,1.43-6.23,3.48-8.76,6.14-2.53,2.67-4.58,5.86-6.14,9.59-1.57,3.72-2.35,7.88-2.35,12.47,0,9.18,2.32,16.66,6.95,22.43,4.63,5.77,12.07,8.66,22.3,8.66,1.81,0,3.67-.15,5.6-.46,1.92-.31,3.43-.77,4.51-1.4v-10.05h-20.58v-34.81h58.68v72.03c-3.01,1.86-6.47,3.57-10.38,5.12-3.91,1.55-8.07,2.89-12.46,4-4.39,1.12-9,2.02-13.81,2.7-4.82.68-9.63,1.02-14.44,1.02Z"/>
+    <path fill="#fff" d="M351.61,468.97c0-10.55,1.81-20.07,5.42-28.57,3.61-8.5,8.58-15.73,14.89-21.68,6.32-5.96,13.81-10.55,22.48-13.77,8.67-3.23,18.05-4.84,28.16-4.84s19.5,1.61,28.17,4.84c8.67,3.23,16.19,7.82,22.57,13.77,6.38,5.96,11.37,13.19,14.99,21.68,3.61,8.5,5.42,18.02,5.42,28.57s-1.81,20.17-5.42,28.85c-3.61,8.69-8.61,16.1-14.99,22.24-6.38,6.14-13.9,10.89-22.57,14.24-8.67,3.35-18.05,5.03-28.17,5.03s-19.5-1.68-28.16-5.03-16.16-8.1-22.48-14.24c-6.32-6.14-11.28-13.56-14.89-22.24-3.61-8.68-5.42-18.3-5.42-28.85ZM397.28,468.97c0,4.35.63,8.31,1.9,11.91,1.26,3.6,3.01,6.7,5.24,9.31,2.23,2.61,4.9,4.62,8.03,6.05,3.13,1.43,6.5,2.14,10.11,2.14s6.95-.71,10.02-2.14c3.07-1.42,5.75-3.44,8.03-6.05,2.29-2.61,4.06-5.71,5.33-9.31,1.26-3.6,1.9-7.57,1.9-11.91s-.63-8.1-1.9-11.63c-1.26-3.54-3.04-6.51-5.33-8.93-2.29-2.42-4.96-4.31-8.03-5.68-3.07-1.36-6.41-2.05-10.02-2.05s-6.98.68-10.11,2.05c-3.13,1.37-5.81,3.26-8.03,5.68-2.23,2.42-3.97,5.4-5.24,8.93-1.26,3.54-1.9,7.42-1.9,11.63Z"/>
+    <path fill="#fff" d="M502.36,468.97c0-10.55,1.81-20.07,5.42-28.57,3.61-8.5,8.58-15.73,14.89-21.68,6.32-5.96,13.81-10.55,22.48-13.77,8.67-3.23,18.05-4.84,28.16-4.84s19.5,1.61,28.17,4.84c8.67,3.23,16.19,7.82,22.57,13.77,6.38,5.96,11.37,13.19,14.99,21.68,3.61,8.5,5.42,18.02,5.42,28.57s-1.81,20.17-5.42,28.85c-3.61,8.69-8.61,16.1-14.99,22.24-6.38,6.14-13.9,10.89-22.57,14.24s-18.05,5.03-28.17,5.03-19.5-1.68-28.16-5.03c-8.67-3.35-16.16-8.1-22.48-14.24-6.32-6.14-11.28-13.56-14.89-22.24-3.61-8.68-5.42-18.3-5.42-28.85ZM548.04,468.97c0,4.35.63,8.31,1.9,11.91,1.26,3.6,3.01,6.7,5.24,9.31,2.23,2.61,4.9,4.62,8.03,6.05,3.13,1.43,6.5,2.14,10.11,2.14s6.95-.71,10.02-2.14c3.07-1.42,5.75-3.44,8.03-6.05,2.29-2.61,4.06-5.71,5.33-9.31,1.26-3.6,1.9-7.57,1.9-11.91s-.63-8.1-1.9-11.63c-1.26-3.54-3.04-6.51-5.33-8.93-2.29-2.42-4.96-4.31-8.03-5.68-3.07-1.36-6.41-2.05-10.02-2.05s-6.98.68-10.11,2.05c-3.13,1.37-5.81,3.26-8.03,5.68-2.23,2.42-3.97,5.4-5.24,8.93-1.26,3.54-1.9,7.42-1.9,11.63Z"/>
+    <path fill="#fff" d="M658.89,535.6v-131.78h47.66c10.11,0,19.77,1.02,28.98,3.07,9.21,2.05,17.33,5.58,24.37,10.61,7.04,5.02,12.67,11.7,16.88,20.01,4.21,8.32,6.32,18.8,6.32,31.46,0,11.54-2.02,21.53-6.05,29.97-4.03,8.44-9.42,15.36-16.16,20.75-6.74,5.4-14.51,9.4-23.29,12.01-8.79,2.61-17.94,3.91-27.44,3.91h-51.27ZM700.23,441.42v56.02h7.94c10.11,0,17.87-2.26,23.29-6.77,5.42-4.51,8.12-11.9,8.12-22.17,0-8.53-2.71-15.18-8.12-19.94-5.42-4.76-12.64-7.14-21.67-7.14h-9.57Z"/>
+    <path fill="#fff" d="M295.65,683.9h-43.33l-34.84-131.78h45.5l13.72,74.08h.72l14.8-74.08h44.95l16.07,74.08h.72l13.9-74.08h44.05l-35.57,131.78h-43.33l-18.05-74.45h-.72l-18.6,74.45Z"/>
+    <path fill="#fff" d="M420.23,552.13h87.92v36.85h-47.48v11.35h44.59v34.43h-44.59v12.28h50.55v36.85h-90.99v-131.78Z"/>
+    <path fill="#fff" d="M609.07,615.41c3.01.75,5.96,1.95,8.85,3.63,2.89,1.68,5.47,3.79,7.76,6.33,2.28,2.54,4.09,5.49,5.42,8.84,1.32,3.35,1.99,7.07,1.99,11.17,0,7.2-1.42,13.25-4.24,18.15-2.83,4.9-6.56,8.87-11.19,11.91-4.64,3.04-9.93,5.21-15.89,6.51-5.96,1.3-12.07,1.95-18.32,1.95h-57.96v-131.78h52.54c5.17,0,10.68.4,16.52,1.21,5.84.81,11.22,2.42,16.16,4.84,4.93,2.42,9.03,5.96,12.28,10.61,3.25,4.65,4.87,10.77,4.87,18.33,0,7.07-1.71,12.91-5.14,17.5-3.43,4.59-7.98,8-13.63,10.24v.56ZM565.56,586.56v16.19h11.56c3.01,0,5.47-.71,7.4-2.14,1.92-1.42,2.89-3.63,2.89-6.61,0-2.48-1.02-4.34-3.07-5.58-2.05-1.24-4.76-1.86-8.12-1.86h-10.65ZM565.56,631.23v17.87h12.82c3.37,0,6.11-.77,8.21-2.33,2.11-1.55,3.16-3.82,3.16-6.79,0-1.74-.45-3.16-1.35-4.28s-2.02-2.02-3.34-2.7c-1.33-.68-2.74-1.15-4.24-1.4-1.51-.25-2.92-.37-4.24-.37h-11.01Z"/>
+  </g>
+  <path fill="#fff" d="M228.48,738.01c-.08,0-.19-.03-.27-.08l-4.72-2.74v5.44c0,.35-.27.54-.54.54s-.54-.19-.54-.54v-5.44l-4.72,2.74c-.08.05-.19.08-.27.08-.3,0-.54-.29-.54-.56,0-.19.08-.35.27-.46l4.72-2.71-4.72-2.74c-.19-.11-.27-.27-.27-.46,0-.27.24-.56.54-.56.08,0,.19.03.27.08l4.72,2.74v-5.44c0-.35.27-.54.54-.54s.54.19.54.54v5.44l4.72-2.74c.08-.05.19-.08.27-.08.29,0,.54.29.54.56,0,.19-.08.35-.27.46l-4.72,2.71,4.72,2.74c.19.11.27.27.27.46,0,.27-.24.56-.54.56Z"/>
+  <g>
+    <path fill="#fff" d="M606.22,313.32h-.03c-5.95-.02-10.78-4.88-10.77-10.84.02-5.94,4.86-10.76,10.8-10.76h.03c2.89,0,5.59,1.14,7.63,3.18,2.03,2.04,3.15,4.76,3.14,7.64h-.62s.62,0,.62,0c0,2.89-1.14,5.6-3.18,7.63-2.04,2.03-4.74,3.14-7.61,3.14ZM606.22,292.96c-5.26,0-9.54,4.27-9.56,9.52-.02,5.27,4.26,9.57,9.53,9.59h.03c2.54,0,4.94-.99,6.74-2.78,1.81-1.8,2.81-4.2,2.82-6.75,0-2.55-.98-4.95-2.78-6.76-1.8-1.81-4.2-2.81-6.75-2.82h-.03Z"/>
+    <path fill="#fff" d="M619.73,382.89l-12.3-.04.07-22.52c0-.39-.15-.75-.42-1.03s-.64-.43-1.02-.43h0c-.38,0-.74.15-1.02.42-.27.27-.43.64-.43,1.03l-.07,22.52-12.31-.04.16-51.25c0-.2-.16-.36-.36-.36h0c-.2,0-.36.16-.36.36l-.06,20.05-6.85-.02.08-24.38c.01-3.61,1.43-7.01,3.99-9.56,2.55-2.54,5.93-3.94,9.53-3.94h.04l15.61.05c3.61.01,7.01,1.43,9.56,3.99,2.55,2.57,3.95,5.97,3.94,9.58l-.08,24.38-6.83-.02.06-20.02c0-.19-.17-.36-.36-.36h0c-.21,0-.37.16-.37.35l-.18,51.22ZM608.67,381.61l9.82.03.18-49.98c0-.88.73-1.59,1.61-1.59h0c.88,0,1.6.72,1.6,1.6l-.06,18.78h4.35s.07-23.12.07-23.12h.62s-.62,0-.62,0c.02-6.78-5.48-12.31-12.25-12.33l-15.61-.05h-.04c-3.27,0-6.34,1.27-8.66,3.57-2.33,2.32-3.61,5.4-3.62,8.68l-.07,23.13h4.37s.06-18.79.06-18.79c0-.88.72-1.6,1.6-1.6h0c.88,0,1.6.73,1.6,1.61l-.15,50,9.83.03.07-21.28c0-.72.28-1.39.79-1.9.51-.51,1.18-.79,1.89-.79h0c.72,0,1.4.29,1.9.8.51.51.78,1.19.78,1.91l-.06,21.28Z"/>
+    <path fill="#fff" d="M774.01,293.18c-.12,0-.29-.04-.41-.12l-7.18-4.16v8.29c0,.53-.41.82-.82.82s-.82-.29-.82-.82v-8.29l-7.18,4.16c-.12.08-.29.12-.41.12-.45,0-.82-.45-.82-.86,0-.29.12-.53.41-.69l7.18-4.12-7.18-4.16c-.29-.16-.41-.41-.41-.69,0-.41.37-.86.82-.86.12,0,.29.04.41.12l7.18,4.16v-8.29c0-.53.41-.82.82-.82s.82.29.82.82v8.29l7.18-4.16c.12-.08.29-.12.41-.12.45,0,.82.45.82.86,0,.29-.12.53-.41.69l-7.18,4.12,7.18,4.16c.29.16.41.41.41.69,0,.41-.37.86-.82.86Z"/>
+    <path fill="#fff" d="M650.77,313.46h-.03c-5.95-.02-10.78-4.88-10.77-10.84.02-5.94,4.86-10.76,10.8-10.76h.03c2.89,0,5.59,1.14,7.63,3.18,2.03,2.04,3.15,4.76,3.14,7.64h0c-.02,5.94-4.86,10.77-10.8,10.77ZM650.77,293.1c-5.26,0-9.54,4.27-9.56,9.52-.02,5.27,4.26,9.57,9.53,9.59h.03c5.26,0,9.54-4.27,9.56-9.53,0-2.55-.98-4.95-2.78-6.76-1.8-1.81-4.2-2.81-6.75-2.82h-.03Z"/>
+    <path fill="#fff" d="M664.27,383.02l-12.3-.04.07-22.52c0-.8-.65-1.45-1.45-1.46h0c-.38,0-.74.15-1.02.42s-.43.64-.43,1.03l-.07,22.52-12.31-.04.16-51.25c0-.1-.04-.19-.1-.26-.07-.07-.16-.11-.25-.11h0c-.2,0-.36.16-.36.36l-.06,20.05-6.85-.02.08-24.38c.01-3.61,1.43-7.01,3.99-9.56,2.55-2.54,5.93-3.94,9.53-3.94h.04l15.61.05c7.46.02,13.51,6.11,13.49,13.58l-.08,24.38-6.83-.02.06-20.02c0-.12-.06-.21-.1-.25-.07-.07-.17-.12-.26-.11-.1,0-.2.04-.27.11-.07.07-.1.15-.1.25l-.18,51.22ZM653.22,381.75l9.82.03.18-49.98c0-.42.17-.82.47-1.12.31-.3.71-.47,1.14-.47.41-.01.84.17,1.14.48.3.3.47.7.46,1.13l-.06,18.78h4.35s.07-23.12.07-23.12c.02-6.78-5.48-12.31-12.25-12.33l-15.61-.05h-.04c-3.27,0-6.34,1.27-8.66,3.57-2.33,2.32-3.61,5.4-3.62,8.68l-.07,23.13h4.37s.06-18.79.06-18.79c0-.88.72-1.6,1.6-1.6h0c.43,0,.83.17,1.14.48.3.3.46.71.46,1.13l-.15,50,9.83.03.06-21.28c0-.72.28-1.39.79-1.9.51-.51,1.18-.79,1.9-.79h0c.72,0,1.39.29,1.9.8.51.51.78,1.19.78,1.91l-.07,21.28Z"/>
+    <path fill="#fff" d="M695.08,313.59h-.03c-2.88,0-5.59-1.14-7.63-3.19-2.03-2.05-3.15-4.76-3.14-7.65,0-2.88,1.14-5.59,3.19-7.62,2.04-2.02,4.74-3.14,7.61-3.14h.03c2.89,0,5.59,1.14,7.63,3.18,2.03,2.04,3.15,4.76,3.14,7.64,0,2.89-1.14,5.6-3.19,7.63-2.04,2.03-4.74,3.14-7.61,3.14ZM695.08,293.24c-5.26,0-9.54,4.27-9.56,9.52,0,2.56.98,4.96,2.78,6.77,1.8,1.81,4.19,2.81,6.75,2.82,2.57-.01,4.96-.98,6.77-2.78,1.81-1.8,2.81-4.2,2.82-6.75h0c0-2.55-.98-4.95-2.78-6.76-1.8-1.81-4.2-2.81-6.75-2.82h-.03Z"/>
+    <path fill="#fff" d="M708.58,383.16l-12.3-.04.07-22.52c0-.39-.15-.75-.42-1.03-.27-.27-.63-.42-1.02-.43h0c-.38,0-.75.15-1.02.42-.27.27-.43.64-.43,1.03l-.07,22.52-12.31-.04.16-51.24c0-.1-.04-.19-.1-.26-.07-.07-.19-.13-.25-.11-.12,0-.21.05-.25.1-.07.07-.11.16-.11.26l-.06,20.05-6.85-.02.08-24.38c.01-3.61,1.43-7.01,3.99-9.56,2.55-2.54,5.94-3.94,9.53-3.94h.04l15.61.05c7.46.02,13.51,6.12,13.49,13.58l-.08,24.38-6.83-.02.06-20.02c0-.12-.07-.21-.11-.25-.07-.07-.16-.11-.26-.11-.05.01-.2.04-.27.11-.07.07-.1.15-.1.25l-.18,51.22ZM697.52,381.88l9.82.03.18-49.98c0-.42.17-.82.47-1.12.31-.3.71-.47,1.14-.47h0c.88,0,1.6.72,1.6,1.6l-.06,18.78h4.35s.07-23.12.07-23.12h.62s-.62,0-.62,0c.02-6.78-5.48-12.31-12.25-12.33l-15.61-.05h-.04c-3.27,0-6.34,1.27-8.66,3.57-2.33,2.32-3.61,5.4-3.62,8.68l-.07,23.13h4.37s.06-18.79.06-18.79c0-.43.17-.84.47-1.14.3-.3.7-.46,1.13-.46h0c.43,0,.83.17,1.13.48.3.3.46.71.46,1.13l-.15,50,9.83.03.06-21.28c0-.72.28-1.39.79-1.9.51-.51,1.18-.79,1.89-.79.76.04,1.4.28,1.91.79.51.51.79,1.19.79,1.91l-.07,21.28Z"/>
+    <path fill="#fff" d="M749.2,302.96c-.02,5.63-4.58,10.17-10.21,10.15-5.62-.02-10.16-4.58-10.15-10.21.02-5.62,4.59-10.16,10.21-10.14s10.16,4.58,10.15,10.2Z"/>
+    <path fill="#fff" d="M759.67,327.74c.02-7.13-5.74-12.93-12.87-12.95l-15.61-.05c-7.13-.02-12.92,5.74-12.94,12.87l-.07,23.75,5.61.02.06-19.43c0-.54.43-.98.98-.98s.98.45.98.99l-.06,19.43h0l-.1,31.2,11.07.03.07-21.9c0-1.14.93-2.07,2.07-2.07s2.07.94,2.06,2.08l-.07,21.9,11.06.03.1-31.2h.02s.06-19.4.06-19.4c0-.54.45-.97,1-.97s.98.44.98.98l-.06,19.4,5.59.02.07-23.75Z"/>
+  </g>
+  <g>
+    <path fill="#fff" d="M244.94,744.06h-1.64v-15.08h-5.38v-1.5h12.4v1.5h-5.38v15.08Z"/>
+    <path fill="#fff" d="M252.28,727.48h1.63v7.19h8.77v-7.19h1.64v16.58h-1.64v-7.84h-8.77v7.84h-1.63v-16.58Z"/>
+    <path fill="#fff" d="M269.76,742.56h8.61v1.5h-10.24v-16.58h9.97v1.5h-8.34v5.69h7.79v1.5h-7.79v6.39Z"/>
+    <path fill="#fff" d="M298.54,730.48c-.56-.61-1.23-1.08-2-1.42-.77-.33-1.66-.5-2.66-.5s-1.96.2-2.78.58-1.53.92-2.1,1.58c-.58.66-1.02,1.43-1.33,2.3-.31.87-.47,1.79-.47,2.76s.16,1.89.47,2.76c.31.87.75,1.64,1.33,2.29.58.65,1.28,1.18,2.1,1.57s1.75.58,2.78.58c.91,0,1.74-.1,2.5-.3.76-.2,1.37-.46,1.84-.77v-5.03h-3.75v-1.5h5.38v7.49c-.88.55-1.82.95-2.84,1.22-1.01.27-2.07.4-3.16.4-1.21,0-2.33-.22-3.36-.66-1.03-.44-1.92-1.04-2.66-1.81-.74-.77-1.32-1.69-1.74-2.75s-.62-2.22-.62-3.49.21-2.43.64-3.49c.42-1.06,1.01-1.98,1.76-2.75.75-.77,1.64-1.38,2.66-1.81s2.13-.66,3.33-.66c1.29,0,2.41.2,3.36.6.95.4,1.77.95,2.45,1.65l-1.14,1.17Z"/>
+    <path fill="#fff" d="M319.48,735.77c0,1.26-.21,2.43-.64,3.49s-1.01,1.98-1.76,2.75c-.75.77-1.63,1.38-2.66,1.81-1.02.44-2.13.66-3.33.66s-2.31-.22-3.33-.66-1.91-1.04-2.66-1.81c-.75-.77-1.34-1.69-1.76-2.75-.42-1.06-.64-2.22-.64-3.49s.21-2.43.64-3.49c.42-1.06,1.01-1.98,1.76-2.75.75-.77,1.64-1.38,2.66-1.81s2.13-.66,3.33-.66,2.31.22,3.33.66c1.02.44,1.91,1.04,2.66,1.81.75.77,1.34,1.69,1.76,2.75.42,1.06.64,2.22.64,3.49ZM317.76,735.78c0-.97-.15-1.89-.46-2.76s-.74-1.64-1.32-2.3c-.58-.66-1.28-1.19-2.1-1.58s-1.75-.58-2.78-.58-1.96.2-2.78.58c-.83.39-1.53.92-2.1,1.58-.58.66-1.01,1.43-1.32,2.3s-.45,1.79-.45,2.76.15,1.89.45,2.76.74,1.64,1.32,2.29c.58.65,1.28,1.18,2.1,1.57s1.75.58,2.78.58,1.96-.19,2.78-.58,1.53-.91,2.1-1.57c.58-.65,1.01-1.42,1.32-2.29s.46-1.79.46-2.76Z"/>
+    <path fill="#fff" d="M338.33,735.77c0,1.26-.21,2.43-.64,3.49s-1.01,1.98-1.76,2.75c-.75.77-1.63,1.38-2.66,1.81-1.02.44-2.13.66-3.33.66s-2.31-.22-3.33-.66-1.91-1.04-2.66-1.81c-.75-.77-1.34-1.69-1.76-2.75-.42-1.06-.64-2.22-.64-3.49s.21-2.43.64-3.49c.42-1.06,1.01-1.98,1.76-2.75.75-.77,1.64-1.38,2.66-1.81s2.13-.66,3.33-.66,2.31.22,3.33.66c1.02.44,1.91,1.04,2.66,1.81.75.77,1.34,1.69,1.76,2.75.42,1.06.64,2.22.64,3.49ZM336.61,735.78c0-.97-.15-1.89-.46-2.76s-.74-1.64-1.32-2.3c-.58-.66-1.28-1.19-2.1-1.58s-1.75-.58-2.78-.58-1.96.2-2.78.58-1.53.92-2.1,1.58c-.58.66-1.01,1.43-1.32,2.3s-.45,1.79-.45,2.76.15,1.89.45,2.76.74,1.64,1.32,2.29c.58.65,1.28,1.18,2.1,1.57s1.75.58,2.78.58,1.96-.19,2.78-.58,1.53-.91,2.1-1.57c.58-.65,1.01-1.42,1.32-2.29s.46-1.79.46-2.76Z"/>
+    <path fill="#fff" d="M341.29,727.48h5.34c1,0,2,.17,3.01.51s1.92.86,2.73,1.56c.81.69,1.46,1.56,1.96,2.6.5,1.04.75,2.24.75,3.62s-.25,2.6-.75,3.63c-.5,1.03-1.16,1.89-1.96,2.59-.81.7-1.72,1.21-2.73,1.56-1.01.34-2.01.52-3.01.52h-5.34v-16.58ZM342.92,742.56h3.25c1.21,0,2.27-.2,3.17-.58.9-.39,1.65-.9,2.24-1.53.59-.63,1.03-1.35,1.33-2.17.29-.81.44-1.65.44-2.51s-.15-1.69-.44-2.51c-.3-.81-.74-1.53-1.33-2.17-.59-.63-1.34-1.14-2.24-1.53-.9-.39-1.96-.58-3.17-.58h-3.25v13.58Z"/>
+    <path fill="#fff" d="M362.73,744.06h-1.79l6.95-16.58h1.59l6.9,16.58h-1.82l-1.77-4.35h-8.31l-1.75,4.35ZM365.09,738.16h7.09l-3.54-8.8-3.54,8.8Z"/>
+    <path fill="#fff" d="M383.94,744.48c-1.21,0-2.2-.21-2.98-.64-.77-.43-1.39-.97-1.84-1.63-.46-.66-.77-1.37-.94-2.14-.17-.77-.26-1.5-.26-2.19v-10.4h1.63v10.21c0,.67.08,1.32.23,1.96.15.63.4,1.19.74,1.69s.79.89,1.35,1.19c.56.3,1.25.46,2.07.46s1.51-.15,2.07-.46,1.01-.7,1.35-1.19.59-1.05.74-1.69c.15-.63.23-1.28.23-1.96v-10.21h1.63v10.4c0,.69-.09,1.42-.26,2.19-.17.77-.49,1.49-.94,2.14-.45.66-1.07,1.2-1.85,1.63-.78.43-1.77.64-2.96.64Z"/>
+    <path fill="#fff" d="M393.68,727.48h5.34c1,0,2,.17,3.01.51s1.92.86,2.73,1.56c.81.69,1.46,1.56,1.96,2.6.5,1.04.75,2.24.75,3.62s-.25,2.6-.75,3.63c-.5,1.03-1.16,1.89-1.96,2.59-.81.7-1.72,1.21-2.73,1.56-1.01.34-2.01.52-3.01.52h-5.34v-16.58ZM395.32,742.56h3.25c1.21,0,2.27-.2,3.17-.58.9-.39,1.65-.9,2.24-1.53.59-.63,1.03-1.35,1.33-2.17.29-.81.44-1.65.44-2.51s-.15-1.69-.44-2.51c-.3-.81-.74-1.53-1.33-2.17-.59-.63-1.34-1.14-2.24-1.53-.9-.39-1.96-.58-3.17-.58h-3.25v13.58Z"/>
+    <path fill="#fff" d="M412.06,744.06h-1.63v-16.58h1.63v16.58Z"/>
+    <path fill="#fff" d="M417.51,742.56h8.61v1.5h-10.24v-16.58h9.97v1.5h-8.34v5.69h7.79v1.5h-7.79v6.39Z"/>
+    <path fill="#fff" d="M440.27,741.6h.04v-14.12h1.64v16.58h-2.04l-9.36-14.26h-.05v14.26h-1.63v-16.58h2.04l9.36,14.12Z"/>
+    <path fill="#fff" d="M459.3,741.37c-.27.42-.6.82-.99,1.2s-.83.71-1.34.99-1.07.51-1.68.68c-.61.17-1.28.25-2.01.25-1.21,0-2.33-.22-3.36-.66-1.03-.44-1.92-1.04-2.66-1.81-.74-.77-1.32-1.69-1.74-2.75s-.62-2.22-.62-3.49.21-2.43.64-3.49c.42-1.06,1.01-1.98,1.76-2.75.75-.77,1.64-1.38,2.66-1.81s2.13-.66,3.33-.66c.59,0,1.17.06,1.74.19.57.13,1.1.31,1.6.54.5.23.95.51,1.36.83.41.32.75.69,1.02,1.09l-1.36,1.03c-.17-.27-.39-.53-.67-.8s-.61-.5-.99-.7c-.38-.2-.79-.37-1.24-.49-.45-.12-.93-.19-1.44-.19-1.04,0-1.98.2-2.81.58-.83.39-1.53.91-2.1,1.58-.58.66-1.01,1.43-1.32,2.3-.3.87-.45,1.79-.45,2.75s.16,1.88.47,2.75c.31.87.75,1.64,1.33,2.3.58.66,1.28,1.19,2.1,1.57.83.39,1.75.58,2.78.58.92,0,1.8-.19,2.63-.58s1.53-1.01,2.09-1.87l1.27.84Z"/>
+    <path fill="#fff" d="M463.3,742.56h8.61v1.5h-10.24v-16.58h9.97v1.5h-8.34v5.69h7.79v1.5h-7.79v6.39Z"/>
+  </g>
+</svg></div>
+    <h3>Vos contacts The Good Web</h3>
+    <div class="contacts">
+      <a class="ct" href="mailto:jerome@thegoodweb.eu"><b>Jérôme Fages</b><small>Directeur commercial</small><span>06 18 74 66 75 · jerome@thegoodweb.eu</span></a>
+      <a class="ct" href="mailto:mathilde@thegoodweb.eu"><b>Mathilde Coriton</b><small>Directrice de clientèle</small><span>06 48 61 92 92 · mathilde@thegoodweb.eu</span></a>
+      <a class="ct" href="mailto:leslie@thegoodweb.eu"><b>Leslie Rogé</b><small>Cheffe de publicité</small><span>06 83 73 68 62 · leslie@thegoodweb.eu</span></a>
+      <div class="ct off"><b>Andrea</b><small>The Good Web</small><span>andrea@thegoodweb.eu</span></div>
+      <a class="ct" href="mailto:sofien@thegoodweb.eu"><b>Sofien Chaganiou</b><small>Chef de publicité</small><span>07 67 84 70 67 · sofien@thegoodweb.eu</span></a>
+      <div class="ct off"><b>Pôle activation</b><small>The Good Web</small><span>activation@thegoodweb.eu</span></div>
+    </div>
+    <p class="foot-note">Données Google Ads du 16/11 au 13/12/2026. Indicateurs de coût calculés sur la base du budget campagne.</p>
+  </div>
+</footer>
+
+<script>
+const days=["16/11","17/11","18/11","19/11","20/11","21/11","22/11","23/11","24/11","25/11","26/11","27/11","28/11","29/11","30/11","01/12","02/12","03/12","04/12","05/12","06/12","07/12","08/12","09/12","10/12","11/12","12/12","13/12"];
+const R={"b": [[5, 83, 116, 122, 71, 32, 19, 32, 107, 191, 134, 147, 186, 192, 172, 35, 54, 23, 37, 38, 4, 14, 48, 44, 27, 20, 27, 53], [0, 0, 0, 0, 0, 0, 0, 0, 3, 17, 15, 0, 4, 8, 19, 15, 8, 8, 16, 12, 8, 11, 19, 35, 18, 23, 0, 0], [0, 0, 0, 0, 0, 0, 0, 418, 415, 413, 307, 389, 385, 377, 337, 159, 189, 178, 177, 175, 174, 173, 419, 443, 438, 431, 420, 400]], "i": [[11, 131, 189, 207, 92, 51, 41, 81, 524, 689, 590, 622, 579, 685, 590, 97, 88, 82, 57, 43, 24, 36, 147, 70, 58, 98, 85, 71], [0, 0, 0, 0, 0, 0, 1, 1, 10, 48, 46, 39, 8, 13, 52, 49, 43, 24, 31, 13, 13, 54, 54, 49, 38, 50, 5, 3], [0, 0, 0, 0, 0, 0, 0, 110506, 226843, 283283, 212223, 202592, 237506, 217461, 223303, 35954, 55926, 60664, 65220, 65086, 60957, 56432, 89817, 111312, 110328, 109867, 111988, 110474]], "c": [[1, 13, 18, 19, 11, 5, 3, 5, 17, 30, 20, 21, 26, 27, 25, 5, 8, 4, 6, 6, 1, 2, 6, 5, 3, 3, 3, 6], [0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 4, 0, 1, 2, 5, 4, 2, 2, 4, 3, 2, 3, 5, 9, 5, 6, 0, 0], [0, 0, 0, 0, 0, 0, 0, 2210, 5732, 6333, 4196, 3120, 3631, 3575, 2974, 797, 988, 942, 917, 1107, 1158, 1048, 2007, 2280, 2492, 2180, 2208, 2141]]};
+const data={};["b","i","c"].forEach(k=>data[k]={s1:R[k][0],s3:R[k][1],s2:R[k][2],u:{b:" €",i:" impr.",c:" clics"}[k]});
+const fmt=n=>n.toLocaleString("fr-FR");
+const chart=document.getElementById("chart"),xl=document.getElementById("xl");
+xl.innerHTML=days.map((d,k)=>"<div>"+(k%2===0?d.slice(0,2):"")+"</div>").join("");
+function draw(m){
+ const d=data[m];const tot=days.map((_,k)=>d.s1[k]+d.s2[k]+d.s3[k]);const max=Math.max(...tot);
+ chart.innerHTML=days.map((day,k)=>{
+  const h=v=>max?(v/max*100):0;
+  const pos=k>days.length-6?"right:0;left:auto;transform:none":(k<5?"left:0;transform:none":"");
+  return `<div class="col"><span class="s1" style="height:${h(d.s1[k])}%"></span><span class="s3" style="height:${h(d.s3[k])}%"></span><span class="s2" style="height:${h(d.s2[k])}%"></span><div class="tip" style="${pos}"><b>${day}</b> · total ${fmt(tot[k])}${d.u}<br>Search ${fmt(d.s1[k])} · Marque ${fmt(d.s3[k])} · Demand Gen ${fmt(d.s2[k])}</div></div>`;
+ }).join("");
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");draw(b.dataset.m);}));
+draw("b");
+const links=[...document.querySelectorAll("nav.anchors a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href")));
+addEventListener("scroll",()=>{let k=0;secs.forEach((s,j)=>{if(s&&s.getBoundingClientRect().top<120)k=j});links.forEach((a,j)=>a.classList.toggle("on",j===k));},{passive:true});
+</script>
+</body>
+</html>
